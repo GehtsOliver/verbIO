@@ -6,47 +6,47 @@
 
 Curriculum data lives in `src/data/curriculum/{spanish,french,german,english}.ts` (with index in `src/data/curriculum/index.ts`).
 
-### Spanish Lessons (45 total across 6 CEFR levels)
+### Spanish Lessons (48 total across 6 CEFR levels)
 
 | Level | Lessons | Focus |
 |-------|---------|-------|
 | A1 | 9 | Presente, SER/ESTAR basics, articles, basic conjugation |
 | A2 | 8 | Past tenses (Indefinido, Imperfecto), POR/PARA, direct pronouns, comparisons |
-| B1 | 8 | Perfecto/Pluscuamperfecto, Subjuntivo Presente, indirect pronouns, advanced SER/ESTAR and POR/PARA |
+| B1 | 11 | Perfecto/Pluscuamperfecto, Subjuntivo Presente, indirect pronouns, advanced SER/ESTAR and POR/PARA, passive voice, relative pronouns, modal verbs |
 | B2 | 7 | Subjuntivo Imperfecto, Condicional, gerundio/infinitivo, prepositions, subjuntivo vs. indicativo |
 | C1 | 6 | Advanced subjuntivo triggers, complex tense contrasts, nuanced grammar |
 | C2 | 7 | Verbal periphrases, uses of SE, mixed conditionals, reported speech, formal register |
 
-### French Lessons (45 total across 6 CEFR levels)
+### French Lessons (49 total across 6 CEFR levels)
 
 | Level | Lessons | Focus |
 |-------|---------|-------|
 | A1 | 9 | Présent, être/avoir basics, articles, basic conjugation |
 | A2 | 8 | Past tenses (passé composé, imparfait), pronouns COD/COI, Y/EN, comparisons |
-| B1 | 9 | Plus-que-parfait, subjonctif présent, prepositions, advanced être/avoir and articles |
-| B2 | 7 | Subjonctif vs. indicatif, gérondif/infinitif, concordance des temps, passé composé vs. imparfait advanced |
+| B1 | 11 | Plus-que-parfait, subjonctif présent, prepositions, advanced être/avoir and articles |
+| B2 | 9 | Subjonctif vs. indicatif, gérondif/infinitif, concordance des temps, passé composé vs. imparfait advanced |
 | C1 | 5 | Advanced subjunctive, concordance advanced, gérondif advanced, discours indirect |
 | C2 | 7 | Discours indirect advanced, formal register, advanced subjunctive triggers, mastery review |
 
-### German Lessons (45 total across 6 CEFR levels)
+### German Lessons (49 total across 6 CEFR levels)
 
 | Level | Lessons | Focus |
 |-------|---------|-------|
 | A1 | 9 | Präsens, sein/haben basics, Artikel, basic conjugation |
-| A2 | 8 | Past tenses (Präteritum, Perfekt), Dativ/Akkusativ, trennbare Verben |
-| B1 | 9 | Plusquamperfekt, Konjunktiv II, Relativsätze, Passiv, Konjunktionen |
-| B2 | 7 | Advanced Passiv, Präpositionen, indirekte Rede, Nominalisierung |
+| A2 | 9 | Past tenses (Präteritum, Perfekt), Dativ/Akkusativ, trennbare Verben |
+| B1 | 11 | Plusquamperfekt, Konjunktiv II, Relativsätze, Passiv, Konjunktionen |
+| B2 | 8 | Advanced Passiv, Präpositionen, indirekte Rede, Nominalisierung |
 | C1 | 5 | Advanced Konjunktiv, Präpositionen advanced, Nominalisierung advanced |
 | C2 | 7 | Indirekte Rede advanced, Konjunktionen advanced, Nominalisierung C2, mastery review |
 
-### English Lessons (45 total across 6 CEFR levels)
+### English Lessons (46 total across 6 CEFR levels)
 
 | Level | Lessons | Focus |
 |-------|---------|-------|
 | A1 | 8 | Present Simple, TO BE/HAVE, articles, Present Continuous, countable/uncountable |
 | A2 | 9 | Past Simple/Continuous, comparatives, prepositions, going to/will |
 | B1 | 8 | Present Perfect, conditionals, modals, passive, relative clauses, gerund/infinitive |
-| B2 | 7 | Past Perfect, reported speech, phrasal verbs, advanced passive/prepositions |
+| B2 | 8 | Past Perfect, reported speech, phrasal verbs, advanced passive/prepositions |
 | C1 | 6 | Future Perfect, advanced modals, phrasal verbs advanced, word order/inversion |
 | C2 | 7 | Formal register, advanced reported speech/conditionals/word order, mastery review |
 
@@ -66,10 +66,10 @@ Each lesson has a `GrammarExplanation` with:
 
 On first visit to a lesson, the explanation is shown before exercises. After viewing, a note icon appears on the LessonCard to re-read it.
 
-**Spanish:** 45 grammar explanations (one per lesson), covering all levels A1-C2.
-**French:** 45 grammar explanations (one per lesson), covering all levels A1-C2, in `src/data/grammar/french.ts`.
-**German:** 45 grammar explanations (one per lesson), covering all levels A1-C2, in `src/data/grammar/german.ts`.
-**English:** 45 grammar explanations (one per lesson), covering all levels A1-C2, in `src/data/grammar/english.ts`.
+**Spanish:** 48 grammar explanations (one per lesson), covering all levels A1-C2.
+**French:** 49 grammar explanations (one per lesson), covering all levels A1-C2, in `src/data/grammar/french.ts`.
+**German:** 50 grammar explanations (one per lesson), covering all levels A1-C2, in `src/data/grammar/german.ts`.
+**English:** 46 grammar explanations (one per lesson), covering all levels A1-C2, in `src/data/grammar/english.ts`.
 
 ### Lesson Unlocking
 Lessons unlock sequentially within each level. A lesson must be completed before the next one becomes available.
@@ -92,7 +92,7 @@ Placement test data lives in `src/data/placement/{spanish,french,german,english}
 
 Choice exercise data lives in `src/data/choices/{spanish,french,german,english}/` (each with its own `index.ts`).
 
-### Spanish Topics (18 files, 24 sets, 1,700 items)
+### Spanish Topics (21 files, 27 sets, ~1,790 items)
 
 | File | Topic | Level | Items |
 |------|-------|-------|-------|
@@ -117,10 +117,13 @@ Choice exercise data lives in `src/data/choices/{spanish,french,german,english}/
 | registro.ts | Formal register (passive, connectors, academic) | C2 | 100 |
 | gustar-verbos.ts | Gustar-type verbs (gustar/encantar/interesar/molestar/importar/parecer/doler/quedar/faltar/sobrar) | A1 | 100 |
 | conectores.ts | Discourse connectors (sin embargo/no obstante/por lo tanto/de ahi que/siempre y cuando/por mas que) | C1 | 100 |
+| pasiva.ts | Passive voice (ser+pp vs. se-passive) | B1 | 30 |
+| relativos.ts | Relative pronouns (que/quien/cual/donde/cuyo) | B1 | 30 |
+| modales.ts | Modal verbs (poder/deber/tener que/hay que/soler) | B1 | 30 |
 
 Each item has: sentence with `___` blank, 2-3 options, correct index, and explanations in EN/ES/FR/DE.
 
-### French Topics (15 files, 41 sets, ~1,498 items)
+### French Topics (19 files, 45 sets, ~1,618 items)
 
 | File | Topic | Levels | Items |
 |------|-------|--------|-------|
@@ -139,8 +142,12 @@ Each item has: sentence with `___` blank, 2-3 options, correct index, and explan
 | concordance-temps.ts | Tense agreement | B2, C1, C2 | 100 |
 | discours-indirect.ts | Reported speech | B2, C1, C2 | 100 |
 | registre-formel.ts | Formal register | B2, C1, C2 | 100 |
+| passif.ts | Passive voice | B1 | 30 |
+| modaux.ts | Modal verbs | B1 | 30 |
+| conditionnels.ts | Conditional types | B2 | 30 |
+| connecteurs.ts | Discourse connectors | B2 | 30 |
 
-### German Topics (14 files, 32 sets, ~920 items)
+### German Topics (17 files, 35 sets, ~1,010 items)
 
 | File | Topic | Levels | Items |
 |------|-------|--------|-------|
@@ -159,8 +166,11 @@ Each item has: sentence with `___` blank, 2-3 options, correct index, and explan
 | indirekte-rede.ts | Indirect speech (Konjunktiv I) | B2, C2 | 80 |
 | nominalisierung.ts | Nominalization | B2, C2 | 80 |
 | konjunktionen.ts | Conjunctions | B1, C2 | 80 |
+| modalverben.ts | Modal verbs | A2 | 30 |
+| infinitivkonstruktionen.ts | Infinitive constructions | B1 | 30 |
+| konditional-typen.ts | Conditional types | B2 | 30 |
 
-### English Topics (19 files, ~34 sets, ~810 items)
+### English Topics (20 files, ~35 sets, ~840 items)
 
 | File | Topic | Levels | Items |
 |------|-------|--------|-------|
@@ -183,6 +193,7 @@ Each item has: sentence with `___` blank, 2-3 options, correct index, and explan
 | formal-register-en.ts | Formal register | C2 | 30 |
 | used-to.ts | Used to (past habits) | A2 | 30 |
 | causative.ts | Causative have/get/make/let | C1 | 30 |
+| connectors.ts | Discourse connectors | B2 | 30 |
 
 ID convention: `{topic_abbrev}-{level}-{number}`, e.g. `se-a1-001`, `pp-b1-003`, `st-c1-012`.
 

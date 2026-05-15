@@ -1,13 +1,26 @@
 # Changelog
 
-## 2026-05-15 — Add German Komparativ & Superlativ Lesson
+## 2026-05-15 — Close All Cross-Language Grammar Gaps (12 new lessons)
 
 ### Added
-- **komparativ-superlativ.ts**: New choice exercise set with 30 items covering comparative and superlative forms (umlaut rules, irregular forms gut/viel/gern/nah, je...desto, attributive comparatives, am+sten predicative superlative, intensifiers viel/etwas)
-- **german.ts (curriculum)**: New lesson `de_b1_10` — Komparativ & Superlativ (B1, topicType `komparativ_superlativ`)
-- **german.ts (grammar)**: Grammar explanation for `de_b1_10` with rule + 3 examples in all 4 UI languages
-- **curriculum.ts (types)**: Added `komparativ_superlativ` to `GrammarTopicType` union
-- German lessons: 43 → 44, German choice items: ~690 → ~720
+- **German: Komparativ & Superlativ** (`de_b1_10`) — 30 choice items (umlaut rules, irregular forms, je...desto)
+- **German: Modalverben** (`de_a2_09`) — 30 choice items (können/müssen/dürfen/sollen/wollen/möchten)
+- **German: Infinitivkonstruktionen** (`de_b1_11`) — 30 choice items (um...zu, ohne...zu, statt...zu)
+- **German: Konditionaltypen** (`de_b2_08`) — 30 choice items (Typ I/II/III, mixed conditionals)
+- **Spanish: Pasiva** (`es_b1_09`) — 30 choice items (ser+pp vs. se-passive)
+- **Spanish: Relativos** (`es_b1_10`) — 30 choice items (que/quien/cual/donde/cuyo)
+- **Spanish: Modales** (`es_b1_11`) — 30 choice items (poder/deber/tener que/hay que/soler)
+- **French: Passif** (`fr_b1_10`) — 30 choice items (être+pp, par/de agent)
+- **French: Modaux** (`fr_b1_11`) — 30 choice items (pouvoir/devoir/falloir/savoir/vouloir)
+- **French: Conditionnels** (`fr_b2_08`) — 30 choice items (Type 1/2/3, mixed)
+- **French: Connecteurs** (`fr_b2_09`) — 30 choice items (cependant/néanmoins/par conséquent)
+- **English: Connectors** (`en_b2_08`) — 30 choice items (however/nevertheless/therefore/furthermore)
+- Grammar explanations added for all 12 new lessons (rule + 3 examples in 4 UI languages)
+- 12 new `GrammarTopicType` values added to type system
+
+### Changed
+- Lessons per language: Spanish 48, French 49, German 49, English 46
+- Grammar explanations: Spanish 48, French 49, German 50, English 46
 ## 2026-04-26 — Vocabulary Learning (Grammar-Integrated)
 
 ### Added

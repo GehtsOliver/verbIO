@@ -106,14 +106,14 @@ LingoDrill is a serious grammar drill tool for B1+ adults learning Spanish, Fren
 
 
 ## Current Scope
-- **CEFR Level System** — 6 levels (A1-C2), 45 lessons per language
+- **CEFR Level System** — 6 levels (A1-C2), 46-49 lessons per language
 - **Languages** — Spanish, French, German, and English (full curriculum, choice exercises, placement tests, grammar explanations)
 - **Onboarding** — Language selection → experience check → (if experienced: self-assessment → adaptive placement test → level result) with ProgressDots + Lingo mascot
 - **Lesson System** — Sequential lessons per level with conjugation + choice exercises
-- **Grammar Topics (Spanish)** — Conjugation, SER/ESTAR, POR/PARA, articles, pronouns, subjuntivo triggers, comparisons, prepositions, gerundio/infinitivo, verbal periphrases, uses of SE, mixed conditionals, reported speech, formal register, gustar-type verbs, conectores
-- **Grammar Topics (French)** — Conjugation, ETRE/AVOIR, articles, passe compose/imparfait, pronouns COD/COI, Y/EN, comparisons, subjunctive triggers, prepositions, subjunctive/indicative, gerondif/infinitif, concordance des temps, discours indirect, registre formel, partitifs, pronoms relatifs
-- **Grammar Topics (German)** — Conjugation, SEIN/HABEN, Artikel, Dativ/Akkusativ, trennbare Verben, Prateritum/Perfekt, Konjunktiv triggers, Relativsatze, Passiv, Prapositionen, indirekte Rede, Nominalisierung, Konjunktionen, nicht/kein, Adjektivdeklination, Komparativ/Superlativ
-- **Grammar Topics (English)** — Conjugation, articles, present simple/continuous, past simple/continuous, present perfect/past, countable/uncountable, comparatives, prepositions, going to/will, conditionals, modal verbs, passive, relative clauses, gerund/infinitive, reported speech, phrasal verbs, word order/inversion, formal register, used to, causative have/get
+- **Grammar Topics (Spanish)** — Conjugation, SER/ESTAR, POR/PARA, articles, pronouns, subjuntivo triggers, comparisons, prepositions, gerundio/infinitivo, verbal periphrases, uses of SE, mixed conditionals, reported speech, formal register, gustar-type verbs, conectores, passive voice, relative pronouns, modal verbs
+- **Grammar Topics (French)** — Conjugation, ETRE/AVOIR, articles, passe compose/imparfait, pronouns COD/COI, Y/EN, comparisons, subjunctive triggers, prepositions, subjunctive/indicative, gerondif/infinitif, concordance des temps, discours indirect, registre formel, partitifs, pronoms relatifs, passive voice, modal verbs, conditional types, discourse connectors
+- **Grammar Topics (German)** — Conjugation, SEIN/HABEN, Artikel, Dativ/Akkusativ, trennbare Verben, Prateritum/Perfekt, Konjunktiv triggers, Relativsatze, Passiv, Prapositionen, indirekte Rede, Nominalisierung, Konjunktionen, nicht/kein, Adjektivdeklination, Komparativ/Superlativ, Modalverben, Infinitivkonstruktionen, Konditionaltypen
+- **Grammar Topics (English)** — Conjugation, articles, present simple/continuous, past simple/continuous, present perfect/past, countable/uncountable, comparatives, prepositions, going to/will, conditionals, modal verbs, passive, relative clauses, gerund/infinitive, reported speech, phrasal verbs, word order/inversion, formal register, used to, causative have/get, discourse connectors
 - **Exercise Types** — Conjugation, fill-blank, translation, tense recognition, multiple choice
 - **Gamification** — XP system, combos, daily challenge, review mode, achievements (19 badges), streak freezes
 - **UX Polish** — Loro mascot (8 emotions), animations (XP popup, combo counter, correct flash, shake, score count-up), sound system, SessionComplete with medals
@@ -131,11 +131,11 @@ LingoDrill is a serious grammar drill tool for B1+ adults learning Spanish, Fren
 ### LingoDrill Coverage
 - **Verbs**: Spanish 2,043 (1,524 extended + 420 irregular + 100 overrides), French ~2,033 (1,810 extended + 323 irregular + 100 overrides), German 2,000 (1,726 extended + 197 irregular + 100 overrides), English ~2,077 (1,828 extended + 248 irregular + 100 overrides) — all deduplicated
 - **Irregular coverage**: ES ~100%, DE ~98%, FR ~87% (323/370), EN ~89% (248/280)
-- **Choice exercises**: Spanish 1,700, German ~920, French ~1,498, English 1,900 items (100 per set, static)
+- **Choice exercises**: Spanish ~1,790, German ~1,010, French ~1,618, English ~1,930 items (100 per set, static)
 - **Grammar templates**: German 1,080 combos (5 topics: artikel, sein-haben, nicht-kein, dativ-akkusativ, praeteritum-perfekt), Spanish 850 combos (5 topics: ser-estar, por-para, articulos, indefinido-imperfecto, gustar-verbos), French 774 combos (5 topics: etre-avoir, articles-fr, passe-compose-imparfait, partitifs, pronoms-y-en), English 842 combos (5 topics: articles, present-tenses, going-to-will, countable-uncountable, comparatives)
 - **Context sentences**: 150 per language (30 per category)
 - **Placement tests**: 54 questions per language (9 per CEFR level)
-- **Grammar explanations**: 45 per language (one per lesson)
+- **Grammar explanations**: 46-50 per language (one per lesson)
 - **Transformation exercises**: Spanish 30, French 20, German 20, English 20
 - **Diagnostic items**: 300 per language (60/area, 6/difficulty band) — all 4 languages complete. Seen-tracking prevents repeat items across tests.
 - **Dictionary entries**: ES 606, FR 596, DE 567, EN 676 — static word dictionaries for tap-to-translate (3-tier: dictionary → persistent cache → API)
