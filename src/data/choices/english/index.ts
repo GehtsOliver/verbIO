@@ -18,6 +18,7 @@ import { wordOrderSets } from './word-order';
 import { formalRegisterEnSets } from './formal-register-en';
 import { usedToSets } from './used-to';
 import { causativeSets } from './causative';
+import { connectorsSets } from './connectors';
 
 export {
   articlesEnSets,
@@ -39,6 +40,7 @@ export {
   formalRegisterEnSets,
   usedToSets,
   causativeSets,
+  connectorsSets,
 };
 
 const allSets: ChoiceExerciseSet[] = [
@@ -61,6 +63,7 @@ const allSets: ChoiceExerciseSet[] = [
   ...formalRegisterEnSets,
   ...usedToSets,
   ...causativeSets,
+  ...connectorsSets,
 ];
 
 const choiceExerciseMap = new Map<string, ChoiceExerciseSet>(

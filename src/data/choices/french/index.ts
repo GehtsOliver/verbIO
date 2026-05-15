@@ -14,6 +14,10 @@ import { discoursIndirectSets } from './discours-indirect';
 import { registreFormelSets } from './registre-formel';
 import { partitifsSets } from './partitifs';
 import { pronomsRelatifsSets } from './pronoms-relatifs';
+import { passifSets } from './passif';
+import { conditionnelsSets } from './conditionnels';
+import { modauxSets } from './modaux';
+import { connecteursSets } from './connecteurs';
 
 const allSets: ChoiceExerciseSet[] = [
   ...etreAvoirSets,
@@ -31,6 +35,10 @@ const allSets: ChoiceExerciseSet[] = [
   ...registreFormelSets,
   ...partitifsSets,
   ...pronomsRelatifsSets,
+  ...passifSets,
+  ...conditionnelsSets,
+  ...modauxSets,
+  ...connecteursSets,
 ];
 
 const choiceExerciseMap = new Map<string, ChoiceExerciseSet>(

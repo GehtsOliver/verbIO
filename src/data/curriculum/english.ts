@@ -755,6 +755,27 @@ export const englishCurriculum: LevelDefinition[] = [
         choiceDataId: 'prepositions_en_b2',
         exerciseCount: 10,
       },
+      {
+        id: 'en_b2_08',
+        level: 'B2',
+        order: 8,
+        topicType: 'connectors_en',
+        title: {
+          en: 'Discourse Connectors',
+          es: 'Discourse Connectors',
+          fr: 'Discourse Connectors',
+          de: 'Discourse Connectors',
+        },
+        description: {
+          en: 'However, therefore, furthermore, despite, whereas — linking ideas in formal English.',
+          es: 'Discourse Connectors',
+          fr: 'Discourse Connectors',
+          de: 'Discourse Connectors',
+        },
+        exerciseTypes: ['choice'],
+        choiceDataId: 'connectors_en_b2',
+        exerciseCount: 10,
+      },
     ],
   },
 

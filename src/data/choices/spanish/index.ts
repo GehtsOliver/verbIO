@@ -16,6 +16,9 @@ import { estiloIndirectoSets } from './estilo-indirecto';
 import { registroSets } from './registro';
 import { gustarVerbosSets } from './gustar-verbos';
 import { conectoresSets } from './conectores';
+import { pasivaSets } from './pasiva';
+import { relativosSets } from './relativos';
+import { modalesSets } from './modales';
 
 export {
   serEstarSets,
@@ -35,6 +38,9 @@ export {
   registroSets,
   gustarVerbosSets,
   conectoresSets,
+  pasivaSets,
+  relativosSets,
+  modalesSets,
 };
 
 const allSets: ChoiceExerciseSet[] = [
@@ -55,6 +61,9 @@ const allSets: ChoiceExerciseSet[] = [
   ...registroSets,
   ...gustarVerbosSets,
   ...conectoresSets,
+  ...pasivaSets,
+  ...relativosSets,
+  ...modalesSets,
 ];
 
 const choiceExerciseMap = new Map<string, ChoiceExerciseSet>(

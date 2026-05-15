@@ -887,4 +887,61 @@ export const spanishGrammarExplanations: Record<string, GrammarExplanation> = {
       },
     ],
   },
+
+  es_b1_09: {
+    rule: {
+      en: 'Spanish passive voice uses ser + past participle for actions (agent with "por") and estar + participle for resulting states. The pasiva refleja (se + verb) is more common in everyday speech than the ser-passive.',
+      es: 'La voz pasiva usa ser + participio para acciones (agente con "por") y estar + participio para estados resultantes. La pasiva refleja (se + verbo) es más frecuente en el habla cotidiana.',
+      fr: 'La voix passive espagnole utilise ser + participe passé pour les actions (agent avec « por ») et estar + participe pour les états résultants. La passive réfléchie (se + verbe) est plus courante à l\'oral.',
+      de: 'Das spanische Passiv verwendet ser + Partizip für Handlungen (Agens mit „por") und estar + Partizip für Zustände. Das reflexive Passiv (se + Verb) ist in der Alltagssprache häufiger.',
+    },
+    examples: [
+      {
+        sentence: 'El libro fue escrito por Cervantes.',
+        translation: { en: 'The book was written by Cervantes.', es: 'El libro fue escrito por Cervantes.', fr: 'Le livre a été écrit par Cervantès.', de: 'Das Buch wurde von Cervantes geschrieben.' },
+      },
+      {
+        sentence: 'Aquí se habla español.',
+        translation: { en: 'Spanish is spoken here.', es: 'Aquí se habla español.', fr: 'On parle espagnol ici.', de: 'Hier wird Spanisch gesprochen.' },
+      },
+    ],
+  },
+
+  es_b1_10: {
+    rule: {
+      en: 'Spanish relative pronouns: "que" (most common, for people/things), "quien/quienes" (people, after prepositions), "cuyo/a/os/as" (whose, agrees with the possessed noun), "donde" (where), "lo que" (what/which — referring to a whole idea), "el/la que" (the one who/which).',
+      es: 'Pronombres relativos: "que" (el más común, personas/cosas), "quien/es" (personas, tras preposición), "cuyo/a/os/as" (posesión, concuerda con lo poseído), "donde" (lugar), "lo que" (idea completa), "el/la que" (especificación).',
+      fr: 'Pronoms relatifs espagnols : « que » (le plus courant), « quien » (personnes, après préposition), « cuyo » (dont, s\'accorde avec le possédé), « donde » (où), « lo que » (ce qui/que), « el/la que » (celui/celle qui).',
+      de: 'Spanische Relativpronomen: „que" (am häufigsten), „quien" (Personen, nach Präposition), „cuyo" (dessen, kongruiert mit dem Besessenen), „donde" (wo), „lo que" (was — ganze Idee), „el/la que" (derjenige, der).',
+    },
+    examples: [
+      {
+        sentence: 'La mujer cuyo hijo ganó el premio está muy orgullosa.',
+        translation: { en: 'The woman whose son won the prize is very proud.', es: 'La mujer cuyo hijo ganó el premio está muy orgullosa.', fr: 'La femme dont le fils a gagné le prix est très fière.', de: 'Die Frau, deren Sohn den Preis gewann, ist sehr stolz.' },
+      },
+      {
+        sentence: 'Lo que me dijiste no es verdad.',
+        translation: { en: 'What you told me is not true.', es: 'Lo que me dijiste no es verdad.', fr: 'Ce que tu m\'as dit n\'est pas vrai.', de: 'Was du mir gesagt hast, stimmt nicht.' },
+      },
+    ],
+  },
+
+  es_b1_11: {
+    rule: {
+      en: 'Spanish modal distinctions: "poder" (physical ability/permission) vs "saber" (learned skill); "deber" (moral obligation) vs "tener que" (external necessity) vs "hay que" (impersonal necessity); "soler" (habitual action); "deber de" + infinitive (probability/supposition).',
+      es: 'Distinciones modales: "poder" (capacidad/permiso) vs "saber" (habilidad aprendida); "deber" (obligación moral) vs "tener que" (necesidad externa) vs "hay que" (necesidad impersonal); "soler" (acción habitual); "deber de" (probabilidad).',
+      fr: 'Distinctions modales : « poder » (capacité/permission) vs « saber » (compétence acquise) ; « deber » (obligation morale) vs « tener que » (nécessité externe) vs « hay que » (nécessité impersonnelle) ; « soler » (habitude) ; « deber de » (probabilité).',
+      de: 'Modale Unterscheidungen: „poder" (Fähigkeit/Erlaubnis) vs „saber" (erlernte Fertigkeit); „deber" (moralische Pflicht) vs „tener que" (äußere Notwendigkeit) vs „hay que" (unpersönliche Notwendigkeit); „soler" (Gewohnheit); „deber de" (Vermutung).',
+    },
+    examples: [
+      {
+        sentence: '¿Sabes nadar? — Sí, pero hoy no puedo, me duele el brazo.',
+        translation: { en: 'Can you swim? — Yes, but today I can\'t, my arm hurts.', es: '¿Sabes nadar? — Sí, pero hoy no puedo, me duele el brazo.', fr: 'Tu sais nager ? — Oui, mais aujourd\'hui je ne peux pas, j\'ai mal au bras.', de: 'Kannst du schwimmen? — Ja, aber heute kann ich nicht, mein Arm tut weh.' },
+      },
+      {
+        sentence: 'Hay que estudiar más para aprobar.',
+        translation: { en: 'One must study more to pass.', es: 'Hay que estudiar más para aprobar.', fr: 'Il faut étudier davantage pour réussir.', de: 'Man muss mehr lernen, um zu bestehen.' },
+      },
+    ],
+  },
 };

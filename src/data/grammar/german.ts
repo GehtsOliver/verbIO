@@ -898,4 +898,61 @@ export const germanGrammarExplanations: Record<string, GrammarExplanation> = {
       },
     ],
   },
+
+  de_a2_09: {
+    rule: {
+      en: 'German modal verbs: können (ability), dürfen (permission), müssen (necessity), sollen (obligation/hearsay), wollen (intention), möchten (polite wish), mögen (liking). Key contrast: "nicht müssen" = don\'t have to, "nicht dürfen" = not allowed to.',
+      es: 'Verbos modales alemanes: können (capacidad), dürfen (permiso), müssen (necesidad), sollen (obligación/rumor), wollen (intención), möchten (deseo cortés), mögen (gusto). Clave: "nicht müssen" = no tener que, "nicht dürfen" = no estar permitido.',
+      fr: 'Verbes modaux allemands : können (capacité), dürfen (permission), müssen (nécessité), sollen (obligation/ouï-dire), wollen (intention), möchten (souhait poli), mögen (goût). Clé : « nicht müssen » = ne pas être obligé, « nicht dürfen » = ne pas avoir le droit.',
+      de: 'Deutsche Modalverben: können (Fähigkeit), dürfen (Erlaubnis), müssen (Notwendigkeit), sollen (Aufforderung/Hörensagen), wollen (Absicht), möchten (höflicher Wunsch), mögen (Vorliebe). Wichtig: „nicht müssen" = nicht nötig, „nicht dürfen" = verboten.',
+    },
+    examples: [
+      {
+        sentence: 'Darf ich hier rauchen? — Nein, hier darf man nicht rauchen.',
+        translation: { en: 'May I smoke here? — No, you may not smoke here.', es: '¿Puedo fumar aquí? — No, no se puede fumar aquí.', fr: 'Puis-je fumer ici ? — Non, on n\'a pas le droit de fumer ici.', de: 'Darf ich hier rauchen? — Nein, hier darf man nicht rauchen.' },
+      },
+      {
+        sentence: 'Du musst heute nicht arbeiten. Du hast frei.',
+        translation: { en: 'You don\'t have to work today. You have the day off.', es: 'No tienes que trabajar hoy. Tienes el día libre.', fr: 'Tu n\'es pas obligé de travailler aujourd\'hui. Tu as congé.', de: 'Du musst heute nicht arbeiten. Du hast frei.' },
+      },
+    ],
+  },
+
+  de_b1_11: {
+    rule: {
+      en: 'German infinitive constructions: modal verbs, perception verbs (sehen, hören), lassen, gehen take bare infinitive. Most other verbs require zu-infinitive. Separable verbs insert zu between prefix and stem (aufzustehen). Purpose clauses use um...zu, ohne...zu (without), statt...zu (instead of).',
+      es: 'Construcciones de infinitivo alemanas: verbos modales, de percepción (sehen, hören), lassen, gehen usan infinitivo sin zu. La mayoría requiere zu-infinitivo. Verbos separables insertan zu entre prefijo y raíz (aufzustehen). Propósito: um...zu, ohne...zu (sin), statt...zu (en vez de).',
+      fr: 'Constructions infinitives allemandes : les modaux, verbes de perception (sehen, hören), lassen, gehen prennent l\'infinitif nu. La plupart des autres verbes exigent le zu-infinitif. Les verbes séparables insèrent zu entre préfixe et radical (aufzustehen). But : um...zu, ohne...zu (sans), statt...zu (au lieu de).',
+      de: 'Infinitivkonstruktionen: Modalverben, Wahrnehmungsverben (sehen, hören), lassen, gehen stehen mit bloßem Infinitiv. Die meisten anderen Verben verlangen den zu-Infinitiv. Trennbare Verben: zu steht zwischen Präfix und Stamm (aufzustehen). Zweck: um...zu, ohne...zu (ohne), statt...zu (anstatt).',
+    },
+    examples: [
+      {
+        sentence: 'Er versucht, das Problem zu lösen.',
+        translation: { en: 'He\'s trying to solve the problem.', es: 'Intenta resolver el problema.', fr: 'Il essaie de résoudre le problème.', de: 'Er versucht, das Problem zu lösen.' },
+      },
+      {
+        sentence: 'Sie ging weg, ohne sich zu verabschieden.',
+        translation: { en: 'She left without saying goodbye.', es: 'Se fue sin despedirse.', fr: 'Elle est partie sans dire au revoir.', de: 'Sie ging weg, ohne sich zu verabschieden.' },
+      },
+    ],
+  },
+
+  de_b2_08: {
+    rule: {
+      en: 'German conditional types: Real (wenn + Präsens → Präsens/Futur); Unreal present (wenn + Konjunktiv II → Konjunktiv II: wenn ich hätte, würde ich); Unreal past (wenn + hätte/wäre + PP → hätte/wäre + PP). "Falls" = if (more uncertain). Inversion can replace "wenn": Hätte ich Zeit, würde ich kommen.',
+      es: 'Condicionales alemanes: Real (wenn + presente); Irreal presente (wenn + Konjunktiv II); Irreal pasado (wenn + hätte/wäre + PP). "Falls" = si (más incierto). La inversión puede reemplazar "wenn": Hätte ich Zeit, würde ich kommen.',
+      fr: 'Conditionnels allemands : Réel (wenn + présent) ; Irréel présent (wenn + Konjunktiv II) ; Irréel passé (wenn + hätte/wäre + PP). « Falls » = si (plus incertain). L\'inversion peut remplacer « wenn » : Hätte ich Zeit, würde ich kommen.',
+      de: 'Deutsche Konditionaltypen: Real (wenn + Präsens); Irreal Gegenwart (wenn + Konjunktiv II); Irreal Vergangenheit (wenn + hätte/wäre + PP). „Falls" = wenn (unsicherer). Inversion kann „wenn" ersetzen: Hätte ich Zeit, würde ich kommen.',
+    },
+    examples: [
+      {
+        sentence: 'Wenn ich mehr Zeit hätte, würde ich öfter reisen.',
+        translation: { en: 'If I had more time, I would travel more often.', es: 'Si tuviera más tiempo, viajaría más a menudo.', fr: 'Si j\'avais plus de temps, je voyagerais plus souvent.', de: 'Wenn ich mehr Zeit hätte, würde ich öfter reisen.' },
+      },
+      {
+        sentence: 'Hätte er gewusst, dass sie kommt, hätte er sich vorbereitet.',
+        translation: { en: 'Had he known she was coming, he would have prepared.', es: 'Si hubiera sabido que ella venía, se habría preparado.', fr: 'S\'il avait su qu\'elle venait, il se serait préparé.', de: 'Hätte er gewusst, dass sie kommt, hätte er sich vorbereitet.' },
+      },
+    ],
+  },
 };

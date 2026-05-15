@@ -927,4 +927,80 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
       },
     ],
   },
+
+  fr_b1_10: {
+    rule: {
+      en: 'French passive voice: être + past participle (agrees with subject). The agent is introduced by "par". In spoken French, "on" + active verb is often preferred. The passive can appear in any tense: est aimé, a été aimé, sera aimé.',
+      es: 'Voz pasiva francesa: être + participio pasado (concuerda con el sujeto). El agente se introduce con "par". En francés hablado, "on" + verbo activo es preferido. El pasivo puede aparecer en cualquier tiempo.',
+      fr: 'Voix passive : être + participe passé (accord avec le sujet). Le complément d\'agent est introduit par « par ». À l\'oral, « on » + verbe actif est souvent préféré. Le passif peut s\'utiliser à tous les temps.',
+      de: 'Französisches Passiv: être + Partizip Perfekt (kongruiert mit dem Subjekt). Das Agens wird mit „par" eingeführt. Im gesprochenen Französisch wird „on" + aktives Verb bevorzugt. Das Passiv kann in allen Zeiten stehen.',
+    },
+    examples: [
+      {
+        sentence: 'La lettre a été envoyée par le directeur.',
+        translation: { en: 'The letter was sent by the director.', es: 'La carta fue enviada por el director.', fr: 'La lettre a été envoyée par le directeur.', de: 'Der Brief wurde vom Direktor geschickt.' },
+      },
+      {
+        sentence: 'On parle français ici.',
+        translation: { en: 'French is spoken here.', es: 'Aquí se habla francés.', fr: 'On parle français ici.', de: 'Hier wird Französisch gesprochen.' },
+      },
+    ],
+  },
+
+  fr_b1_11: {
+    rule: {
+      en: 'French modal distinctions: "pouvoir" (physical ability/permission) vs "savoir" (learned skill); "devoir" (obligation, probability in indicative, advice in conditionnel); "il faut" (impersonal necessity); "vouloir" (want, polite wish in conditionnel: "je voudrais"). "Puis-je" is the formal form of "peux-je".',
+      es: 'Distinciones modales francesas: "pouvoir" (capacidad/permiso) vs "savoir" (habilidad aprendida); "devoir" (obligación, probabilidad en indicativo, consejo en condicional); "il faut" (necesidad impersonal); "vouloir" (querer, deseo cortés en condicional).',
+      fr: 'Distinctions modales : « pouvoir » (capacité/permission) vs « savoir » (compétence acquise) ; « devoir » (obligation, probabilité à l\'indicatif, conseil au conditionnel) ; « il faut » (nécessité impersonnelle) ; « vouloir » (volonté, souhait poli au conditionnel : « je voudrais »).',
+      de: 'Französische Modalverben: „pouvoir" (Fähigkeit/Erlaubnis) vs „savoir" (erlernte Fertigkeit); „devoir" (Pflicht, Wahrscheinlichkeit im Indikativ, Rat im Conditionnel); „il faut" (unpersönliche Notwendigkeit); „vouloir" (wollen, höflicher Wunsch im Conditionnel).',
+    },
+    examples: [
+      {
+        sentence: 'Je sais nager, mais je ne peux pas aujourd\'hui.',
+        translation: { en: 'I know how to swim, but I can\'t today.', es: 'Sé nadar, pero hoy no puedo.', fr: 'Je sais nager, mais je ne peux pas aujourd\'hui.', de: 'Ich kann schwimmen, aber heute kann ich nicht.' },
+      },
+      {
+        sentence: 'Il doit être midi. Le soleil est haut.',
+        translation: { en: 'It must be noon. The sun is high.', es: 'Debe ser mediodía. El sol está alto.', fr: 'Il doit être midi. Le soleil est haut.', de: 'Es muss Mittag sein. Die Sonne steht hoch.' },
+      },
+    ],
+  },
+
+  fr_b2_08: {
+    rule: {
+      en: 'French conditional types: Type 1 (si + présent → futur/impératif) for real conditions; Type 2 (si + imparfait → conditionnel présent) for hypothetical present; Type 3 (si + plus-que-parfait → conditionnel passé) for unreal past. Never use futur or conditionnel directly after "si".',
+      es: 'Tipos condicionales franceses: Tipo 1 (si + presente → futuro) para condiciones reales; Tipo 2 (si + imperfecto → condicional presente) para hipotéticas del presente; Tipo 3 (si + pluscuamperfecto → condicional pasado) para irreales del pasado. Nunca futuro ni condicional directamente después de "si".',
+      fr: 'Types de conditionnel : Type 1 (si + présent → futur/impératif) pour les conditions réelles ; Type 2 (si + imparfait → conditionnel présent) pour l\'hypothèse présente ; Type 3 (si + plus-que-parfait → conditionnel passé) pour l\'irréel du passé. Jamais de futur ni de conditionnel directement après « si ».',
+      de: 'Französische Konditionaltypen: Typ 1 (si + Präsens → Futur) für reale Bedingungen; Typ 2 (si + Imparfait → Conditionnel présent) für hypothetische Gegenwart; Typ 3 (si + Plus-que-parfait → Conditionnel passé) für irreale Vergangenheit. Nie Futur oder Conditionnel direkt nach „si".',
+    },
+    examples: [
+      {
+        sentence: 'Si j\'avais su, je ne serais pas venu.',
+        translation: { en: 'If I had known, I wouldn\'t have come.', es: 'Si hubiera sabido, no habría venido.', fr: 'Si j\'avais su, je ne serais pas venu.', de: 'Wenn ich es gewusst hätte, wäre ich nicht gekommen.' },
+      },
+      {
+        sentence: 'Si tu viens demain, nous irons au cinéma.',
+        translation: { en: 'If you come tomorrow, we\'ll go to the cinema.', es: 'Si vienes mañana, iremos al cine.', fr: 'Si tu viens demain, nous irons au cinéma.', de: 'Wenn du morgen kommst, gehen wir ins Kino.' },
+      },
+    ],
+  },
+
+  fr_b2_09: {
+    rule: {
+      en: 'French discourse connectors link ideas logically: concession (cependant, néanmoins, pourtant, toutefois, bien que + subj., malgré + noun), cause (à cause de, grâce à, en raison de, puisque), consequence (par conséquent, donc, ainsi, c\'est pourquoi), contrast (en revanche, par contre, tandis que, alors que), addition (de plus, en outre, par ailleurs, qui plus est).',
+      es: 'Conectores franceses: concesión (cependant, néanmoins, pourtant, bien que + subj.), causa (à cause de, grâce à, puisque), consecuencia (par conséquent, donc, ainsi), contraste (en revanche, tandis que, alors que), adición (de plus, en outre, par ailleurs).',
+      fr: 'Connecteurs logiques : concession (cependant, néanmoins, pourtant, toutefois, bien que + subj., malgré + nom), cause (à cause de, grâce à, en raison de, puisque), conséquence (par conséquent, donc, ainsi), contraste (en revanche, par contre, tandis que), addition (de plus, en outre, par ailleurs, qui plus est).',
+      de: 'Französische Diskurskonnektoren: Konzession (cependant, néanmoins, bien que + Subj.), Ursache (à cause de, grâce à, puisque), Konsequenz (par conséquent, donc, ainsi), Kontrast (en revanche, tandis que, alors que), Ergänzung (de plus, en outre, par ailleurs).',
+    },
+    examples: [
+      {
+        sentence: 'Bien qu\'il soit fatigué, il continue de travailler.',
+        translation: { en: 'Although he is tired, he keeps working.', es: 'Aunque esté cansado, sigue trabajando.', fr: 'Bien qu\'il soit fatigué, il continue de travailler.', de: 'Obwohl er müde ist, arbeitet er weiter.' },
+      },
+      {
+        sentence: 'Il a réussi grâce à son travail acharné.',
+        translation: { en: 'He succeeded thanks to his hard work.', es: 'Tuvo éxito gracias a su trabajo duro.', fr: 'Il a réussi grâce à son travail acharné.', de: 'Er hatte Erfolg dank seiner harten Arbeit.' },
+      },
+    ],
+  },
 };

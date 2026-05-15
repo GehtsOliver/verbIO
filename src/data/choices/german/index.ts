@@ -14,6 +14,9 @@ import { konjunktionenSets } from './konjunktionen';
 import { nichtKeinSets } from './nicht-kein';
 import { adjektivdeklinationSets } from './adjektivdeklination';
 import { komparativSuperlativSets } from './komparativ-superlativ';
+import { infinitivkonstruktionenSets } from './infinitivkonstruktionen';
+import { konditionalTypenSets } from './konditional-typen';
+import { modalverbenSets } from './modalverben';
 
 const allSets: ChoiceExerciseSet[] = [
   ...seinHabenSets,
@@ -31,6 +34,9 @@ const allSets: ChoiceExerciseSet[] = [
   ...nichtKeinSets,
   ...adjektivdeklinationSets,
   ...komparativSuperlativSets,
+  ...infinitivkonstruktionenSets,
+  ...konditionalTypenSets,
+  ...modalverbenSets,
 ];
 
 const choiceExerciseMap = new Map<string, ChoiceExerciseSet>(

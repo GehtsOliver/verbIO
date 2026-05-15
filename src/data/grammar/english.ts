@@ -1019,4 +1019,23 @@ export const englishGrammarExplanations: Record<string, GrammarExplanation> = {
       },
     ],
   },
+
+  en_b2_08: {
+    rule: {
+      en: 'English discourse connectors link ideas: concession (however, nevertheless, nonetheless, yet, although, even though, despite + noun/-ing, in spite of), consequence (therefore, consequently, as a result, hence, thus, accordingly), contrast (in contrast, on the other hand, by contrast, whereas, on the contrary), addition (furthermore, moreover, in addition, besides, what is more).',
+      es: 'Conectores discursivos ingleses: concesión (however, nevertheless, despite, although), consecuencia (therefore, consequently, as a result), contraste (in contrast, on the other hand, whereas), adición (furthermore, moreover, in addition, besides).',
+      fr: 'Connecteurs discursifs anglais : concession (however, nevertheless, despite, although), conséquence (therefore, consequently, as a result), contraste (in contrast, on the other hand, whereas), addition (furthermore, moreover, in addition, besides).',
+      de: 'Englische Diskurskonnektoren: Konzession (however, nevertheless, despite, although), Konsequenz (therefore, consequently, as a result), Kontrast (in contrast, on the other hand, whereas), Ergänzung (furthermore, moreover, in addition, besides).',
+    },
+    examples: [
+      {
+        sentence: 'Despite the rain, the event was a great success.',
+        translation: { en: 'Despite the rain, the event was a great success.', es: 'A pesar de la lluvia, el evento fue un gran éxito.', fr: 'Malgré la pluie, l\'événement a été un grand succès.', de: 'Trotz des Regens war die Veranstaltung ein großer Erfolg.' },
+      },
+      {
+        sentence: 'The salary is low. Furthermore, the working hours are long.',
+        translation: { en: 'The salary is low. Furthermore, the working hours are long.', es: 'El salario es bajo. Además, las horas de trabajo son largas.', fr: 'Le salaire est bas. De plus, les heures de travail sont longues.', de: 'Das Gehalt ist niedrig. Darüber hinaus sind die Arbeitszeiten lang.' },
+      },
+    ],
+  },
 };

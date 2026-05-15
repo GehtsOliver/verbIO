@@ -70,20 +70,23 @@ LingoDrill is a CEFR level-based (A1-C2) language learning app for Spanish, Fren
 
 ## Data Volume
 - **Verbs**: Spanish 100, German 100, French 100, English 100
-- **Choice exercises**: Spanish 30 items/set (21 sets = 630 items), German 30 items/set (15 files, ~720 items), French 30 items/set (15 files, ~588 items), English 30 items/set (19 files, 1095 items)
+- **Choice exercises**: Spanish 30 items/set (20 files, 24 sets, 485 items), German 30 items/set (17 files, 31 sets, ~780 items), French 30 items/set (19 files, 32 sets, ~708 items), English 30 items/set (20 files, 35 sets, ~1125 items)
 - **Context sentences**: Spanish 150 (30/category), German 150 (30/category), French 150 (30/category), English 150 (30/category)
 - **Placement tests**: 54 questions each (9 per CEFR level)
-- **Grammar explanations**: 45 per language (one per lesson)
+- **Grammar explanations**: Spanish 46, French 47, German 46, English 44 (one per lesson)
 
 ## Current Scope
-- **CEFR Level System** — 6 levels (A1-C2), 45 lessons per language
+- **CEFR Level System** — 6 levels (A1-C2), 44-47 lessons per language
 - **Languages** — Spanish, French, German, and English (full curriculum, choice exercises, placement tests, grammar explanations)
 - **Onboarding** — Language selection → experience check → (if experienced: self-assessment → adaptive placement test → level result) with ProgressDots + Lingo mascot
 - **Lesson System** — Sequential lessons per level with conjugation + choice exercises
 - **Grammar Topics (Spanish)** — Conjugation, SER/ESTAR, POR/PARA, articles, pronouns, subjuntivo triggers, comparisons, prepositions, gerundio/infinitivo, verbal periphrases, uses of SE, mixed conditionals, reported speech, formal register, gustar-type verbs, conectores
 - **Grammar Topics (French)** — Conjugation, ETRE/AVOIR, articles, passe compose/imparfait, pronouns COD/COI, Y/EN, comparisons, subjunctive triggers, prepositions, subjunctive/indicative, gerondif/infinitif, concordance des temps, discours indirect, registre formel, partitifs, pronoms relatifs
-- **Grammar Topics (German)** — Conjugation, SEIN/HABEN, Artikel, Dativ/Akkusativ, trennbare Verben, Prateritum/Perfekt, Konjunktiv triggers, Relativsatze, Passiv, Prapositionen, indirekte Rede, Nominalisierung, Konjunktionen, nicht/kein, Adjektivdeklination, Komparativ/Superlativ
 - **Grammar Topics (English)** — Conjugation, articles, present simple/continuous, past simple/continuous, present perfect/past, countable/uncountable, comparatives, prepositions, going to/will, conditionals, modal verbs, passive, relative clauses, gerund/infinitive, reported speech, phrasal verbs, word order/inversion, formal register, used to, causative have/get
+- **Grammar Topics (Spanish)** — Conjugation, SER/ESTAR, POR/PARA, articles, pronouns, subjuntivo triggers, comparisons, prepositions, gerundio/infinitivo, verbal periphrases, uses of SE, mixed conditionals, reported speech, formal register, gustar-type verbs, conectores, passive voice, relative pronouns, modal verbs
+- **Grammar Topics (French)** — Conjugation, ETRE/AVOIR, articles, passe compose/imparfait, pronouns COD/COI, Y/EN, comparisons, subjunctive triggers, prepositions, subjunctive/indicative, gerondif/infinitif, concordance des temps, discours indirect, registre formel, partitifs, pronoms relatifs, passive voice, conditional types, modal verbs, discourse connectors
+- **Grammar Topics (German)** — Conjugation, SEIN/HABEN, Artikel, Dativ/Akkusativ, trennbare Verben, Prateritum/Perfekt, Konjunktiv triggers, Relativsatze, Passiv, Prapositionen, indirekte Rede, Nominalisierung, Konjunktionen, nicht/kein, Adjektivdeklination, Komparativ/Superlativ, Modalverben, Infinitivkonstruktionen, Konditionaltypen
+- **Grammar Topics (English)** — Conjugation, articles, present simple/continuous, past simple/continuous, present perfect/past, countable/uncountable, comparatives, prepositions, going to/will, conditionals, modal verbs, passive, relative clauses, gerund/infinitive, reported speech, phrasal verbs, word order/inversion, formal register, used to, causative have/get, discourse connectors
 - **Exercise Types** — Conjugation, fill-blank, translation, tense recognition, multiple choice
 - **Gamification** — XP system, combos, daily challenge, review mode, achievements (19 badges), streak freezes
 - **UX Polish** — Loro mascot (8 emotions), animations (XP popup, combo counter, correct flash, shake, score count-up), sound system, SessionComplete with medals
