@@ -8,6 +8,7 @@ import { Button } from '../ui/Button';
 import { useTranslation } from 'react-i18next';
 import { useSettingsStore } from '../../stores/settings-store';
 import { tensesByLanguage } from '../../data/tenses';
+import { TappableText } from './TappableText';
 
 interface Props {
   exercise: TenseRecognitionExerciseType;
@@ -19,6 +20,7 @@ export function TenseRecognitionExerciseView({ exercise, onSubmit }: Props) {
   const { colors } = useTheme();
   const { t } = useTranslation();
   const practiceLanguage = useSettingsStore((s) => s.practiceLanguage);
+  const uiLanguage = useSettingsStore((s) => s.uiLanguage);
   const tenseDefs = tensesByLanguage[practiceLanguage];
 
   const options = exercise.options.map((tense) => {
@@ -34,9 +36,13 @@ export function TenseRecognitionExerciseView({ exercise, onSubmit }: Props) {
       <Text style={[typography.caption, { color: colors.textSecondary, marginBottom: 8 }]}>
         {t('exercise.recognizeTense')}
       </Text>
-      <Text style={[typography.h3, { color: colors.text, marginBottom: 24, textAlign: 'center' }]}>
-        "{exercise.sentence}"
-      </Text>
+      <TappableText
+        text={`"${exercise.sentence}"`}
+        sentence={exercise.sentence}
+        practiceLanguage={practiceLanguage}
+        uiLanguage={uiLanguage}
+        style={[typography.h3, { color: colors.text, marginBottom: 24, textAlign: 'center' }]}
+      />
       <RadioGroup options={options} selected={selected} onSelect={setSelected} />
       <Button
         title={t('exercise.check')}

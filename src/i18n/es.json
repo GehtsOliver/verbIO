@@ -1,4 +1,11 @@
 {
+  "tabs": {
+    "grammar": "Gramática",
+    "verbs": "Verbos",
+    "vocab": "Vocabulario",
+    "diagnostics": "Progreso",
+    "settings": "Ajustes"
+  },
   "common": {
     "start": "Empezar",
     "next": "Siguiente",
@@ -12,7 +19,13 @@
     "score": "Puntuación",
     "exercise": "Ejercicio",
     "exercises": "Ejercicios",
-    "tensesForms": "Tiempos verbales"
+    "tensesForms": "Tiempos verbales",
+    "all": "Todos los niveles",
+    "retry": "Reintentar",
+    "verbs": "verbos",
+    "verb": "verbo",
+    "verbNotFound": "Verbo no encontrado",
+    "exportFailed": "Error en la exportación. Inténtalo de nuevo."
   },
   "onboarding": {
     "welcome": "¡Bienvenido a Loro Grammar!",
@@ -46,7 +59,27 @@
     "dailyChallenge": "Desafío Diario",
     "dailyChallengeDesc": "5 preguntas — 2x XP",
     "reviewMode": "Repaso",
-    "reviewModeDesc": "{{count}} ejercicios para repasar"
+    "reviewModeDesc": "{{count}} ejercicios para repasar",
+    "searchPlaceholder": "Buscar temas...",
+    "reviewDue": "Repaso",
+    "reviewDueDesc": "{{count}} ejercicios pendientes de repaso",
+    "recommended": "Recomendado",
+    "randomDrill": "Ejercicios aleatorios",
+    "randomDrillDesc": "Ejercicios mixtos de todos los temas {{level}}",
+    "review": "Gramática",
+    "reviewSub": "Repetición espaciada",
+    "vocabReview": "Vocabulario",
+    "vocabReviewSub": "Repaso de palabras",
+    "dueCount": "{{count}} pendientes",
+    "noDue": "Todo al día",
+    "lastAccuracy": "{{accuracy}}% acierto",
+    "daysAgo": "hace {{count}}d",
+    "noTestYet": "Haz un test diagnóstico para ver tu nivel",
+    "drillWeaknesses": "Practicar debilidades",
+    "weakAreas": "{{count}} áreas bajo 60%"
+  },
+  "review": {
+    "title": "Repaso"
   },
   "tenseSelection": {
     "title": "Seleccionar Tiempos",
@@ -63,12 +96,19 @@
     "typeAnswer": "Escribe tu respuesta...",
     "check": "Comprobar",
     "accentWarning": "Correcto, pero ojo con el acento: {{correct}}",
+    "nearMiss": "¡Casi! Respuesta correcta: {{correct}}",
     "explanation": "Explicación",
     "sessionComplete": "¡Sesión Completada!",
     "yourScore": "Tu puntuación: {{score}}/{{total}}",
     "accuracy": "Precisión: {{percent}}%",
     "backToHome": "Volver al Inicio",
-    "of": "de"
+    "moreExercises": "Más ejercicios",
+    "of": "de",
+    "explainMore": "Explicar",
+    "thinking": "Pensando...",
+    "aiExplanation": "Explicación IA",
+    "alternativeAccepted": "Alternativa válida",
+    "validating": "Verificando alternativa..."
   },
   "progress": {
     "title": "Progreso",
@@ -169,21 +209,147 @@
   "settings": {
     "title": "Ajustes",
     "displayLanguage": "Idioma de la interfaz",
+    "practiceLanguage": "Idioma de práctica",
     "level": "Tu nivel",
     "resetProgress": "Restablecer progreso",
     "resetConfirmTitle": "¿Restablecer todo el progreso?",
     "resetConfirmMessage": "Esto eliminará todo tu progreso y reiniciará la introducción. Esta acción no se puede deshacer.",
     "resetConfirm": "Restablecer",
     "resetCancel": "Cancelar",
-    "exerciseCount": "Ejercicios por sesión",
+    "exerciseCount": "Ejercicios de gramática por sesión",
     "exerciseCountOption": "{{count}} ejercicios",
+    "verbExerciseCount": "Ejercicios de verbos por sesión",
     "dailyGoal": "Meta diaria (XP)",
     "sounds": "Sonidos",
     "soundOn": "Activado",
-    "soundOff": "Desactivado"
+    "soundOff": "Desactivado",
+    "accentMode": "Acentos",
+    "accentLoose": "Tolerante",
+    "accentStrict": "Estricto",
+    "accentLooseDesc": "Acepta respuestas sin acentos (con aviso)",
+    "accentStrictDesc": "Los acentos deben ser correctos",
+    "exportData": "Exportar datos (CSV)"
   },
   "explanation": {
     "examples": "Ejemplos",
     "startExercises": "Comenzar ejercicios"
+  },
+  "session": {
+    "exitTitle": "¿Salir de la sesión?",
+    "exitMessage": "Tu progreso en esta sesión se perderá.",
+    "stay": "Quedarse",
+    "leave": "Salir"
+  },
+  "sessionHistory": {
+    "title": "Sesiones recientes",
+    "weeklyAccuracy": "Precisión semanal",
+    "noSessions": "Sin sesiones aún",
+    "accuracy": "{{accuracy}}%",
+    "exercises": "{{count}} ejercicios",
+    "drill": "Drill",
+    "lesson": "Lección",
+    "sprint": "Sprint",
+    "review": "Repaso",
+    "diagnostic": "Diagnóstico",
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "daysAgo": "hace {{count}}d"
+  },
+  "retestPrompt": {
+    "title": "¿Hora de un re-test?",
+    "message": "Tu último diagnóstico fue hace {{days}} días. Repítelo para ver tu progreso.",
+    "action": "Repetir test",
+    "dismiss": "Después"
+  },
+  "sprint": {
+    "score": "Puntuación",
+    "gameOver": "¡Sprint completado!",
+    "correct": "Correctas",
+    "total": "Total"
+  },
+  "verb": {
+    "search": "Buscar verbos...",
+    "startDrill": "Iniciar drill",
+    "selectTenses": "Seleccionar tiempos",
+    "irregular": "Irregular",
+    "markDifficult": "Marcar como difícil",
+    "problemVerbs": "Mis verbos difíciles",
+    "drillAll": "Practicar todos",
+    "allTenses": "Seleccionar todos",
+    "noTenses": "Deseleccionar todos",
+    "conjugationTable": "Tabla de conjugación",
+    "items": "Ejercicios",
+    "noVerbs": "No se encontraron verbos",
+    "tenseCount": "{{count}} tiempos seleccionados",
+    "verbPairs": "Pares de verbos"
+  },
+  "vocab": {
+    "title": "Vocabulario",
+    "dueCount": "{{count}} pendientes",
+    "startReview": "Repasar ahora",
+    "emptyState": "Las palabras que busques o respondas mal aparecerán aquí.",
+    "searchPlaceholder": "Buscar palabras...",
+    "sortAlpha": "A-Z",
+    "sortNewest": "Recientes",
+    "sortWeakest": "Más débiles",
+    "know": "Lo sé",
+    "dontKnow": "No lo sé",
+    "showTranslation": "Mostrar",
+    "translateWord": "Traduce esta palabra",
+    "source_lookup": "Consultada",
+    "source_error": "De error",
+    "whatMeans": "¿Qué significa esto?"
+  },
+  "diagnostics": {
+    "title": "Diagnóstico",
+    "noDataYet": "Aún no hay datos de errores. Completa algunos ejercicios para ver tu diagnóstico.",
+    "errorPatterns": "Patrones de error",
+    "frequentTopic": "Tema frecuente",
+    "frequentTense": "Tiempo frecuente",
+    "confusionPair": "Par de confusión",
+    "errors": "errores",
+    "drillThis": "Practicar",
+    "weeklyTrend": "Tendencia semanal de errores",
+    "sm2Queue": "Cola de repaso",
+    "dueItems": "{{count}} elementos pendientes",
+    "noDueItems": "No hay elementos pendientes de repaso",
+    "topicMastery": "Dominio por tema",
+    "totalErrors": "Errores totales",
+    "last30Days": "Últimos 30 días",
+    "statsOverview": "Resumen",
+    "accuracy": "Precisión",
+    "lessonsCompleted": "Lecciones",
+    "exercisesDone": "Ejercicios",
+    "sectionDiagnosis": "Diagnóstico",
+    "sectionPractice": "Práctica"
+  },
+  "diagnostic": {
+    "title": "Diagnóstico Gramatical",
+    "introDescription": "Este test analiza tu nivel gramatical en 5 áreas. Se adapta a tu nivel — las preguntas se vuelven más fáciles o difíciles según tus respuestas.",
+    "duration": "6-8 minutos, máx. 25 preguntas",
+    "areas": "5 áreas gramaticales evaluadas independientemente",
+    "adaptive": "Dificultad adaptativa — encuentra tu nivel",
+    "startTest": "Comenzar Test",
+    "retakeTest": "Repetir Test",
+    "startLearning": "Empezar",
+    "lastTest": "Último test: {{date}} — Nivel {{level}}",
+    "noItems": "Aún no hay ítems de diagnóstico para este idioma.",
+    "preparing": "Preparando test de diagnóstico…",
+    "findError": "Encuentra el error gramatical:",
+    "grammarProfile": "Perfil Gramatical (Orientación CEFR)",
+    "strengths": "Fortalezas",
+    "weaknesses": "Puntos débiles",
+    "allAreas": "Todas las áreas",
+    "drill": "Practicar",
+    "grammarTest": "Diagnóstico Gramatical",
+    "grammarTestDesc": "Evalúa tu nivel gramatical",
+    "grammarTestRetake": "Repetir — Último: {{level}}",
+    "area": {
+      "indicative_tenses": "Indicativo",
+      "subjuntivo": "Subjuntivo",
+      "conditional_hypotheses": "Condicional",
+      "mood_distinction": "Modo",
+      "structural_grammar": "Estructura"
+    }
   }
 }

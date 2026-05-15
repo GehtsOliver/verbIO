@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView } from 'react-native';
+import { View, Text, StyleSheet, Pressable, SafeAreaView } from 'react-native';
+import Animated, { useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
 import { useRouter } from 'expo-router';
 import { useTheme, typography } from '../../src/theme';
 import { useSettingsStore } from '../../src/stores/settings-store';
@@ -8,47 +9,113 @@ import { Ionicons } from '@expo/vector-icons';
 import { UILanguage } from '../../src/types';
 import { ProgressDots } from '../../src/components/onboarding/ProgressDots';
 
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
 const SCREEN_TEXTS: Record<UILanguage, {
   title: string;
-  subtitle: string;
-  yes: string;
-  yesDesc: string;
-  no: string;
-  noDesc: string;
+  experienced: string;
+  experiencedDesc: string;
+  basics: string;
+  basicsDesc: string;
+  beginner: string;
+  beginnerDesc: string;
 }> = {
   en: {
-    title: 'Do you have any experience?',
-    subtitle: 'Have you studied this language before?',
-    yes: 'Yes, I have some experience',
-    yesDesc: 'We\'ll find the right level for you with a short test.',
-    no: 'No, I\'m starting from scratch',
-    noDesc: 'We\'ll start you at the beginner level.',
+    title: 'What\'s your level?',
+    experienced: 'I have solid experience',
+    experiencedDesc: 'We\'ll find your exact level with a short diagnostic test (~6 min).',
+    basics: 'I know the basics',
+    basicsDesc: 'Some vocabulary and simple grammar — we\'ll start at A2.',
+    beginner: 'Starting from zero',
+    beginnerDesc: 'No prior knowledge — we\'ll start at the very beginning.',
   },
   es: {
-    title: '¿Tienes experiencia previa?',
-    subtitle: '¿Has estudiado este idioma antes?',
-    yes: 'Sí, tengo algo de experiencia',
-    yesDesc: 'Encontraremos tu nivel con un test corto.',
-    no: 'No, empiezo desde cero',
-    noDesc: 'Empezaremos en el nivel principiante.',
+    title: '¿Cuál es tu nivel?',
+    experienced: 'Tengo buena experiencia',
+    experiencedDesc: 'Encontraremos tu nivel exacto con un test diagnóstico corto (~6 min).',
+    basics: 'Conozco lo básico',
+    basicsDesc: 'Algo de vocabulario y gramática simple — empezamos en A2.',
+    beginner: 'Empiezo desde cero',
+    beginnerDesc: 'Sin conocimientos previos — empezamos desde el principio.',
   },
   fr: {
-    title: 'Avez-vous de l\'expérience ?',
-    subtitle: 'Avez-vous déjà étudié cette langue ?',
-    yes: 'Oui, j\'ai de l\'expérience',
-    yesDesc: 'Nous trouverons votre niveau avec un test court.',
-    no: 'Non, je commence de zéro',
-    noDesc: 'Nous commencerons au niveau débutant.',
+    title: 'Quel est votre niveau ?',
+    experienced: 'J\'ai une bonne expérience',
+    experiencedDesc: 'Nous trouverons votre niveau exact avec un test diagnostique court (~6 min).',
+    basics: 'Je connais les bases',
+    basicsDesc: 'Du vocabulaire et de la grammaire simple — on commence à A2.',
+    beginner: 'Je pars de zéro',
+    beginnerDesc: 'Aucune connaissance préalable — on commence au tout début.',
   },
   de: {
-    title: 'Hast du Vorkenntnisse?',
-    subtitle: 'Hast du diese Sprache schon einmal gelernt?',
-    yes: 'Ja, ich habe Vorkenntnisse',
-    yesDesc: 'Wir finden dein Niveau mit einem kurzen Test.',
-    no: 'Nein, ich fange bei null an',
-    noDesc: 'Wir starten auf dem Anfänger-Niveau.',
+    title: 'Wie ist dein Kenntnisstand?',
+    experienced: 'Ich habe gute Vorkenntnisse',
+    experiencedDesc: 'Wir finden dein genaues Niveau mit einem kurzen Diagnosetest (~6 Min.).',
+    basics: 'Ich kenne die Grundlagen',
+    basicsDesc: 'Etwas Wortschatz und einfache Grammatik — wir starten bei A2.',
+    beginner: 'Ich fange bei null an',
+    beginnerDesc: 'Keine Vorkenntnisse — wir starten ganz am Anfang.',
   },
 };
+
+function OptionCard({
+  icon,
+  iconColor,
+  iconBg,
+  title,
+  description,
+  colors,
+  onPress,
+}: {
+  icon: string;
+  iconColor: string;
+  iconBg: string;
+  title: string;
+  description: string;
+  colors: any;
+  onPress: () => void;
+}) {
+  const scale = useSharedValue(1);
+  const elev = useSharedValue(3);
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: scale.value }],
+    shadowOpacity: elev.value * 0.027,
+    elevation: elev.value,
+  }));
+
+  return (
+    <AnimatedPressable
+      style={[styles.optionCard, { backgroundColor: colors.card, borderColor: colors.border }, animatedStyle]}
+      onPress={onPress}
+      onHoverIn={() => {
+        scale.value = withSpring(1.03, { damping: 12, stiffness: 180 });
+        elev.value = withSpring(8, { damping: 12, stiffness: 180 });
+      }}
+      onHoverOut={() => {
+        scale.value = withSpring(1, { damping: 12, stiffness: 180 });
+        elev.value = withSpring(3, { damping: 12, stiffness: 180 });
+      }}
+      onPressIn={() => {
+        scale.value = withSpring(0.97, { damping: 15, stiffness: 200 });
+      }}
+      onPressOut={() => {
+        scale.value = withSpring(1, { damping: 12, stiffness: 180 });
+        elev.value = withSpring(3, { damping: 12, stiffness: 180 });
+      }}
+    >
+      <View style={[styles.iconCircle, { backgroundColor: iconBg }]}>
+        <Ionicons name={icon as any} size={28} color={iconColor} />
+      </View>
+      <View style={styles.optionText}>
+        <Text style={[typography.bodyBold, { color: colors.text }]}>{title}</Text>
+        <Text style={[typography.caption, { color: colors.textSecondary, marginTop: 4 }]}>
+          {description}
+        </Text>
+      </View>
+    </AnimatedPressable>
+  );
+}
 
 export default function ExperienceScreen() {
   const { colors } = useTheme();
@@ -56,21 +123,33 @@ export default function ExperienceScreen() {
   const uiLang = useSettingsStore((s) => s.uiLanguage);
   const setOnboardingStep = useSettingsStore((s) => s.setOnboardingStep);
   const setOnboarded = useSettingsStore((s) => s.setOnboarded);
+  const setCefrFilter = useSettingsStore((s) => s.setCefrFilter);
   const { setCurrentLevel, setSelfAssessedLevel, completePlacementTest } = useLevelStore();
   const texts = SCREEN_TEXTS[uiLang];
 
-  const handleHasExperience = () => {
-    setOnboardingStep('self-assessment');
-    router.push('/onboarding/self-assessment');
+  const emptyScores = { A1: { correct: 0, total: 0 }, A2: { correct: 0, total: 0 }, B1: { correct: 0, total: 0 }, B2: { correct: 0, total: 0 }, C1: { correct: 0, total: 0 }, C2: { correct: 0, total: 0 } };
+
+  const handleExperienced = () => {
+    setSelfAssessedLevel('B1');
+    setOnboardingStep('placement-test');
+    router.push('/diagnostic/test?fromOnboarding=true');
   };
 
-  const handleNoExperience = () => {
+  const handleBasics = () => {
+    setSelfAssessedLevel('A2');
+    setCurrentLevel('A2');
+    setCefrFilter('A2');
+    completePlacementTest(emptyScores, 'A2');
+    setOnboardingStep('done');
+    setOnboarded(true);
+    router.replace('/(tabs)');
+  };
+
+  const handleBeginner = () => {
     setSelfAssessedLevel('A1');
     setCurrentLevel('A1');
-    completePlacementTest(
-      { A1: { correct: 0, total: 0 }, A2: { correct: 0, total: 0 }, B1: { correct: 0, total: 0 }, B2: { correct: 0, total: 0 }, C1: { correct: 0, total: 0 }, C2: { correct: 0, total: 0 } },
-      'A1'
-    );
+    setCefrFilter('A1');
+    completePlacementTest(emptyScores, 'A1');
     setOnboardingStep('done');
     setOnboarded(true);
     router.replace('/(tabs)');
@@ -78,50 +157,42 @@ export default function ExperienceScreen() {
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
-      <ProgressDots total={4} current={1} />
+      <ProgressDots total={2} current={1} />
 
       <View style={styles.header}>
-        <Ionicons name="school" size={48} color={colors.primary} />
         <Text style={[typography.h2, { color: colors.text, marginTop: 16, textAlign: 'center' }]}>
           {texts.title}
-        </Text>
-        <Text style={[typography.body, { color: colors.textSecondary, marginTop: 8, textAlign: 'center' }]}>
-          {texts.subtitle}
         </Text>
       </View>
 
       <View style={styles.options}>
-        <TouchableOpacity
-          style={[styles.optionCard, { backgroundColor: colors.card, borderColor: colors.border }]}
-          onPress={handleHasExperience}
-          activeOpacity={0.7}
-        >
-          <View style={[styles.iconCircle, { backgroundColor: colors.primaryLight }]}>
-            <Ionicons name="checkmark-circle" size={28} color={colors.primary} />
-          </View>
-          <View style={styles.optionText}>
-            <Text style={[typography.bodyBold, { color: colors.text }]}>{texts.yes}</Text>
-            <Text style={[typography.caption, { color: colors.textSecondary, marginTop: 4 }]}>
-              {texts.yesDesc}
-            </Text>
-          </View>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={[styles.optionCard, { backgroundColor: colors.card, borderColor: colors.border }]}
-          onPress={handleNoExperience}
-          activeOpacity={0.7}
-        >
-          <View style={[styles.iconCircle, { backgroundColor: colors.successLight }]}>
-            <Ionicons name="leaf" size={28} color={colors.success} />
-          </View>
-          <View style={styles.optionText}>
-            <Text style={[typography.bodyBold, { color: colors.text }]}>{texts.no}</Text>
-            <Text style={[typography.caption, { color: colors.textSecondary, marginTop: 4 }]}>
-              {texts.noDesc}
-            </Text>
-          </View>
-        </TouchableOpacity>
+        <OptionCard
+          icon="rocket"
+          iconColor={colors.primary}
+          iconBg={colors.primaryLight}
+          title={texts.experienced}
+          description={texts.experiencedDesc}
+          colors={colors}
+          onPress={handleExperienced}
+        />
+        <OptionCard
+          icon="bulb"
+          iconColor={colors.warning}
+          iconBg={colors.warning + '20'}
+          title={texts.basics}
+          description={texts.basicsDesc}
+          colors={colors}
+          onPress={handleBasics}
+        />
+        <OptionCard
+          icon="leaf"
+          iconColor={colors.success}
+          iconBg={colors.successLight}
+          title={texts.beginner}
+          description={texts.beginnerDesc}
+          colors={colors}
+          onPress={handleBeginner}
+        />
       </View>
     </SafeAreaView>
   );
@@ -135,10 +206,11 @@ const styles = StyleSheet.create({
   },
   header: {
     alignItems: 'center',
-    marginBottom: 40,
+    marginBottom: 36,
   },
   options: {
-    gap: 16,
+    gap: 14,
+    paddingHorizontal: 12,
   },
   optionCard: {
     flexDirection: 'row',

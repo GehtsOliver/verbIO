@@ -4,10 +4,17 @@ import {
   PracticeLanguage,
   UILanguage,
   ChoiceExercise,
+  FillBlankExercise,
   ChoiceExerciseSet,
+  ChoiceExerciseItem,
+  LLMExerciseItem,
 } from '../types';
 import { generateExercises } from './exercise-generator';
+import { generateTransformationExercises } from './transformation-generator';
+import { generateFromTemplates, GrammarTemplateSet } from './grammar-template-engine';
 import { getChoiceExerciseSet as getSpanishChoiceSet } from '../data/choices/spanish';
+import { useLLMExerciseCache } from '../stores/llm-exercise-cache';
+import { useSeenExercisesStore } from '../stores/seen-exercises-store';
 import { shuffle } from '../utils/shuffle';
 
 let choiceCounter = 0;
@@ -42,26 +49,124 @@ function getChoiceSet(lang: PracticeLanguage, id: string): ChoiceExerciseSet | u
   }
 }
 
+function getTemplateSet(lang: PracticeLanguage, topicType: string): GrammarTemplateSet | undefined {
+  if (lang === 'de') {
+    try {
+      const mod = require('../data/grammar-templates/german');
+      return mod.getGrammarTemplateSet(topicType);
+    } catch { return undefined; }
+  }
+  if (lang === 'es') {
+    try {
+      const mod = require('../data/grammar-templates/spanish');
+      return mod.getGrammarTemplateSet(topicType);
+    } catch { return undefined; }
+  }
+  if (lang === 'fr') {
+    try {
+      const mod = require('../data/grammar-templates/french');
+      return mod.getGrammarTemplateSet(topicType);
+    } catch { return undefined; }
+  }
+  if (lang === 'en') {
+    try {
+      const mod = require('../data/grammar-templates/english');
+      return mod.getGrammarTemplateSet(topicType);
+    } catch { return undefined; }
+  }
+  return undefined;
+}
+
+function choiceItemToExercise(item: ChoiceExerciseItem, uiLang: UILanguage): ChoiceExercise {
+  const options = [...item.options];
+  const correctOption = options[item.correctIndex];
+  for (let i = options.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return {
+    id: item.id || nextChoiceId(),
+    type: 'choice' as const,
+    verb: '',
+    correctAnswer: correctOption,
+    explanation: item.explanation[uiLang] || item.explanation.en,
+    sentence: item.sentence,
+    options,
+    correctIndex: options.indexOf(correctOption),
+  };
+}
+
+function llmItemToExercise(item: LLMExerciseItem, uiLang: UILanguage): Exercise {
+  if (item.itemType === 'fill_blank') {
+    return {
+      id: item.id || nextChoiceId(),
+      type: 'fill_blank' as const,
+      verb: '',
+      correctAnswer: item.correctAnswer,
+      explanation: item.explanation[uiLang] || item.explanation.en,
+      sentence: item.sentence,
+      inputMode: 'free_text' as const,
+    };
+  }
+  return choiceItemToExercise(item as ChoiceExerciseItem, uiLang);
+}
+
 function generateChoiceExercises(
   lang: PracticeLanguage,
+  topicType: string,
   choiceDataId: string,
   count: number,
   uiLang: UILanguage
-): ChoiceExercise[] {
-  const set = getChoiceSet(lang, choiceDataId);
-  if (!set) return [];
+): Exercise[] {
+  const templateSet = getTemplateSet(lang, topicType);
+  if (templateSet) {
+    return generateFromTemplates(templateSet, count).map((i) => choiceItemToExercise(i, uiLang));
+  }
 
-  const items = shuffle([...set.items]).slice(0, count);
-  return items.map((item) => ({
-    id: nextChoiceId(),
-    type: 'choice' as const,
-    verb: '',
-    correctAnswer: item.options[item.correctIndex],
-    explanation: item.explanation[uiLang] || item.explanation.en,
-    sentence: item.sentence,
-    options: item.options,
-    correctIndex: item.correctIndex,
-  }));
+  const set = getChoiceSet(lang, choiceDataId);
+  const allStaticItems = set ? [...set.items] : [];
+  const seenStore = useSeenExercisesStore.getState();
+  const exhausted = allStaticItems.length > 0 && seenStore.isExhausted(lang, topicType, allStaticItems.length);
+
+  if (exhausted) {
+    const seenPick = seenStore.pickRandomSeen(lang, topicType, allStaticItems, 1);
+    const seenExercises = seenPick.map((i) => choiceItemToExercise(i, uiLang));
+
+    const llmCount = count - seenExercises.length;
+    const cache = useLLMExerciseCache.getState();
+    const cachedLLM = cache.consumeItems(lang, topicType, llmCount);
+    const llmExercises = cachedLLM.map((i) => llmItemToExercise(i, uiLang));
+
+    const result = [...seenExercises, ...llmExercises];
+
+    if (result.length < count) {
+      const extraStatic = shuffle([...allStaticItems]).slice(0, count - result.length);
+      result.push(...extraStatic.map((i) => choiceItemToExercise(i, uiLang)));
+    }
+
+    cache.fetchBatch(lang, topicType, cachedLLM.map((i) => i.sentence));
+    return shuffle(result);
+  }
+
+  const unseenItems = seenStore.filterUnseen(lang, topicType, allStaticItems);
+  const staticItems = shuffle([...unseenItems]);
+
+  const cache = useLLMExerciseCache.getState();
+  const cachedLLM = cache.consumeItems(lang, topicType, count);
+
+  if (cachedLLM.length >= count) {
+    cache.fetchBatch(lang, topicType, cachedLLM.map((i) => i.sentence));
+    return cachedLLM.slice(0, count).map((i) => llmItemToExercise(i, uiLang));
+  }
+
+  const result: Exercise[] = cachedLLM.map((i) => llmItemToExercise(i, uiLang));
+  const remaining = count - result.length;
+  const staticFill = staticItems.slice(0, remaining);
+  result.push(...staticFill.map((i) => choiceItemToExercise(i, uiLang)));
+
+  cache.fetchBatch(lang, topicType, [...cachedLLM, ...staticFill].map((i) => i.sentence));
+
+  return result;
 }
 
 export function generateLessonExercises(
@@ -75,18 +180,23 @@ export function generateLessonExercises(
   const exercises: Exercise[] = [];
 
   if (lesson.topicType === 'conjugation' && lesson.tenses && lesson.tenses.length > 0) {
+    const transformCount = Math.max(1, Math.floor(count * 0.2));
+    const conjugationCount = count - transformCount;
     const conjugationExercises = generateExercises(
       practiceLang,
       uiLang,
       lesson.tenses,
-      count,
+      conjugationCount,
       lesson.verbFilter,
       repeatVerbs
     );
     exercises.push(...conjugationExercises);
+    const transformations = generateTransformationExercises(practiceLang, uiLang, transformCount, lesson.tenses);
+    exercises.push(...transformations);
   } else if (lesson.choiceDataId) {
     const choiceExercises = generateChoiceExercises(
       practiceLang,
+      lesson.topicType,
       lesson.choiceDataId,
       count,
       uiLang
@@ -94,9 +204,7 @@ export function generateLessonExercises(
     exercises.push(...choiceExercises);
   }
 
-  // For mixed lessons (multiple exercise types), generate a mix
   if (exercises.length === 0 && lesson.exerciseTypes.length > 0) {
-    // Fallback: if the lesson has tenses, generate conjugation exercises
     if (lesson.tenses && lesson.tenses.length > 0) {
       const fallback = generateExercises(
         practiceLang,

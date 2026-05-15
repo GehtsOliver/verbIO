@@ -1,4 +1,11 @@
 {
+  "tabs": {
+    "grammar": "Grammar",
+    "verbs": "Verbs",
+    "vocab": "Vocab",
+    "diagnostics": "Progress",
+    "settings": "Settings"
+  },
   "common": {
     "start": "Start",
     "next": "Next",
@@ -12,7 +19,13 @@
     "score": "Score",
     "exercise": "Exercise",
     "exercises": "Exercises",
-    "tensesForms": "Tenses"
+    "tensesForms": "Tenses",
+    "all": "All levels",
+    "retry": "Try Again",
+    "verbs": "verbs",
+    "verb": "verb",
+    "verbNotFound": "Verb not found",
+    "exportFailed": "Export failed. Please try again."
   },
   "onboarding": {
     "welcome": "Welcome to Loro Grammar!",
@@ -46,7 +59,27 @@
     "dailyChallenge": "Daily Challenge",
     "dailyChallengeDesc": "5 questions — 2x XP",
     "reviewMode": "Review",
-    "reviewModeDesc": "{{count}} items to review"
+    "reviewModeDesc": "{{count}} items to review",
+    "searchPlaceholder": "Search topics...",
+    "reviewDue": "Review",
+    "reviewDueDesc": "{{count}} items due for review",
+    "recommended": "Recommended",
+    "randomDrill": "Random Exercises",
+    "randomDrillDesc": "Mixed exercises from all {{level}} topics",
+    "review": "Grammar",
+    "reviewSub": "Spaced repetition",
+    "vocabReview": "Vocabulary",
+    "vocabReviewSub": "Word review",
+    "dueCount": "{{count}} due",
+    "noDue": "All done",
+    "lastAccuracy": "{{accuracy}}% accuracy",
+    "daysAgo": "{{count}}d ago",
+    "noTestYet": "Take a diagnostic test to see your level",
+    "drillWeaknesses": "Drill Weaknesses",
+    "weakAreas": "{{count}} areas below 60%"
+  },
+  "review": {
+    "title": "Review"
   },
   "tenseSelection": {
     "title": "Select Tenses",
@@ -63,12 +96,19 @@
     "typeAnswer": "Type your answer...",
     "check": "Check",
     "accentWarning": "Correct, but watch the accent: {{correct}}",
+    "nearMiss": "Almost! Correct answer: {{correct}}",
     "explanation": "Explanation",
     "sessionComplete": "Session Complete!",
     "yourScore": "Your score: {{score}}/{{total}}",
     "accuracy": "Accuracy: {{percent}}%",
     "backToHome": "Back to Home",
-    "of": "of"
+    "moreExercises": "More exercises",
+    "of": "of",
+    "explainMore": "Explain",
+    "thinking": "Thinking...",
+    "aiExplanation": "AI Explanation",
+    "alternativeAccepted": "Valid alternative",
+    "validating": "Checking alternative..."
   },
   "progress": {
     "title": "Progress",
@@ -169,21 +209,147 @@
   "settings": {
     "title": "Settings",
     "displayLanguage": "Display Language",
+    "practiceLanguage": "Practice Language",
     "level": "Your Level",
     "resetProgress": "Reset Progress",
     "resetConfirmTitle": "Reset all progress?",
     "resetConfirmMessage": "This will delete all your progress and restart the onboarding. This action cannot be undone.",
     "resetConfirm": "Reset",
     "resetCancel": "Cancel",
-    "exerciseCount": "Exercises per Session",
+    "exerciseCount": "Grammar Exercises per Session",
     "exerciseCountOption": "{{count}} exercises",
+    "verbExerciseCount": "Verb Exercises per Session",
     "dailyGoal": "Daily Goal (XP)",
     "sounds": "Sounds",
     "soundOn": "On",
-    "soundOff": "Off"
+    "soundOff": "Off",
+    "accentMode": "Accent Strictness",
+    "accentLoose": "Tolerant",
+    "accentStrict": "Strict",
+    "accentLooseDesc": "Accepts answers without accents (with warning)",
+    "accentStrictDesc": "Accents must be correct",
+    "exportData": "Export Data (CSV)"
   },
   "explanation": {
     "examples": "Examples",
     "startExercises": "Start Exercises"
+  },
+  "session": {
+    "exitTitle": "Leave Session?",
+    "exitMessage": "Your progress in this session will be lost.",
+    "stay": "Stay",
+    "leave": "Leave"
+  },
+  "sessionHistory": {
+    "title": "Recent Sessions",
+    "weeklyAccuracy": "Weekly Accuracy",
+    "noSessions": "No sessions yet",
+    "accuracy": "{{accuracy}}%",
+    "exercises": "{{count}} exercises",
+    "drill": "Drill",
+    "lesson": "Lesson",
+    "sprint": "Sprint",
+    "review": "Review",
+    "diagnostic": "Diagnostic",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "daysAgo": "{{count}}d ago"
+  },
+  "retestPrompt": {
+    "title": "Time for a re-test?",
+    "message": "Your last diagnostic was {{days}} days ago. Retake to see your progress.",
+    "action": "Retake Test",
+    "dismiss": "Later"
+  },
+  "sprint": {
+    "score": "Score",
+    "gameOver": "Sprint Complete!",
+    "correct": "Correct",
+    "total": "Total"
+  },
+  "verb": {
+    "search": "Search verbs...",
+    "startDrill": "Start Drill",
+    "selectTenses": "Select Tenses",
+    "irregular": "Irregular",
+    "markDifficult": "Mark as difficult",
+    "problemVerbs": "My Problem Verbs",
+    "drillAll": "Drill All",
+    "allTenses": "Select All",
+    "noTenses": "Deselect All",
+    "conjugationTable": "Conjugation Table",
+    "items": "Items",
+    "noVerbs": "No verbs found",
+    "tenseCount": "{{count}} tenses selected",
+    "verbPairs": "Verb Pairs"
+  },
+  "vocab": {
+    "title": "Vocabulary",
+    "dueCount": "{{count}} due",
+    "startReview": "Review Now",
+    "emptyState": "Words you look up or get wrong will appear here.",
+    "searchPlaceholder": "Search words...",
+    "sortAlpha": "A-Z",
+    "sortNewest": "Newest",
+    "sortWeakest": "Weakest",
+    "know": "Know",
+    "dontKnow": "Don't Know",
+    "showTranslation": "Show",
+    "translateWord": "Translate this word",
+    "source_lookup": "Looked up",
+    "source_error": "From mistake",
+    "whatMeans": "What does this mean?"
+  },
+  "diagnostics": {
+    "title": "Diagnostics",
+    "noDataYet": "No error data yet. Complete some drills to see your diagnostics.",
+    "errorPatterns": "Error Patterns",
+    "frequentTopic": "Frequent Topic",
+    "frequentTense": "Frequent Tense",
+    "confusionPair": "Confusion Pair",
+    "errors": "errors",
+    "drillThis": "Drill this",
+    "weeklyTrend": "Weekly Error Trend",
+    "sm2Queue": "Review Queue",
+    "dueItems": "{{count}} items due",
+    "noDueItems": "No items due for review",
+    "topicMastery": "Topic Mastery",
+    "totalErrors": "Total Errors",
+    "last30Days": "Last 30 Days",
+    "statsOverview": "Overview",
+    "accuracy": "Accuracy",
+    "lessonsCompleted": "Lessons",
+    "exercisesDone": "Exercises",
+    "sectionDiagnosis": "Diagnosis",
+    "sectionPractice": "Practice"
+  },
+  "diagnostic": {
+    "title": "Grammar Diagnostic",
+    "introDescription": "This test analyzes your grammar level across 5 areas. It adapts to your level — questions get harder or easier based on your answers.",
+    "duration": "6-8 minutes, max 25 questions",
+    "areas": "5 grammar areas tested independently",
+    "adaptive": "Adaptive difficulty — finds your level",
+    "startTest": "Start Test",
+    "retakeTest": "Retake Test",
+    "startLearning": "Start Learning",
+    "lastTest": "Last test: {{date}} — Level {{level}}",
+    "noItems": "No diagnostic items available for this language yet.",
+    "preparing": "Preparing diagnostic test…",
+    "findError": "Find the grammatical error:",
+    "grammarProfile": "Grammar Profile (CEFR Orientation)",
+    "strengths": "Strengths",
+    "weaknesses": "Weaknesses",
+    "allAreas": "All Areas",
+    "drill": "Drill",
+    "grammarTest": "Grammar Diagnostic",
+    "grammarTestDesc": "Test your grammar level",
+    "grammarTestRetake": "Retake — Last: {{level}}",
+    "area": {
+      "indicative_tenses": "Indicative",
+      "subjuntivo": "Subjunctive",
+      "conditional_hypotheses": "Conditionals",
+      "mood_distinction": "Mood",
+      "structural_grammar": "Structure"
+    }
   }
 }

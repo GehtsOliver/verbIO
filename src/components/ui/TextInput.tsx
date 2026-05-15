@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef, useEffect } from 'react';
 import {
   TextInput as RNTextInput,
   StyleSheet,
@@ -6,6 +6,7 @@ import {
   Text,
   TextInputProps,
   ViewStyle,
+  Platform,
 } from 'react-native';
 import { useTheme } from '../../theme';
 import { typography } from '../../theme/typography';
@@ -20,9 +21,18 @@ export function TextInput({
   label,
   error,
   containerStyle,
+  autoFocus,
   ...props
 }: CustomTextInputProps) {
   const { colors } = useTheme();
+  const inputRef = useRef<RNTextInput>(null);
+
+  useEffect(() => {
+    if (autoFocus && Platform.OS === 'web') {
+      const timer = setTimeout(() => inputRef.current?.focus(), 100);
+      return () => clearTimeout(timer);
+    }
+  }, [autoFocus]);
 
   return (
     <View style={[styles.container, containerStyle]}>
@@ -32,6 +42,7 @@ export function TextInput({
         </Text>
       )}
       <RNTextInput
+        ref={inputRef}
         style={[
           styles.input,
           typography.body,
@@ -44,6 +55,7 @@ export function TextInput({
         placeholderTextColor={colors.textMuted}
         autoCapitalize="none"
         autoCorrect={false}
+        autoFocus={autoFocus}
         {...props}
       />
     </View>

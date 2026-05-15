@@ -6,6 +6,8 @@ import { typography } from '../../theme/typography';
 import { TextInput } from '../ui/TextInput';
 import { Button } from '../ui/Button';
 import { useTranslation } from 'react-i18next';
+import { useSettingsStore } from '../../stores/settings-store';
+import { TappableText } from './TappableText';
 
 interface Props {
   exercise: TranslationExerciseType;
@@ -16,12 +18,18 @@ export function TranslationExerciseView({ exercise, onSubmit }: Props) {
   const [answer, setAnswer] = useState('');
   const { colors } = useTheme();
   const { t } = useTranslation();
+  const practiceLanguage = useSettingsStore((s) => s.practiceLanguage);
+  const uiLanguage = useSettingsStore((s) => s.uiLanguage);
 
   return (
     <View style={styles.container}>
-      <Text style={[typography.h3, { color: colors.text, marginBottom: 24, textAlign: 'center' }]}>
-        {exercise.sourceSentence}
-      </Text>
+      <TappableText
+        text={exercise.sourceSentence}
+        sentence={exercise.sourceSentence}
+        practiceLanguage={practiceLanguage}
+        uiLanguage={uiLanguage}
+        style={[typography.h3, { color: colors.text, marginBottom: 24, textAlign: 'center' }]}
+      />
       <TextInput
         value={answer}
         onChangeText={setAnswer}

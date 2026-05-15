@@ -5,10 +5,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_a1_01: {
     rule: {
-      en: 'Regular -er verbs: remove -er, add -e, -es, -e, -ons, -ez, -ent. This is the largest verb group in French.',
-      es: 'Verbos regulares en -er: se quita -er y se añade -e, -es, -e, -ons, -ez, -ent. Es el grupo verbal más grande del francés.',
-      fr: 'Verbes réguliers en -er : on enlève -er et on ajoute -e, -es, -e, -ons, -ez, -ent. C\'est le groupe verbal le plus important du français.',
-      de: 'Regelmäßige -er-Verben: -er entfernen, -e, -es, -e, -ons, -ez, -ent anhängen. Dies ist die größte Verbgruppe im Französischen.',
+      en: 'Regular **-er verbs**: remove -er, add -e, -es, -e, -ons, -ez, -ent.\nThis is the largest verb group in French.',
+      es: 'Verbos regulares en **-er**: se quita -er y se añade -e, -es, -e, -ons, -ez, -ent.\nEs el grupo verbal más grande del francés.',
+      fr: 'Verbes réguliers en **-er** : on enlève -er et on ajoute -e, -es, -e, -ons, -ez, -ent.\nC\'est le groupe verbal le plus important du français.',
+      de: 'Regelmäßige **-er-Verben**: -er entfernen, -e, -es, -e, -ons, -ez, -ent anhängen.\nDies ist die größte Verbgruppe im Französischen.',
     },
     examples: [
       {
@@ -28,10 +28,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_a1_02: {
     rule: {
-      en: 'Regular -ir verbs (2nd group like finir): remove -ir, add -is, -is, -it, -issons, -issez, -issent. Some -ir verbs (3rd group like dormir) follow different patterns.',
-      es: 'Verbos regulares en -ir (2.º grupo como finir): se quita -ir y se añade -is, -is, -it, -issons, -issez, -issent. Algunos en -ir (3.er grupo como dormir) siguen patrones diferentes.',
-      fr: 'Verbes réguliers en -ir (2e groupe comme finir) : on enlève -ir et on ajoute -is, -is, -it, -issons, -issez, -issent. Certains en -ir (3e groupe comme dormir) suivent d\'autres modèles.',
-      de: 'Regelmäßige -ir-Verben (2. Gruppe wie finir): -ir entfernen, -is, -is, -it, -issons, -issez, -issent anhängen. Einige -ir-Verben (3. Gruppe wie dormir) folgen anderen Mustern.',
+      en: 'Regular **-ir verbs** (2nd group like **finir**): remove -ir, add -is, -is, -it, -issons, -issez, -issent.\nSome -ir verbs (3rd group like **dormir**) follow different patterns.',
+      es: 'Verbos regulares en **-ir** (2.º grupo como **finir**): se quita -ir y se añade -is, -is, -it, -issons, -issez, -issent.\nAlgunos en -ir (3.er grupo como **dormir**) siguen patrones diferentes.',
+      fr: 'Verbes réguliers en **-ir** (2e groupe comme **finir**) : on enlève -ir et on ajoute -is, -is, -it, -issons, -issez, -issent.\nCertains en -ir (3e groupe comme **dormir**) suivent d\'autres modèles.',
+      de: 'Regelmäßige **-ir-Verben** (2. Gruppe wie **finir**): -ir entfernen, -is, -is, -it, -issons, -issez, -issent anhängen.\nEinige -ir-Verben (3. Gruppe wie **dormir**) folgen anderen Mustern.',
     },
     examples: [
       {
@@ -51,10 +51,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_a1_03: {
     rule: {
-      en: 'ÊTRE is irregular: suis, es, est, sommes, êtes, sont. It expresses identity, nationality, profession, and states.',
-      es: 'ÊTRE es irregular: suis, es, est, sommes, êtes, sont. Expresa identidad, nacionalidad, profesión y estados.',
-      fr: 'ÊTRE est irrégulier : suis, es, est, sommes, êtes, sont. Il exprime l\'identité, la nationalité, la profession et les états.',
-      de: 'ÊTRE ist unregelmäßig: suis, es, est, sommes, êtes, sont. Es drückt Identität, Nationalität, Beruf und Zustände aus.',
+      en: '**ÊTRE** is irregular: suis, es, est, sommes, êtes, sont.\nUse **ÊTRE** for:\n• Identity\n• Nationality\n• Profession\n• States',
+      es: '**ÊTRE** es irregular: suis, es, est, sommes, êtes, sont.\nUsa **ÊTRE** para:\n• Identidad\n• Nacionalidad\n• Profesión\n• Estados',
+      fr: '**ÊTRE** est irrégulier : suis, es, est, sommes, êtes, sont.\nOn utilise **ÊTRE** pour :\n• L\'identité\n• La nationalité\n• La profession\n• Les états',
+      de: '**ÊTRE** ist unregelmäßig: suis, es, est, sommes, êtes, sont.\n**ÊTRE** drückt aus:\n• Identität\n• Nationalität\n• Beruf\n• Zustände',
     },
     examples: [
       {
@@ -74,10 +74,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_a1_04: {
     rule: {
-      en: 'AVOIR is irregular: ai, as, a, avons, avez, ont. It expresses possession, age, and is used in many idiomatic expressions.',
-      es: 'AVOIR es irregular: ai, as, a, avons, avez, ont. Expresa posesión, edad y se usa en muchas expresiones idiomáticas.',
-      fr: 'AVOIR est irrégulier : ai, as, a, avons, avez, ont. Il exprime la possession, l\'âge et s\'emploie dans de nombreuses expressions idiomatiques.',
-      de: 'AVOIR ist unregelmäßig: ai, as, a, avons, avez, ont. Es drückt Besitz, Alter aus und wird in vielen idiomatischen Ausdrücken verwendet.',
+      en: '**AVOIR** is irregular: ai, as, a, avons, avez, ont.\nUse **AVOIR** for:\n• Possession\n• Age\n• Many idiomatic expressions',
+      es: '**AVOIR** es irregular: ai, as, a, avons, avez, ont.\nUsa **AVOIR** para:\n• Posesión\n• Edad\n• Muchas expresiones idiomáticas',
+      fr: '**AVOIR** est irrégulier : ai, as, a, avons, avez, ont.\nOn utilise **AVOIR** pour :\n• La possession\n• L\'âge\n• De nombreuses expressions idiomatiques',
+      de: '**AVOIR** ist unregelmäßig: ai, as, a, avons, avez, ont.\n**AVOIR** wird verwendet für:\n• Besitz\n• Alter\n• Viele idiomatische Ausdrücke',
     },
     examples: [
       {
@@ -97,10 +97,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_a1_05: {
     rule: {
-      en: 'ÊTRE is the auxiliary for reflexive verbs and 14 verbs of movement/state change (aller, venir, partir, etc.). AVOIR is the auxiliary for most other verbs.',
-      es: 'ÊTRE es el auxiliar de los verbos reflexivos y de 14 verbos de movimiento/cambio de estado (aller, venir, partir, etc.). AVOIR es el auxiliar de la mayoría de los demás verbos.',
-      fr: 'ÊTRE est l\'auxiliaire des verbes pronominaux et de 14 verbes de mouvement/changement d\'état (aller, venir, partir, etc.). AVOIR est l\'auxiliaire de la plupart des autres verbes.',
-      de: 'ÊTRE ist das Hilfsverb für reflexive Verben und 14 Verben der Bewegung/Zustandsänderung (aller, venir, partir usw.). AVOIR ist das Hilfsverb für die meisten anderen Verben.',
+      en: '**ÊTRE** is the auxiliary for:\n• Reflexive verbs\n• 14 verbs of movement/state change (**aller**, **venir**, **partir**, etc.)\n**AVOIR** is the auxiliary for most other verbs.',
+      es: '**ÊTRE** es el auxiliar de:\n• Los verbos reflexivos\n• 14 verbos de movimiento/cambio de estado (**aller**, **venir**, **partir**, etc.)\n**AVOIR** es el auxiliar de la mayoría de los demás verbos.',
+      fr: '**ÊTRE** est l\'auxiliaire :\n• Des verbes pronominaux\n• De 14 verbes de mouvement/changement d\'état (**aller**, **venir**, **partir**, etc.)\n**AVOIR** est l\'auxiliaire de la plupart des autres verbes.',
+      de: '**ÊTRE** ist das Hilfsverb für:\n• Reflexive Verben\n• 14 Verben der Bewegung/Zustandsänderung (**aller**, **venir**, **partir** usw.)\n**AVOIR** ist das Hilfsverb für die meisten anderen Verben.',
     },
     examples: [
       {
@@ -120,10 +120,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_a1_06: {
     rule: {
-      en: 'Definite articles: le (masc.), la (fem.), les (plural). Indefinite: un (masc.), une (fem.), des (plural). Use l\' before vowel sounds.',
-      es: 'Artículos definidos: le (masc.), la (fem.), les (plural). Indefinidos: un (masc.), une (fem.), des (plural). Se usa l\' delante de sonido vocálico.',
-      fr: 'Articles définis : le (masc.), la (fém.), les (pluriel). Indéfinis : un (masc.), une (fém.), des (pluriel). On utilise l\' devant une voyelle.',
-      de: 'Bestimmte Artikel: le (mask.), la (fem.), les (Plural). Unbestimmte: un (mask.), une (fem.), des (Plural). Vor Vokalen wird l\' verwendet.',
+      en: '**Definite articles**: le (masc.), la (fem.), les (plural).\n**Indefinite articles**: un (masc.), une (fem.), des (plural).\nUse **l\'** before vowel sounds.',
+      es: '**Artículos definidos**: le (masc.), la (fem.), les (plural).\n**Artículos indefinidos**: un (masc.), une (fem.), des (plural).\nSe usa **l\'** delante de sonido vocálico.',
+      fr: '**Articles définis** : le (masc.), la (fém.), les (pluriel).\n**Articles indéfinis** : un (masc.), une (fém.), des (pluriel).\nOn utilise **l\'** devant une voyelle.',
+      de: '**Bestimmte Artikel**: le (mask.), la (fem.), les (Plural).\n**Unbestimmte Artikel**: un (mask.), une (fem.), des (Plural).\nVor Vokalen wird **l\'** verwendet.',
     },
     examples: [
       {
@@ -143,10 +143,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_a1_07: {
     rule: {
-      en: 'Common irregular verbs have unique stems: aller (vais, vas, va, allons, allez, vont), faire (fais, fais, fait, faisons, faites, font), pouvoir (peux, peux, peut, pouvons, pouvez, peuvent).',
-      es: 'Los verbos irregulares comunes tienen raíces únicas: aller (vais, vas, va, allons, allez, vont), faire (fais, fais, fait, faisons, faites, font), pouvoir (peux, peux, peut, pouvons, pouvez, peuvent).',
-      fr: 'Les verbes irréguliers courants ont des radicaux uniques : aller (vais, vas, va, allons, allez, vont), faire (fais, fais, fait, faisons, faites, font), pouvoir (peux, peux, peut, pouvons, pouvez, peuvent).',
-      de: 'Häufige unregelmäßige Verben haben einzigartige Stämme: aller (vais, vas, va, allons, allez, vont), faire (fais, fais, fait, faisons, faites, font), pouvoir (peux, peux, peut, pouvons, pouvez, peuvent).',
+      en: 'Common **irregular verbs** have unique stems:\n• **aller**: vais, vas, va, allons, allez, vont\n• **faire**: fais, fais, fait, faisons, faites, font\n• **pouvoir**: peux, peux, peut, pouvons, pouvez, peuvent',
+      es: 'Los **verbos irregulares** comunes tienen raíces únicas:\n• **aller**: vais, vas, va, allons, allez, vont\n• **faire**: fais, fais, fait, faisons, faites, font\n• **pouvoir**: peux, peux, peut, pouvons, pouvez, peuvent',
+      fr: 'Les **verbes irréguliers** courants ont des radicaux uniques :\n• **aller** : vais, vas, va, allons, allez, vont\n• **faire** : fais, fais, fait, faisons, faites, font\n• **pouvoir** : peux, peux, peut, pouvons, pouvez, peuvent',
+      de: 'Häufige **unregelmäßige Verben** haben einzigartige Stämme:\n• **aller**: vais, vas, va, allons, allez, vont\n• **faire**: fais, fais, fait, faisons, faites, font\n• **pouvoir**: peux, peux, peut, pouvons, pouvez, peuvent',
     },
     examples: [
       {
@@ -166,10 +166,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_a1_08: {
     rule: {
-      en: 'The futur proche is formed with aller (conjugated) + infinitive. It expresses near future intentions, like "going to" in English.',
-      es: 'El futur proche se forma con aller (conjugado) + infinitivo. Expresa intenciones de futuro cercano, como "ir a" en español.',
-      fr: 'Le futur proche se forme avec aller (conjugué) + infinitif. Il exprime des intentions de futur immédiat.',
-      de: 'Das Futur proche wird mit aller (konjugiert) + Infinitiv gebildet. Es drückt nahe Zukunftsabsichten aus.',
+      en: 'The **futur proche** is formed with **aller** (conjugated) + infinitive.\nIt expresses near future intentions, like "going to" in English.',
+      es: 'El **futur proche** se forma con **aller** (conjugado) + infinitivo.\nExpresa intenciones de futuro cercano, como "ir a" en español.',
+      fr: 'Le **futur proche** se forme avec **aller** (conjugué) + infinitif.\nIl exprime des intentions de futur immédiat.',
+      de: 'Das **Futur proche** wird mit **aller** (konjugiert) + Infinitiv gebildet.\nEs drückt nahe Zukunftsabsichten aus.',
     },
     examples: [
       {
@@ -189,10 +189,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_a1_09: {
     rule: {
-      en: 'Partitive articles express unspecified quantities: du (masc.), de la (fem.), de l\' (before vowel), des (plural). After negation, use de/d\'. After quantities (beaucoup de, un peu de), use de. For general preferences (aimer, adorer), use definite articles (le/la/les).',
-      es: 'Los articulos partitivos expresan cantidades no especificadas: du (masc.), de la (fem.), de l\' (ante vocal), des (plural). Tras negacion, se usa de/d\'. Tras cantidades, se usa de. Para preferencias generales, se usan articulos definidos.',
-      fr: 'Les articles partitifs expriment des quantites non specifiees : du (masc.), de la (fem.), de l\' (devant voyelle), des (pluriel). Apres la negation, on utilise de/d\'. Apres les quantites, on utilise de. Pour les preferences, on utilise les articles definis.',
-      de: 'Teilungsartikel drücken unbestimmte Mengen aus: du (mask.), de la (fem.), de l\' (vor Vokal), des (Plural). Nach Verneinung: de/d\'. Nach Mengenangaben: de. Für allgemeine Vorlieben: bestimmte Artikel (le/la/les).',
+      en: '**Partitive articles** express unspecified quantities: du (masc.), de la (fem.), de l\' (before vowel), des (plural).\n• After negation, use **de/d\'**\n• After quantities (beaucoup de, un peu de), use **de**\n• For general preferences (**aimer**, **adorer**), use definite articles (le/la/les)',
+      es: 'Los **artículos partitivos** expresan cantidades no especificadas: du (masc.), de la (fem.), de l\' (ante vocal), des (plural).\n• Tras negación, se usa **de/d\'**\n• Tras cantidades, se usa **de**\n• Para preferencias generales, se usan artículos definidos',
+      fr: 'Les **articles partitifs** expriment des quantités non spécifiées : du (masc.), de la (fém.), de l\' (devant voyelle), des (pluriel).\n• Après la négation, on utilise **de/d\'**\n• Après les quantités, on utilise **de**\n• Pour les préférences, on utilise les articles définis',
+      de: '**Teilungsartikel** drücken unbestimmte Mengen aus: du (mask.), de la (fem.), de l\' (vor Vokal), des (Plural).\n• Nach Verneinung: **de/d\'**\n• Nach Mengenangaben: **de**\n• Für allgemeine Vorlieben: bestimmte Artikel (le/la/les)',
     },
     examples: [
       {
@@ -214,10 +214,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_a2_01: {
     rule: {
-      en: 'The passé composé is formed with avoir or être + past participle. Regular past participles: -er → -é, -ir → -i, -re → -u.',
-      es: 'El passé composé se forma con avoir o être + participio pasado. Participios regulares: -er → -é, -ir → -i, -re → -u.',
-      fr: 'Le passé composé se forme avec avoir ou être + participe passé. Participes réguliers : -er → -é, -ir → -i, -re → -u.',
-      de: 'Das Passé composé wird mit avoir oder être + Partizip Perfekt gebildet. Regelmäßige Partizipien: -er → -é, -ir → -i, -re → -u.',
+      en: 'The **passé composé** is formed with **avoir** or **être** + past participle.\nRegular past participles:\n• -er → -é\n• -ir → -i\n• -re → -u',
+      es: 'El **passé composé** se forma con **avoir** o **être** + participio pasado.\nParticipios regulares:\n• -er → -é\n• -ir → -i\n• -re → -u',
+      fr: 'Le **passé composé** se forme avec **avoir** ou **être** + participe passé.\nParticipes réguliers :\n• -er → -é\n• -ir → -i\n• -re → -u',
+      de: 'Das **Passé composé** wird mit **avoir** oder **être** + Partizip Perfekt gebildet.\nRegelmäßige Partizipien:\n• -er → -é\n• -ir → -i\n• -re → -u',
     },
     examples: [
       {
@@ -237,10 +237,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_a2_02: {
     rule: {
-      en: 'Many common verbs have irregular past participles: fait (faire), pris (prendre), vu (voir), dit (dire), écrit (écrire), mis (mettre).',
-      es: 'Muchos verbos comunes tienen participios pasados irregulares: fait (faire), pris (prendre), vu (voir), dit (dire), écrit (écrire), mis (mettre).',
-      fr: 'Beaucoup de verbes courants ont des participes passés irréguliers : fait (faire), pris (prendre), vu (voir), dit (dire), écrit (écrire), mis (mettre).',
-      de: 'Viele häufige Verben haben unregelmäßige Partizipien: fait (faire), pris (prendre), vu (voir), dit (dire), écrit (écrire), mis (mettre).',
+      en: 'Many common verbs have **irregular past participles**:\n• **fait** (faire)\n• **pris** (prendre)\n• **vu** (voir)\n• **dit** (dire)\n• **écrit** (écrire)\n• **mis** (mettre)',
+      es: 'Muchos verbos comunes tienen **participios pasados irregulares**:\n• **fait** (faire)\n• **pris** (prendre)\n• **vu** (voir)\n• **dit** (dire)\n• **écrit** (écrire)\n• **mis** (mettre)',
+      fr: 'Beaucoup de verbes courants ont des **participes passés irréguliers** :\n• **fait** (faire)\n• **pris** (prendre)\n• **vu** (voir)\n• **dit** (dire)\n• **écrit** (écrire)\n• **mis** (mettre)',
+      de: 'Viele häufige Verben haben **unregelmäßige Partizipien**:\n• **fait** (faire)\n• **pris** (prendre)\n• **vu** (voir)\n• **dit** (dire)\n• **écrit** (écrire)\n• **mis** (mettre)',
     },
     examples: [
       {
@@ -260,10 +260,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_a2_03: {
     rule: {
-      en: 'The imparfait is formed from the nous form of the present (remove -ons) + endings: -ais, -ais, -ait, -ions, -iez, -aient. Only exception: être → ét-.',
-      es: 'El imparfait se forma a partir de la forma nous del presente (sin -ons) + terminaciones: -ais, -ais, -ait, -ions, -iez, -aient. Única excepción: être → ét-.',
-      fr: 'L\'imparfait se forme à partir du radical de nous au présent (sans -ons) + terminaisons : -ais, -ais, -ait, -ions, -iez, -aient. Seule exception : être → ét-.',
-      de: 'Das Imparfait wird vom Nous-Stamm des Präsens (ohne -ons) + Endungen gebildet: -ais, -ais, -ait, -ions, -iez, -aient. Einzige Ausnahme: être → ét-.',
+      en: 'The **imparfait** is formed from the nous form of the present (remove -ons) + endings: -ais, -ais, -ait, -ions, -iez, -aient.\nOnly exception: **être** → ét-.',
+      es: 'El **imparfait** se forma a partir de la forma nous del presente (sin -ons) + terminaciones: -ais, -ais, -ait, -ions, -iez, -aient.\nÚnica excepción: **être** → ét-.',
+      fr: 'L\'**imparfait** se forme à partir du radical de nous au présent (sans -ons) + terminaisons : -ais, -ais, -ait, -ions, -iez, -aient.\nSeule exception : **être** → ét-.',
+      de: 'Das **Imparfait** wird vom Nous-Stamm des Präsens (ohne -ons) + Endungen gebildet: -ais, -ais, -ait, -ions, -iez, -aient.\nEinzige Ausnahme: **être** → ét-.',
     },
     examples: [
       {
@@ -283,10 +283,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_a2_04: {
     rule: {
-      en: 'Passé composé = completed, one-time, or sequential actions. Imparfait = descriptions, habits, ongoing states. The imparfait sets the scene; the passé composé advances the story.',
-      es: 'Passé composé = acciones completadas, puntuales o secuenciales. Imparfait = descripciones, hábitos, estados continuos. El imparfait establece el escenario; el passé composé avanza la historia.',
-      fr: 'Passé composé = actions achevées, ponctuelles ou successives. Imparfait = descriptions, habitudes, états continus. L\'imparfait plante le décor ; le passé composé fait avancer le récit.',
-      de: 'Passé composé = abgeschlossene, einmalige oder aufeinanderfolgende Handlungen. Imparfait = Beschreibungen, Gewohnheiten, andauernde Zustände. Das Imparfait setzt die Szene; das Passé composé treibt die Handlung voran.',
+      en: '**Passé composé** = completed, one-time, or sequential actions.\n**Imparfait** = descriptions, habits, ongoing states.\nThe **imparfait** sets the scene; the **passé composé** advances the story.',
+      es: '**Passé composé** = acciones completadas, puntuales o secuenciales.\n**Imparfait** = descripciones, hábitos, estados continuos.\nEl **imparfait** establece el escenario; el **passé composé** avanza la historia.',
+      fr: '**Passé composé** = actions achevées, ponctuelles ou successives.\n**Imparfait** = descriptions, habitudes, états continus.\nL\'**imparfait** plante le décor ; le **passé composé** fait avancer le récit.',
+      de: '**Passé composé** = abgeschlossene, einmalige oder aufeinanderfolgende Handlungen.\n**Imparfait** = Beschreibungen, Gewohnheiten, andauernde Zustände.\nDas **Imparfait** setzt die Szene; das **Passé composé** treibt die Handlung voran.',
     },
     examples: [
       {
@@ -302,10 +302,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_a2_05: {
     rule: {
-      en: 'Direct object pronouns (COD) replace the direct object: me, te, le/la, nous, vous, les. They go before the conjugated verb.',
-      es: 'Los pronombres COD reemplazan al objeto directo: me, te, le/la, nous, vous, les. Se colocan antes del verbo conjugado.',
-      fr: 'Les pronoms COD remplacent le complément d\'objet direct : me, te, le/la, nous, vous, les. Ils se placent avant le verbe conjugué.',
-      de: 'Direkte Objektpronomen (COD) ersetzen das direkte Objekt: me, te, le/la, nous, vous, les. Sie stehen vor dem konjugierten Verb.',
+      en: '**Direct object pronouns** (COD) replace the direct object: me, te, le/la, nous, vous, les.\nThey go before the conjugated verb.',
+      es: 'Los **pronombres COD** reemplazan al objeto directo: me, te, le/la, nous, vous, les.\nSe colocan antes del verbo conjugado.',
+      fr: 'Les **pronoms COD** remplacent le complément d\'objet direct : me, te, le/la, nous, vous, les.\nIls se placent avant le verbe conjugué.',
+      de: '**Direkte Objektpronomen** (COD) ersetzen das direkte Objekt: me, te, le/la, nous, vous, les.\nSie stehen vor dem konjugierten Verb.',
     },
     examples: [
       {
@@ -325,10 +325,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_a2_06: {
     rule: {
-      en: 'Y replaces à + place/thing (J\'y vais = I go there). EN replaces de + noun or a quantity (J\'en veux = I want some). Both go before the verb.',
-      es: 'Y reemplaza à + lugar/cosa (J\'y vais = Voy allí). EN reemplaza de + nombre o una cantidad (J\'en veux = Quiero un poco). Ambos van antes del verbo.',
-      fr: 'Y remplace à + lieu/chose (J\'y vais = J\'y vais). EN remplace de + nom ou une quantité (J\'en veux = J\'en veux). Les deux se placent avant le verbe.',
-      de: 'Y ersetzt à + Ort/Sache (J\'y vais = Ich gehe dorthin). EN ersetzt de + Nomen oder eine Menge (J\'en veux = Ich möchte welche). Beide stehen vor dem Verb.',
+      en: '**Y** replaces à + place/thing (J\'y vais = I go there).\n**EN** replaces de + noun or a quantity (J\'en veux = I want some).\nBoth go before the verb.',
+      es: '**Y** reemplaza à + lugar/cosa (J\'y vais = Voy allí).\n**EN** reemplaza de + nombre o una cantidad (J\'en veux = Quiero un poco).\nAmbos van antes del verbo.',
+      fr: '**Y** remplace à + lieu/chose (J\'y vais = J\'y vais).\n**EN** remplace de + nom ou une quantité (J\'en veux = J\'en veux).\nLes deux se placent avant le verbe.',
+      de: '**Y** ersetzt à + Ort/Sache (J\'y vais = Ich gehe dorthin).\n**EN** ersetzt de + Nomen oder eine Menge (J\'en veux = Ich möchte welche).\nBeide stehen vor dem Verb.',
     },
     examples: [
       {
@@ -348,10 +348,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_a2_07: {
     rule: {
-      en: 'The futur simple is formed by adding -ai, -as, -a, -ons, -ez, -ont to the infinitive (or irregular stem). For -re verbs, drop the final -e.',
-      es: 'El futur simple se forma añadiendo -ai, -as, -a, -ons, -ez, -ont al infinitivo (o raíz irregular). Para los verbos en -re, se elimina la -e final.',
-      fr: 'Le futur simple se forme en ajoutant -ai, -as, -a, -ons, -ez, -ont à l\'infinitif (ou au radical irrégulier). Pour les verbes en -re, on supprime le -e final.',
-      de: 'Das Futur simple wird gebildet, indem man -ai, -as, -a, -ons, -ez, -ont an den Infinitiv (oder unregelmäßigen Stamm) anhängt. Bei -re-Verben fällt das -e weg.',
+      en: 'The **futur simple** is formed by adding -ai, -as, -a, -ons, -ez, -ont to the infinitive (or irregular stem).\nFor **-re verbs**, drop the final -e.',
+      es: 'El **futur simple** se forma añadiendo -ai, -as, -a, -ons, -ez, -ont al infinitivo (o raíz irregular).\nPara los verbos en **-re**, se elimina la -e final.',
+      fr: 'Le **futur simple** se forme en ajoutant -ai, -as, -a, -ons, -ez, -ont à l\'infinitif (ou au radical irrégulier).\nPour les verbes en **-re**, on supprime le -e final.',
+      de: 'Das **Futur simple** wird gebildet, indem man -ai, -as, -a, -ons, -ez, -ont an den Infinitiv (oder unregelmäßigen Stamm) anhängt.\nBei **-re-Verben** fällt das -e weg.',
     },
     examples: [
       {
@@ -371,10 +371,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_a2_08: {
     rule: {
-      en: 'Comparisons: plus/moins/aussi + adjective + que. Superlative: le/la/les plus/moins + adjective. Irregular: bon → meilleur, bien → mieux.',
-      es: 'Comparaciones: plus/moins/aussi + adjetivo + que. Superlativo: le/la/les plus/moins + adjetivo. Irregulares: bon → meilleur, bien → mieux.',
-      fr: 'Comparaisons : plus/moins/aussi + adjectif + que. Superlatif : le/la/les plus/moins + adjectif. Irréguliers : bon → meilleur, bien → mieux.',
-      de: 'Vergleiche: plus/moins/aussi + Adjektiv + que. Superlativ: le/la/les plus/moins + Adjektiv. Unregelmäßig: bon → meilleur, bien → mieux.',
+      en: '**Comparisons**: plus/moins/aussi + adjective + que.\n**Superlative**: le/la/les plus/moins + adjective.\nIrregular: **bon** → **meilleur**, **bien** → **mieux**.',
+      es: '**Comparaciones**: plus/moins/aussi + adjetivo + que.\n**Superlativo**: le/la/les plus/moins + adjetivo.\nIrregulares: **bon** → **meilleur**, **bien** → **mieux**.',
+      fr: '**Comparaisons** : plus/moins/aussi + adjectif + que.\n**Superlatif** : le/la/les plus/moins + adjectif.\nIrréguliers : **bon** → **meilleur**, **bien** → **mieux**.',
+      de: '**Vergleiche**: plus/moins/aussi + Adjektiv + que.\n**Superlativ**: le/la/les plus/moins + Adjektiv.\nUnregelmäßig: **bon** → **meilleur**, **bien** → **mieux**.',
     },
     examples: [
       {
@@ -396,10 +396,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_b1_01: {
     rule: {
-      en: 'The plus-que-parfait is formed with the imparfait of avoir/être + past participle. It expresses a past action completed before another past action.',
-      es: 'El plus-que-parfait se forma con el imparfait de avoir/être + participio pasado. Expresa una acción pasada completada antes de otra acción pasada.',
-      fr: 'Le plus-que-parfait se forme avec l\'imparfait de avoir/être + participe passé. Il exprime une action passée achevée avant une autre action passée.',
-      de: 'Das Plus-que-parfait wird mit dem Imparfait von avoir/être + Partizip Perfekt gebildet. Es drückt eine abgeschlossene Handlung vor einer anderen vergangenen Handlung aus.',
+      en: 'The **plus-que-parfait** is formed with the **imparfait** of **avoir**/**être** + past participle.\nIt expresses a past action completed before another past action.',
+      es: 'El **plus-que-parfait** se forma con el **imparfait** de **avoir**/**être** + participio pasado.\nExpresa una acción pasada completada antes de otra acción pasada.',
+      fr: 'Le **plus-que-parfait** se forme avec l\'**imparfait** de **avoir**/**être** + participe passé.\nIl exprime une action passée achevée avant une autre action passée.',
+      de: 'Das **Plus-que-parfait** wird mit dem **Imparfait** von **avoir**/**être** + Partizip Perfekt gebildet.\nEs drückt eine abgeschlossene Handlung vor einer anderen vergangenen Handlung aus.',
     },
     examples: [
       {
@@ -415,10 +415,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_b1_02: {
     rule: {
-      en: 'The conditionnel présent uses the futur simple stem + imparfait endings: -ais, -ais, -ait, -ions, -iez, -aient. It expresses hypotheses, wishes, and polite requests.',
-      es: 'El conditionnel présent usa la raíz del futur simple + terminaciones del imparfait: -ais, -ais, -ait, -ions, -iez, -aient. Expresa hipótesis, deseos y peticiones corteses.',
-      fr: 'Le conditionnel présent utilise le radical du futur simple + terminaisons de l\'imparfait : -ais, -ais, -ait, -ions, -iez, -aient. Il exprime des hypothèses, des souhaits et des demandes polies.',
-      de: 'Das Conditionnel présent verwendet den Futur-simple-Stamm + Imparfait-Endungen: -ais, -ais, -ait, -ions, -iez, -aient. Es drückt Hypothesen, Wünsche und höfliche Bitten aus.',
+      en: 'The **conditionnel présent** uses the **futur simple** stem + **imparfait** endings: -ais, -ais, -ait, -ions, -iez, -aient.\nIt expresses:\n• Hypotheses\n• Wishes\n• Polite requests',
+      es: 'El **conditionnel présent** usa la raíz del **futur simple** + terminaciones del **imparfait**: -ais, -ais, -ait, -ions, -iez, -aient.\nExpresa:\n• Hipótesis\n• Deseos\n• Peticiones corteses',
+      fr: 'Le **conditionnel présent** utilise le radical du **futur simple** + terminaisons de l\'**imparfait** : -ais, -ais, -ait, -ions, -iez, -aient.\nIl exprime :\n• Des hypothèses\n• Des souhaits\n• Des demandes polies',
+      de: 'Das **Conditionnel présent** verwendet den **Futur-simple**-Stamm + **Imparfait**-Endungen: -ais, -ais, -ait, -ions, -iez, -aient.\nEs drückt aus:\n• Hypothesen\n• Wünsche\n• Höfliche Bitten',
     },
     examples: [
       {
@@ -434,10 +434,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_b1_03: {
     rule: {
-      en: 'The subjonctif présent is formed from the ils/elles stem of the present + -e, -es, -e, -ions, -iez, -ent. Used after expressions of will, emotion, doubt, necessity.',
-      es: 'El subjonctif présent se forma a partir de la raíz de ils/elles en presente + -e, -es, -e, -ions, -iez, -ent. Se usa tras expresiones de voluntad, emoción, duda, necesidad.',
-      fr: 'Le subjonctif présent se forme à partir du radical de ils/elles au présent + -e, -es, -e, -ions, -iez, -ent. Il s\'emploie après les expressions de volonté, émotion, doute, nécessité.',
-      de: 'Der Subjonctif présent wird vom Ils/elles-Stamm des Präsens + -e, -es, -e, -ions, -iez, -ent gebildet. Verwendet nach Ausdrücken des Willens, der Emotion, des Zweifels, der Notwendigkeit.',
+      en: 'The **subjonctif présent** is formed from the ils/elles stem of the present + -e, -es, -e, -ions, -iez, -ent.\nUsed after expressions of:\n• Will\n• Emotion\n• Doubt\n• Necessity',
+      es: 'El **subjonctif présent** se forma a partir de la raíz de ils/elles en presente + -e, -es, -e, -ions, -iez, -ent.\nSe usa tras expresiones de:\n• Voluntad\n• Emoción\n• Duda\n• Necesidad',
+      fr: 'Le **subjonctif présent** se forme à partir du radical de ils/elles au présent + -e, -es, -e, -ions, -iez, -ent.\nIl s\'emploie après les expressions de :\n• Volonté\n• Émotion\n• Doute\n• Nécessité',
+      de: 'Der **Subjonctif présent** wird vom Ils/elles-Stamm des Präsens + -e, -es, -e, -ions, -iez, -ent gebildet.\nVerwendet nach Ausdrücken:\n• Des Willens\n• Der Emotion\n• Des Zweifels\n• Der Notwendigkeit',
     },
     examples: [
       {
@@ -453,10 +453,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_b1_04: {
     rule: {
-      en: 'Common subjunctive triggers: il faut que, vouloir que, souhaiter que, douter que, avoir peur que, bien que, pour que, avant que, à moins que.',
-      es: 'Desencadenantes comunes del subjuntivo: il faut que, vouloir que, souhaiter que, douter que, avoir peur que, bien que, pour que, avant que, à moins que.',
-      fr: 'Déclencheurs courants du subjonctif : il faut que, vouloir que, souhaiter que, douter que, avoir peur que, bien que, pour que, avant que, à moins que.',
-      de: 'Häufige Subjonctif-Auslöser: il faut que, vouloir que, souhaiter que, douter que, avoir peur que, bien que, pour que, avant que, à moins que.',
+      en: 'Common **subjunctive** triggers:\n• **il faut que**\n• **vouloir que**\n• **souhaiter que**\n• **douter que**\n• **avoir peur que**\n• **bien que**\n• **pour que**\n• **avant que**\n• **à moins que**',
+      es: 'Desencadenantes comunes del **subjuntivo**:\n• **il faut que**\n• **vouloir que**\n• **souhaiter que**\n• **douter que**\n• **avoir peur que**\n• **bien que**\n• **pour que**\n• **avant que**\n• **à moins que**',
+      fr: 'Déclencheurs courants du **subjonctif** :\n• **il faut que**\n• **vouloir que**\n• **souhaiter que**\n• **douter que**\n• **avoir peur que**\n• **bien que**\n• **pour que**\n• **avant que**\n• **à moins que**',
+      de: 'Häufige **Subjonctif**-Auslöser:\n• **il faut que**\n• **vouloir que**\n• **souhaiter que**\n• **douter que**\n• **avoir peur que**\n• **bien que**\n• **pour que**\n• **avant que**\n• **à moins que**',
     },
     examples: [
       {
@@ -472,10 +472,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_b1_05: {
     rule: {
-      en: 'Indirect object pronouns (COI) replace à + person: me, te, lui, nous, vous, leur. They go before the verb. "Je lui parle" = I speak to him/her.',
-      es: 'Los pronombres COI reemplazan à + persona: me, te, lui, nous, vous, leur. Van antes del verbo. "Je lui parle" = Le hablo.',
-      fr: 'Les pronoms COI remplacent à + personne : me, te, lui, nous, vous, leur. Ils se placent avant le verbe. « Je lui parle » = Je parle à lui/elle.',
-      de: 'Indirekte Objektpronomen (COI) ersetzen à + Person: me, te, lui, nous, vous, leur. Sie stehen vor dem Verb. "Je lui parle" = Ich spreche mit ihm/ihr.',
+      en: '**Indirect object pronouns** (COI) replace à + person: me, te, lui, nous, vous, leur.\nThey go before the verb.\nExample: "Je lui parle" = I speak to him/her.',
+      es: 'Los **pronombres COI** reemplazan à + persona: me, te, lui, nous, vous, leur.\nVan antes del verbo.\nEjemplo: "Je lui parle" = Le hablo.',
+      fr: 'Les **pronoms COI** remplacent à + personne : me, te, lui, nous, vous, leur.\nIls se placent avant le verbe.\nExemple : « Je lui parle » = Je parle à lui/elle.',
+      de: '**Indirekte Objektpronomen** (COI) ersetzen à + Person: me, te, lui, nous, vous, leur.\nSie stehen vor dem Verb.\nBeispiel: "Je lui parle" = Ich spreche mit ihm/ihr.',
     },
     examples: [
       {
@@ -491,10 +491,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_b1_06: {
     rule: {
-      en: 'The imperative has three forms: tu, nous, vous. For -er verbs, the tu form drops the -s (parle!). Irregular: être (sois, soyons, soyez), avoir (aie, ayons, ayez), savoir (sache, sachons, sachez).',
-      es: 'El imperativo tiene tres formas: tu, nous, vous. En los verbos -er, la forma tu pierde la -s (parle!). Irregulares: être (sois, soyons, soyez), avoir (aie, ayons, ayez), savoir (sache, sachons, sachez).',
-      fr: 'L\'impératif a trois formes : tu, nous, vous. Pour les verbes en -er, la forme tu perd le -s (parle !). Irréguliers : être (sois, soyons, soyez), avoir (aie, ayons, ayez), savoir (sache, sachons, sachez).',
-      de: 'Der Imperativ hat drei Formen: tu, nous, vous. Bei -er-Verben fällt das -s der tu-Form weg (parle!). Unregelmäßig: être (sois, soyons, soyez), avoir (aie, ayons, ayez), savoir (sache, sachons, sachez).',
+      en: 'The **imperative** has three forms: tu, nous, vous.\nFor **-er verbs**, the tu form drops the -s (parle!).\nIrregular:\n• **être**: sois, soyons, soyez\n• **avoir**: aie, ayons, ayez\n• **savoir**: sache, sachons, sachez',
+      es: 'El **imperativo** tiene tres formas: tu, nous, vous.\nEn los verbos **-er**, la forma tu pierde la -s (parle!).\nIrregulares:\n• **être**: sois, soyons, soyez\n• **avoir**: aie, ayons, ayez\n• **savoir**: sache, sachons, sachez',
+      fr: 'L\'**impératif** a trois formes : tu, nous, vous.\nPour les verbes en **-er**, la forme tu perd le -s (parle !).\nIrréguliers :\n• **être** : sois, soyons, soyez\n• **avoir** : aie, ayons, ayez\n• **savoir** : sache, sachons, sachez',
+      de: 'Der **Imperativ** hat drei Formen: tu, nous, vous.\nBei **-er-Verben** fällt das -s der tu-Form weg (parle!).\nUnregelmäßig:\n• **être**: sois, soyons, soyez\n• **avoir**: aie, ayons, ayez\n• **savoir**: sache, sachons, sachez',
     },
     examples: [
       {
@@ -514,10 +514,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_b1_07: {
     rule: {
-      en: 'Key prepositions: à (destination, time), de (origin, possession), en (country/fem., duration), dans (inside, future time), pour (purpose), par (means, by), avec (with).',
-      es: 'Preposiciones clave: à (destino, hora), de (origen, posesión), en (país/fem., duración), dans (dentro, tiempo futuro), pour (propósito), par (medio, por), avec (con).',
-      fr: 'Prépositions clés : à (destination, heure), de (origine, possession), en (pays/fém., durée), dans (intérieur, temps futur), pour (but), par (moyen, par), avec (avec).',
-      de: 'Wichtige Präpositionen: à (Ziel, Uhrzeit), de (Herkunft, Besitz), en (Land/fem., Dauer), dans (innen, zukünftige Zeit), pour (Zweck), par (Mittel, durch), avec (mit).',
+      en: 'Key **prepositions**:\n• **à** — destination, time\n• **de** — origin, possession\n• **en** — country/fem., duration\n• **dans** — inside, future time\n• **pour** — purpose\n• **par** — means, by\n• **avec** — with',
+      es: '**Preposiciones** clave:\n• **à** — destino, hora\n• **de** — origen, posesión\n• **en** — país/fem., duración\n• **dans** — dentro, tiempo futuro\n• **pour** — propósito\n• **par** — medio, por\n• **avec** — con',
+      fr: '**Prépositions** clés :\n• **à** — destination, heure\n• **de** — origine, possession\n• **en** — pays/fém., durée\n• **dans** — intérieur, temps futur\n• **pour** — but\n• **par** — moyen, par\n• **avec** — avec',
+      de: 'Wichtige **Präpositionen**:\n• **à** — Ziel, Uhrzeit\n• **de** — Herkunft, Besitz\n• **en** — Land/fem., Dauer\n• **dans** — innen, zukünftige Zeit\n• **pour** — Zweck\n• **par** — Mittel, durch\n• **avec** — mit',
     },
     examples: [
       {
@@ -537,10 +537,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_b1_08: {
     rule: {
-      en: 'In complex narratives: imparfait for simultaneous/background actions; passé composé for the main events. With "pendant que" use imparfait; with "quand/lorsque" either tense is possible depending on meaning.',
-      es: 'En relatos complejos: imparfait para acciones simultáneas/de fondo; passé composé para los eventos principales. Con "pendant que" se usa imparfait; con "quand/lorsque" ambos tiempos son posibles según el significado.',
-      fr: 'Dans les récits complexes : imparfait pour les actions simultanées/d\'arrière-plan ; passé composé pour les événements principaux. Avec « pendant que » on utilise l\'imparfait ; avec « quand/lorsque » les deux temps sont possibles selon le sens.',
-      de: 'In komplexen Erzählungen: Imparfait für gleichzeitige/Hintergrundhandlungen; Passé composé für die Hauptereignisse. Mit "pendant que" verwendet man Imparfait; mit "quand/lorsque" sind beide Zeiten je nach Bedeutung möglich.',
+      en: 'In complex narratives:\n• **Imparfait** for simultaneous/background actions\n• **Passé composé** for the main events\nWith **pendant que**, use **imparfait**.\nWith **quand/lorsque**, either tense is possible depending on meaning.',
+      es: 'En relatos complejos:\n• **Imparfait** para acciones simultáneas/de fondo\n• **Passé composé** para los eventos principales\nCon **pendant que** se usa **imparfait**.\nCon **quand/lorsque** ambos tiempos son posibles según el significado.',
+      fr: 'Dans les récits complexes :\n• **Imparfait** pour les actions simultanées/d\'arrière-plan\n• **Passé composé** pour les événements principaux\nAvec **pendant que**, on utilise l\'**imparfait**.\nAvec **quand/lorsque**, les deux temps sont possibles selon le sens.',
+      de: 'In komplexen Erzählungen:\n• **Imparfait** für gleichzeitige/Hintergrundhandlungen\n• **Passé composé** für die Hauptereignisse\nMit **pendant que** verwendet man **Imparfait**.\nMit **quand/lorsque** sind beide Zeiten je nach Bedeutung möglich.',
     },
     examples: [
       {
@@ -556,10 +556,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_b1_09: {
     rule: {
-      en: 'Relative pronouns connect clauses: qui (subject), que/qu\' (direct object), ou (place/time), dont (replaces "de" complements: parler de, avoir besoin de, se souvenir de).',
-      es: 'Los pronombres relativos conectan clausulas: qui (sujeto), que/qu\' (objeto directo), ou (lugar/tiempo), dont (reemplaza complementos con "de": parler de, avoir besoin de).',
-      fr: 'Les pronoms relatifs relient les propositions : qui (sujet), que/qu\' (objet direct), ou (lieu/temps), dont (remplace les complements en "de" : parler de, avoir besoin de).',
-      de: 'Relativpronomen verbinden Sätze: qui (Subjekt), que/qu\' (direktes Objekt), ou (Ort/Zeit), dont (ersetzt "de"-Ergänzungen: parler de, avoir besoin de).',
+      en: '**Relative pronouns** connect clauses:\n• **qui** — subject\n• **que/qu\'** — direct object\n• **où** — place/time\n• **dont** — replaces "de" complements (parler de, avoir besoin de, se souvenir de)',
+      es: 'Los **pronombres relativos** conectan cláusulas:\n• **qui** — sujeto\n• **que/qu\'** — objeto directo\n• **où** — lugar/tiempo\n• **dont** — reemplaza complementos con "de" (parler de, avoir besoin de)',
+      fr: 'Les **pronoms relatifs** relient les propositions :\n• **qui** — sujet\n• **que/qu\'** — objet direct\n• **où** — lieu/temps\n• **dont** — remplace les compléments en "de" (parler de, avoir besoin de)',
+      de: '**Relativpronomen** verbinden Sätze:\n• **qui** — Subjekt\n• **que/qu\'** — direktes Objekt\n• **où** — Ort/Zeit\n• **dont** — ersetzt "de"-Ergänzungen (parler de, avoir besoin de)',
     },
     examples: [
       {
@@ -581,10 +581,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_b2_01: {
     rule: {
-      en: 'The subjonctif imparfait is formed from the passé simple stem + -sse, -sses, -^t, -ssions, -ssiez, -ssent. It is literary and mainly found in formal writing.',
-      es: 'El subjonctif imparfait se forma a partir de la raíz del passé simple + -sse, -sses, -^t, -ssions, -ssiez, -ssent. Es literario y se encuentra sobre todo en escritura formal.',
-      fr: 'Le subjonctif imparfait se forme à partir du radical du passé simple + -sse, -sses, -^t, -ssions, -ssiez, -ssent. Il est littéraire et se trouve surtout dans l\'écriture formelle.',
-      de: 'Der Subjonctif imparfait wird vom Passé-simple-Stamm + -sse, -sses, -^t, -ssions, -ssiez, -ssent gebildet. Er ist literarisch und kommt hauptsächlich in formeller Schriftsprache vor.',
+      en: 'The **subjonctif imparfait** is formed from the **passé simple** stem + -sse, -sses, -^t, -ssions, -ssiez, -ssent.\nIt is literary and mainly found in formal writing.',
+      es: 'El **subjonctif imparfait** se forma a partir de la raíz del **passé simple** + -sse, -sses, -^t, -ssions, -ssiez, -ssent.\nEs literario y se encuentra sobre todo en escritura formal.',
+      fr: 'Le **subjonctif imparfait** se forme à partir du radical du **passé simple** + -sse, -sses, -^t, -ssions, -ssiez, -ssent.\nIl est littéraire et se trouve surtout dans l\'écriture formelle.',
+      de: 'Der **Subjonctif imparfait** wird vom **Passé-simple**-Stamm + -sse, -sses, -^t, -ssions, -ssiez, -ssent gebildet.\nEr ist literarisch und kommt hauptsächlich in formeller Schriftsprache vor.',
     },
     examples: [
       {
@@ -600,10 +600,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_b2_02: {
     rule: {
-      en: 'The conditionnel passé is formed with the conditionnel présent of avoir/être + past participle. It expresses unrealized past conditions and regrets.',
-      es: 'El conditionnel passé se forma con el conditionnel présent de avoir/être + participio pasado. Expresa condiciones pasadas no realizadas y arrepentimientos.',
-      fr: 'Le conditionnel passé se forme avec le conditionnel présent de avoir/être + participe passé. Il exprime des conditions passées non réalisées et des regrets.',
-      de: 'Das Conditionnel passé wird mit dem Conditionnel présent von avoir/être + Partizip Perfekt gebildet. Es drückt nicht verwirklichte vergangene Bedingungen und Bedauern aus.',
+      en: 'The **conditionnel passé** is formed with the **conditionnel présent** of **avoir**/**être** + past participle.\nIt expresses:\n• Unrealized past conditions\n• Regrets',
+      es: 'El **conditionnel passé** se forma con el **conditionnel présent** de **avoir**/**être** + participio pasado.\nExpresa:\n• Condiciones pasadas no realizadas\n• Arrepentimientos',
+      fr: 'Le **conditionnel passé** se forme avec le **conditionnel présent** de **avoir**/**être** + participe passé.\nIl exprime :\n• Des conditions passées non réalisées\n• Des regrets',
+      de: 'Das **Conditionnel passé** wird mit dem **Conditionnel présent** von **avoir**/**être** + Partizip Perfekt gebildet.\nEs drückt aus:\n• Nicht verwirklichte vergangene Bedingungen\n• Bedauern',
     },
     examples: [
       {
@@ -619,10 +619,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_b2_03: {
     rule: {
-      en: 'The subjonctif passé is formed with the subjonctif présent of avoir/être + past participle. It expresses completed actions in subjunctive clauses.',
-      es: 'El subjonctif passé se forma con el subjonctif présent de avoir/être + participio pasado. Expresa acciones completadas en cláusulas subjuntivas.',
-      fr: 'Le subjonctif passé se forme avec le subjonctif présent de avoir/être + participe passé. Il exprime des actions achevées dans des propositions au subjonctif.',
-      de: 'Der Subjonctif passé wird mit dem Subjonctif présent von avoir/être + Partizip Perfekt gebildet. Er drückt abgeschlossene Handlungen in Subjonctif-Sätzen aus.',
+      en: 'The **subjonctif passé** is formed with the **subjonctif présent** of **avoir**/**être** + past participle.\nIt expresses completed actions in subjunctive clauses.',
+      es: 'El **subjonctif passé** se forma con el **subjonctif présent** de **avoir**/**être** + participio pasado.\nExpresa acciones completadas en cláusulas subjuntivas.',
+      fr: 'Le **subjonctif passé** se forme avec le **subjonctif présent** de **avoir**/**être** + participe passé.\nIl exprime des actions achevées dans des propositions au subjonctif.',
+      de: 'Der **Subjonctif passé** wird mit dem **Subjonctif présent** von **avoir**/**être** + Partizip Perfekt gebildet.\nEr drückt abgeschlossene Handlungen in Subjonctif-Sätzen aus.',
     },
     examples: [
       {
@@ -638,10 +638,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_b2_04: {
     rule: {
-      en: 'Subjunctive after: douter que, vouloir que, il faut que, bien que, pour que. Indicative after: penser que (affirm.), croire que (affirm.), il est certain que, parce que, après que.',
-      es: 'Subjuntivo tras: douter que, vouloir que, il faut que, bien que, pour que. Indicativo tras: penser que (afirm.), croire que (afirm.), il est certain que, parce que, après que.',
-      fr: 'Subjonctif après : douter que, vouloir que, il faut que, bien que, pour que. Indicatif après : penser que (affirm.), croire que (affirm.), il est certain que, parce que, après que.',
-      de: 'Subjonctif nach: douter que, vouloir que, il faut que, bien que, pour que. Indikativ nach: penser que (bejahend), croire que (bejahend), il est certain que, parce que, après que.',
+      en: '**Subjunctive** after:\n• douter que, vouloir que, il faut que, bien que, pour que\n**Indicative** after:\n• penser que (affirm.), croire que (affirm.), il est certain que, parce que, après que',
+      es: '**Subjuntivo** tras:\n• douter que, vouloir que, il faut que, bien que, pour que\n**Indicativo** tras:\n• penser que (afirm.), croire que (afirm.), il est certain que, parce que, après que',
+      fr: '**Subjonctif** après :\n• douter que, vouloir que, il faut que, bien que, pour que\n**Indicatif** après :\n• penser que (affirm.), croire que (affirm.), il est certain que, parce que, après que',
+      de: '**Subjonctif** nach:\n• douter que, vouloir que, il faut que, bien que, pour que\n**Indikativ** nach:\n• penser que (bejahend), croire que (bejahend), il est certain que, parce que, après que',
     },
     examples: [
       {
@@ -657,10 +657,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_b2_05: {
     rule: {
-      en: 'The gérondif (en + present participle) expresses simultaneity or manner: "en marchant" = while walking. The infinitive is used after prepositions (pour, sans, avant de) and as a noun.',
-      es: 'El gérondif (en + participio presente) expresa simultaneidad o manera: "en marchant" = mientras camina. El infinitivo se usa tras preposiciones (pour, sans, avant de) y como sustantivo.',
-      fr: 'Le gérondif (en + participe présent) exprime la simultanéité ou la manière : « en marchant » = en marchant. L\'infinitif s\'emploie après les prépositions (pour, sans, avant de) et comme nom.',
-      de: 'Das Gérondif (en + Partizip Präsens) drückt Gleichzeitigkeit oder Art und Weise aus: "en marchant" = beim Gehen. Der Infinitiv wird nach Präpositionen (pour, sans, avant de) und als Nomen verwendet.',
+      en: 'The **gérondif** (en + present participle) expresses simultaneity or manner: "en marchant" = while walking.\nThe **infinitive** is used after prepositions (pour, sans, avant de) and as a noun.',
+      es: 'El **gérondif** (en + participio presente) expresa simultaneidad o manera: "en marchant" = mientras camina.\nEl **infinitivo** se usa tras preposiciones (pour, sans, avant de) y como sustantivo.',
+      fr: 'Le **gérondif** (en + participe présent) exprime la simultanéité ou la manière : « en marchant » = en marchant.\nL\'**infinitif** s\'emploie après les prépositions (pour, sans, avant de) et comme nom.',
+      de: 'Das **Gérondif** (en + Partizip Präsens) drückt Gleichzeitigkeit oder Art und Weise aus: "en marchant" = beim Gehen.\nDer **Infinitiv** wird nach Präpositionen (pour, sans, avant de) und als Nomen verwendet.',
     },
     examples: [
       {
@@ -676,10 +676,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_b2_06: {
     rule: {
-      en: 'Tricky prepositions: jouer à (sport/game) vs jouer de (instrument); penser à (think about) vs penser de (have opinion); se souvenir de vs se rappeler (no prep.).',
-      es: 'Preposiciones difíciles: jouer à (deporte/juego) vs jouer de (instrumento); penser à (pensar en) vs penser de (opinar); se souvenir de vs se rappeler (sin prep.).',
-      fr: 'Prépositions délicates : jouer à (sport/jeu) vs jouer de (instrument) ; penser à (penser à) vs penser de (avoir une opinion) ; se souvenir de vs se rappeler (sans prép.).',
-      de: 'Schwierige Präpositionen: jouer à (Sport/Spiel) vs jouer de (Instrument); penser à (denken an) vs penser de (meinen über); se souvenir de vs se rappeler (ohne Präp.).',
+      en: 'Tricky **prepositions**:\n• **jouer à** (sport/game) vs **jouer de** (instrument)\n• **penser à** (think about) vs **penser de** (have opinion)\n• **se souvenir de** vs **se rappeler** (no prep.)',
+      es: '**Preposiciones** difíciles:\n• **jouer à** (deporte/juego) vs **jouer de** (instrumento)\n• **penser à** (pensar en) vs **penser de** (opinar)\n• **se souvenir de** vs **se rappeler** (sin prep.)',
+      fr: '**Prépositions** délicates :\n• **jouer à** (sport/jeu) vs **jouer de** (instrument)\n• **penser à** (penser à) vs **penser de** (avoir une opinion)\n• **se souvenir de** vs **se rappeler** (sans prép.)',
+      de: 'Schwierige **Präpositionen**:\n• **jouer à** (Sport/Spiel) vs **jouer de** (Instrument)\n• **penser à** (denken an) vs **penser de** (meinen über)\n• **se souvenir de** vs **se rappeler** (ohne Präp.)',
     },
     examples: [
       {
@@ -695,10 +695,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_b2_07: {
     rule: {
-      en: 'The passé simple is a literary past tense. Regular endings: -er → -ai, -as, -a, -âmes, -âtes, -èrent; -ir/-re → -is, -is, -it, -îmes, -îtes, -irent. Used in novels, history, and formal texts.',
-      es: 'El passé simple es un tiempo pasado literario. Terminaciones regulares: -er → -ai, -as, -a, -âmes, -âtes, -èrent; -ir/-re → -is, -is, -it, -îmes, -îtes, -irent. Se usa en novelas, historia y textos formales.',
-      fr: 'Le passé simple est un temps du passé littéraire. Terminaisons régulières : -er → -ai, -as, -a, -âmes, -âtes, -èrent ; -ir/-re → -is, -is, -it, -îmes, -îtes, -irent. Il s\'emploie dans les romans, l\'histoire et les textes formels.',
-      de: 'Das Passé simple ist eine literarische Vergangenheitsform. Regelmäßige Endungen: -er → -ai, -as, -a, -âmes, -âtes, -èrent; -ir/-re → -is, -is, -it, -îmes, -îtes, -irent. Verwendet in Romanen, Geschichte und formellen Texten.',
+      en: 'The **passé simple** is a literary past tense.\nRegular endings:\n• **-er** → -ai, -as, -a, -âmes, -âtes, -èrent\n• **-ir/-re** → -is, -is, -it, -îmes, -îtes, -irent\nUsed in novels, history, and formal texts.',
+      es: 'El **passé simple** es un tiempo pasado literario.\nTerminaciones regulares:\n• **-er** → -ai, -as, -a, -âmes, -âtes, -èrent\n• **-ir/-re** → -is, -is, -it, -îmes, -îtes, -irent\nSe usa en novelas, historia y textos formales.',
+      fr: 'Le **passé simple** est un temps du passé littéraire.\nTerminaisons régulières :\n• **-er** → -ai, -as, -a, -âmes, -âtes, -èrent\n• **-ir/-re** → -is, -is, -it, -îmes, -îtes, -irent\nIl s\'emploie dans les romans, l\'histoire et les textes formels.',
+      de: 'Das **Passé simple** ist eine literarische Vergangenheitsform.\nRegelmäßige Endungen:\n• **-er** → -ai, -as, -a, -âmes, -âtes, -èrent\n• **-ir/-re** → -is, -is, -it, -îmes, -îtes, -irent\nVerwendet in Romanen, Geschichte und formellen Texten.',
     },
     examples: [
       {
@@ -716,10 +716,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_c1_01: {
     rule: {
-      en: 'The subjonctif plus-que-parfait is formed with the subjonctif imparfait of avoir/être + past participle. Extremely literary, it replaces the conditionnel passé in formal style.',
-      es: 'El subjonctif plus-que-parfait se forma con el subjonctif imparfait de avoir/être + participio pasado. Extremadamente literario, reemplaza al conditionnel passé en estilo formal.',
-      fr: 'Le subjonctif plus-que-parfait se forme avec le subjonctif imparfait de avoir/être + participe passé. Très littéraire, il remplace le conditionnel passé en style soutenu.',
-      de: 'Der Subjonctif plus-que-parfait wird mit dem Subjonctif imparfait von avoir/être + Partizip Perfekt gebildet. Äußerst literarisch, ersetzt er das Conditionnel passé in gehobenem Stil.',
+      en: 'The **subjonctif plus-que-parfait** is formed with the **subjonctif imparfait** of **avoir**/**être** + past participle.\nExtremely literary, it replaces the **conditionnel passé** in formal style.',
+      es: 'El **subjonctif plus-que-parfait** se forma con el **subjonctif imparfait** de **avoir**/**être** + participio pasado.\nExtremadamente literario, reemplaza al **conditionnel passé** en estilo formal.',
+      fr: 'Le **subjonctif plus-que-parfait** se forme avec le **subjonctif imparfait** de **avoir**/**être** + participe passé.\nTrès littéraire, il remplace le **conditionnel passé** en style soutenu.',
+      de: 'Der **Subjonctif plus-que-parfait** wird mit dem **Subjonctif imparfait** von **avoir**/**être** + Partizip Perfekt gebildet.\nÄußerst literarisch, ersetzt er das **Conditionnel passé** in gehobenem Stil.',
     },
     examples: [
       {
@@ -735,10 +735,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_c1_02: {
     rule: {
-      en: 'The futur antérieur is formed with the futur simple of avoir/être + past participle. It expresses an action that will be completed before a future point, or a hypothesis about the past.',
-      es: 'El futur antérieur se forma con el futur simple de avoir/être + participio pasado. Expresa una acción que estará completada antes de un punto futuro, o una hipótesis sobre el pasado.',
-      fr: 'Le futur antérieur se forme avec le futur simple de avoir/être + participe passé. Il exprime une action achevée avant un moment futur, ou une hypothèse sur le passé.',
-      de: 'Das Futur antérieur wird mit dem Futur simple von avoir/être + Partizip Perfekt gebildet. Es drückt eine Handlung aus, die vor einem zukünftigen Zeitpunkt abgeschlossen sein wird, oder eine Vermutung über die Vergangenheit.',
+      en: 'The **futur antérieur** is formed with the **futur simple** of **avoir**/**être** + past participle.\nIt expresses:\n• An action completed before a future point\n• A hypothesis about the past',
+      es: 'El **futur antérieur** se forma con el **futur simple** de **avoir**/**être** + participio pasado.\nExpresa:\n• Una acción completada antes de un punto futuro\n• Una hipótesis sobre el pasado',
+      fr: 'Le **futur antérieur** se forme avec le **futur simple** de **avoir**/**être** + participe passé.\nIl exprime :\n• Une action achevée avant un moment futur\n• Une hypothèse sur le passé',
+      de: 'Das **Futur antérieur** wird mit dem **Futur simple** von **avoir**/**être** + Partizip Perfekt gebildet.\nEs drückt aus:\n• Eine Handlung, die vor einem zukünftigen Zeitpunkt abgeschlossen sein wird\n• Eine Vermutung über die Vergangenheit',
     },
     examples: [
       {
@@ -754,10 +754,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_c1_03: {
     rule: {
-      en: 'Less common subjunctive triggers: quoique, de crainte que, en attendant que, si tant est que, non que, quelque ... que, pour peu que, à supposer que.',
-      es: 'Desencadenantes del subjuntivo menos comunes: quoique, de crainte que, en attendant que, si tant est que, non que, quelque ... que, pour peu que, à supposer que.',
-      fr: 'Déclencheurs du subjonctif moins courants : quoique, de crainte que, en attendant que, si tant est que, non que, quelque ... que, pour peu que, à supposer que.',
-      de: 'Weniger häufige Subjonctif-Auslöser: quoique, de crainte que, en attendant que, si tant est que, non que, quelque ... que, pour peu que, à supposer que.',
+      en: 'Less common **subjunctive** triggers:\n• **quoique**\n• **de crainte que**\n• **en attendant que**\n• **si tant est que**\n• **non que**\n• **quelque ... que**\n• **pour peu que**\n• **à supposer que**',
+      es: 'Desencadenantes del **subjuntivo** menos comunes:\n• **quoique**\n• **de crainte que**\n• **en attendant que**\n• **si tant est que**\n• **non que**\n• **quelque ... que**\n• **pour peu que**\n• **à supposer que**',
+      fr: 'Déclencheurs du **subjonctif** moins courants :\n• **quoique**\n• **de crainte que**\n• **en attendant que**\n• **si tant est que**\n• **non que**\n• **quelque ... que**\n• **pour peu que**\n• **à supposer que**',
+      de: 'Weniger häufige **Subjonctif**-Auslöser:\n• **quoique**\n• **de crainte que**\n• **en attendant que**\n• **si tant est que**\n• **non que**\n• **quelque ... que**\n• **pour peu que**\n• **à supposer que**',
     },
     examples: [
       {
@@ -773,10 +773,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_c1_04: {
     rule: {
-      en: 'Speed drill across all 15 French tenses. Rapid recall of verb forms strengthens fluency and automaticity.',
-      es: 'Ejercicio rápido a través de los 15 tiempos franceses. La recuperación rápida de formas verbales refuerza la fluidez y el automatismo.',
-      fr: 'Drill rapide à travers les 15 temps français. La récupération rapide des formes verbales renforce la fluidité et l\'automatisme.',
-      de: 'Schnellübung durch alle 15 französischen Zeiten. Schnelles Abrufen von Verbformen stärkt Flüssigkeit und Automatismus.',
+      en: '**Speed drill** across all 15 French tenses.\nRapid recall of verb forms strengthens fluency and automaticity.',
+      es: '**Ejercicio rápido** a través de los 15 tiempos franceses.\nLa recuperación rápida de formas verbales refuerza la fluidez y el automatismo.',
+      fr: '**Drill rapide** à travers les 15 temps français.\nLa récupération rapide des formes verbales renforce la fluidité et l\'automatisme.',
+      de: '**Schnellübung** durch alle 15 französischen Zeiten.\nSchnelles Abrufen von Verbformen stärkt Flüssigkeit und Automatismus.',
     },
     examples: [
       {
@@ -788,10 +788,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_c1_05: {
     rule: {
-      en: 'Mixed review combining conjugation, fill-in-the-blank, and choice exercises to reinforce all tenses and grammar points covered so far.',
-      es: 'Revisión mixta que combina conjugación, rellenar huecos y ejercicios de elección para reforzar todos los tiempos y puntos gramaticales vistos hasta ahora.',
-      fr: 'Révision mixte combinant conjugaison, textes à trous et exercices à choix pour renforcer tous les temps et points de grammaire vus jusqu\'ici.',
-      de: 'Gemischte Wiederholung mit Konjugation, Lückentexten und Auswahlübungen zur Festigung aller bisher behandelten Zeiten und Grammatikpunkte.',
+      en: '**Mixed review** combining:\n• Conjugation\n• Fill-in-the-blank\n• Choice exercises\nReinforces all tenses and grammar points covered so far.',
+      es: '**Revisión mixta** que combina:\n• Conjugación\n• Rellenar huecos\n• Ejercicios de elección\nRefuerza todos los tiempos y puntos gramaticales vistos hasta ahora.',
+      fr: '**Révision mixte** combinant :\n• Conjugaison\n• Textes à trous\n• Exercices à choix\nRenforce tous les temps et points de grammaire vus jusqu\'ici.',
+      de: '**Gemischte Wiederholung** mit:\n• Konjugation\n• Lückentexten\n• Auswahlübungen\nFestigung aller bisher behandelten Zeiten und Grammatikpunkte.',
     },
     examples: [
       {
@@ -805,10 +805,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_c2_01: {
     rule: {
-      en: 'Sequence of tenses (concordance des temps): When the main clause is in the past, the subordinate clause shifts tenses. Present → imparfait, passé composé → plus-que-parfait, futur → conditionnel.',
-      es: 'Concordancia de tiempos: cuando la cláusula principal está en pasado, la subordinada cambia de tiempo. Presente → imparfait, passé composé → plus-que-parfait, futur → conditionnel.',
-      fr: 'Concordance des temps : quand la principale est au passé, la subordonnée change de temps. Présent → imparfait, passé composé → plus-que-parfait, futur → conditionnel.',
-      de: 'Zeitenfolge (Concordance des temps): Wenn der Hauptsatz in der Vergangenheit steht, verschiebt sich die Zeit im Nebensatz. Präsens → Imparfait, Passé composé → Plus-que-parfait, Futur → Conditionnel.',
+      en: '**Sequence of tenses** (concordance des temps): When the main clause is in the past, the subordinate clause shifts tenses:\n• Présent → **imparfait**\n• Passé composé → **plus-que-parfait**\n• Futur → **conditionnel**',
+      es: '**Concordancia de tiempos**: cuando la cláusula principal está en pasado, la subordinada cambia de tiempo:\n• Presente → **imparfait**\n• Passé composé → **plus-que-parfait**\n• Futur → **conditionnel**',
+      fr: '**Concordance des temps** : quand la principale est au passé, la subordonnée change de temps :\n• Présent → **imparfait**\n• Passé composé → **plus-que-parfait**\n• Futur → **conditionnel**',
+      de: '**Zeitenfolge** (Concordance des temps): Wenn der Hauptsatz in der Vergangenheit steht, verschiebt sich die Zeit im Nebensatz:\n• Präsens → **Imparfait**\n• Passé composé → **Plus-que-parfait**\n• Futur → **Conditionnel**',
     },
     examples: [
       {
@@ -824,10 +824,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_c2_02: {
     rule: {
-      en: 'In reported speech (discours indirect), tenses shift and pronouns/time markers change. Direct: "Je pars" → Indirect: Il a dit qu\'il partait. Question words are preserved; que replaces est-ce que.',
-      es: 'En el discurso indirecto, los tiempos cambian y los pronombres/marcadores temporales se ajustan. Directo: "Je pars" → Indirecto: Il a dit qu\'il partait. Las palabras interrogativas se mantienen; que reemplaza est-ce que.',
-      fr: 'Au discours indirect, les temps changent et les pronoms/marqueurs temporels s\'ajustent. Direct : « Je pars » → Indirect : Il a dit qu\'il partait. Les mots interrogatifs sont maintenus ; que remplace est-ce que.',
-      de: 'In der indirekten Rede verschieben sich die Zeiten und Pronomen/Zeitangaben ändern sich. Direkt: "Je pars" → Indirekt: Il a dit qu\'il partait. Fragewörter bleiben erhalten; que ersetzt est-ce que.',
+      en: 'In **reported speech** (discours indirect), tenses shift and pronouns/time markers change.\nDirect: "Je pars" → Indirect: Il a dit qu\'il partait.\nQuestion words are preserved; **que** replaces **est-ce que**.',
+      es: 'En el **discurso indirecto**, los tiempos cambian y los pronombres/marcadores temporales se ajustan.\nDirecto: "Je pars" → Indirecto: Il a dit qu\'il partait.\nLas palabras interrogativas se mantienen; **que** reemplaza **est-ce que**.',
+      fr: 'Au **discours indirect**, les temps changent et les pronoms/marqueurs temporels s\'ajustent.\nDirect : « Je pars » → Indirect : Il a dit qu\'il partait.\nLes mots interrogatifs sont maintenus ; **que** remplace **est-ce que**.',
+      de: 'In der **indirekten Rede** verschieben sich die Zeiten und Pronomen/Zeitangaben ändern sich.\nDirekt: "Je pars" → Indirekt: Il a dit qu\'il partait.\nFragewörter bleiben erhalten; **que** ersetzt **est-ce que**.',
     },
     examples: [
       {
@@ -843,10 +843,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_c2_03: {
     rule: {
-      en: 'Formal register uses inversion (a-t-il), ne...point, the passé simple, the subjonctif imparfait, and avoids contractions. Informal uses est-ce que, pas (without ne), and passé composé.',
-      es: 'El registro formal usa inversión (a-t-il), ne...point, el passé simple, el subjonctif imparfait, y evita contracciones. El informal usa est-ce que, pas (sin ne), y passé composé.',
-      fr: 'Le registre formel utilise l\'inversion (a-t-il), ne...point, le passé simple, le subjonctif imparfait, et évite les contractions. L\'informel utilise est-ce que, pas (sans ne), et le passé composé.',
-      de: 'Das formelle Register verwendet Inversion (a-t-il), ne...point, das Passé simple, den Subjonctif imparfait und vermeidet Kontraktionen. Informell wird est-ce que, pas (ohne ne) und Passé composé verwendet.',
+      en: '**Formal register** uses:\n• Inversion (a-t-il)\n• **ne...point**\n• **Passé simple**\n• **Subjonctif imparfait**\n• Avoids contractions\n**Informal register** uses:\n• est-ce que\n• pas (without ne)\n• **Passé composé**',
+      es: '**Registro formal** usa:\n• Inversión (a-t-il)\n• **ne...point**\n• **Passé simple**\n• **Subjonctif imparfait**\n• Evita contracciones\n**Registro informal** usa:\n• est-ce que\n• pas (sin ne)\n• **Passé composé**',
+      fr: '**Registre formel** utilise :\n• L\'inversion (a-t-il)\n• **ne...point**\n• Le **passé simple**\n• Le **subjonctif imparfait**\n• Évite les contractions\n**Registre informel** utilise :\n• est-ce que\n• pas (sans ne)\n• Le **passé composé**',
+      de: '**Formelles Register** verwendet:\n• Inversion (a-t-il)\n• **ne...point**\n• **Passé simple**\n• **Subjonctif imparfait**\n• Vermeidet Kontraktionen\n**Informelles Register** verwendet:\n• est-ce que\n• pas (ohne ne)\n• **Passé composé**',
     },
     examples: [
       {
@@ -858,10 +858,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_c2_04: {
     rule: {
-      en: 'Edge cases: après que takes the indicative (not subjunctive, despite common error). The subjunctive is used after le fait que, non pas que, ce n\'est pas que. Some verbs change meaning with mood (dire que + indic. vs dire que + subj.).',
-      es: 'Casos límite: après que lleva indicativo (no subjuntivo, a pesar del error común). El subjuntivo se usa tras le fait que, non pas que, ce n\'est pas que. Algunos verbos cambian de significado según el modo (dire que + indic. vs dire que + subj.).',
-      fr: 'Cas particuliers : après que est suivi de l\'indicatif (et non du subjonctif, malgré l\'erreur courante). Le subjonctif s\'emploie après le fait que, non pas que, ce n\'est pas que. Certains verbes changent de sens selon le mode (dire que + indic. vs dire que + subj.).',
-      de: 'Grenzfälle: après que nimmt den Indikativ (nicht den Subjonctif, trotz des häufigen Fehlers). Der Subjonctif wird nach le fait que, non pas que, ce n\'est pas que verwendet. Einige Verben ändern ihre Bedeutung je nach Modus (dire que + Indik. vs dire que + Subj.).',
+      en: 'Edge cases:\n• **après que** takes the **indicative** (not subjunctive, despite common error)\n• The **subjunctive** is used after **le fait que**, **non pas que**, **ce n\'est pas que**\n• Some verbs change meaning with mood (**dire que** + indic. vs **dire que** + subj.)',
+      es: 'Casos límite:\n• **après que** lleva **indicativo** (no subjuntivo, a pesar del error común)\n• El **subjuntivo** se usa tras **le fait que**, **non pas que**, **ce n\'est pas que**\n• Algunos verbos cambian de significado según el modo (**dire que** + indic. vs **dire que** + subj.)',
+      fr: 'Cas particuliers :\n• **après que** est suivi de l\'**indicatif** (et non du subjonctif, malgré l\'erreur courante)\n• Le **subjonctif** s\'emploie après **le fait que**, **non pas que**, **ce n\'est pas que**\n• Certains verbes changent de sens selon le mode (**dire que** + indic. vs **dire que** + subj.)',
+      de: 'Grenzfälle:\n• **après que** nimmt den **Indikativ** (nicht den Subjonctif, trotz des häufigen Fehlers)\n• Der **Subjonctif** wird nach **le fait que**, **non pas que**, **ce n\'est pas que** verwendet\n• Einige Verben ändern ihre Bedeutung je nach Modus (**dire que** + Indik. vs **dire que** + Subj.)',
     },
     examples: [
       {
@@ -877,10 +877,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_c2_05: {
     rule: {
-      en: 'Advanced gérondif: tout en + present participle emphasizes contrast or simultaneity. The gérondif must share the same subject as the main verb. Do not confuse with the participe présent used as an adjective.',
-      es: 'Gérondif avanzado: tout en + participio presente enfatiza contraste o simultaneidad. El gérondif debe compartir el mismo sujeto que el verbo principal. No confundir con el participe présent usado como adjetivo.',
-      fr: 'Gérondif avancé : tout en + participe présent souligne le contraste ou la simultanéité. Le gérondif doit partager le même sujet que le verbe principal. Ne pas confondre avec le participe présent employé comme adjectif.',
-      de: 'Fortgeschrittenes Gérondif: tout en + Partizip Präsens betont Kontrast oder Gleichzeitigkeit. Das Gérondif muss dasselbe Subjekt wie das Hauptverb haben. Nicht mit dem als Adjektiv verwendeten Partizip Präsens verwechseln.',
+      en: 'Advanced **gérondif**: **tout en** + present participle emphasizes contrast or simultaneity.\nThe **gérondif** must share the same subject as the main verb.\nDo not confuse with the **participe présent** used as an adjective.',
+      es: '**Gérondif** avanzado: **tout en** + participio presente enfatiza contraste o simultaneidad.\nEl **gérondif** debe compartir el mismo sujeto que el verbo principal.\nNo confundir con el **participe présent** usado como adjetivo.',
+      fr: '**Gérondif** avancé : **tout en** + participe présent souligne le contraste ou la simultanéité.\nLe **gérondif** doit partager le même sujet que le verbe principal.\nNe pas confondre avec le **participe présent** employé comme adjectif.',
+      de: 'Fortgeschrittenes **Gérondif**: **tout en** + Partizip Präsens betont Kontrast oder Gleichzeitigkeit.\nDas **Gérondif** muss dasselbe Subjekt wie das Hauptverb haben.\nNicht mit dem als Adjektiv verwendeten **Partizip Präsens** verwechseln.',
     },
     examples: [
       {
@@ -896,10 +896,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_c2_06: {
     rule: {
-      en: 'The passé simple of irregular verbs requires memorization. Key forms: être (fus), avoir (eus), faire (fis), prendre (pris), voir (vis), venir (vins), savoir (sus), pouvoir (pus), vouloir (voulus), dire (dis).',
-      es: 'El passé simple de verbos irregulares requiere memorización. Formas clave: être (fus), avoir (eus), faire (fis), prendre (pris), voir (vis), venir (vins), savoir (sus), pouvoir (pus), vouloir (voulus), dire (dis).',
-      fr: 'Le passé simple des verbes irréguliers nécessite la mémorisation. Formes clés : être (fus), avoir (eus), faire (fis), prendre (pris), voir (vis), venir (vins), savoir (sus), pouvoir (pus), vouloir (voulus), dire (dis).',
-      de: 'Das Passé simple unregelmäßiger Verben muss auswendig gelernt werden. Wichtige Formen: être (fus), avoir (eus), faire (fis), prendre (pris), voir (vis), venir (vins), savoir (sus), pouvoir (pus), vouloir (voulus), dire (dis).',
+      en: 'The **passé simple** of irregular verbs requires memorization.\nKey forms:\n• **être** (fus), **avoir** (eus), **faire** (fis)\n• **prendre** (pris), **voir** (vis), **venir** (vins)\n• **savoir** (sus), **pouvoir** (pus), **vouloir** (voulus), **dire** (dis)',
+      es: 'El **passé simple** de verbos irregulares requiere memorización.\nFormas clave:\n• **être** (fus), **avoir** (eus), **faire** (fis)\n• **prendre** (pris), **voir** (vis), **venir** (vins)\n• **savoir** (sus), **pouvoir** (pus), **vouloir** (voulus), **dire** (dis)',
+      fr: 'Le **passé simple** des verbes irréguliers nécessite la mémorisation.\nFormes clés :\n• **être** (fus), **avoir** (eus), **faire** (fis)\n• **prendre** (pris), **voir** (vis), **venir** (vins)\n• **savoir** (sus), **pouvoir** (pus), **vouloir** (voulus), **dire** (dis)',
+      de: 'Das **Passé simple** unregelmäßiger Verben muss auswendig gelernt werden.\nWichtige Formen:\n• **être** (fus), **avoir** (eus), **faire** (fis)\n• **prendre** (pris), **voir** (vis), **venir** (vins)\n• **savoir** (sus), **pouvoir** (pus), **vouloir** (voulus), **dire** (dis)',
     },
     examples: [
       {
@@ -915,10 +915,10 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
 
   fr_c2_07: {
     rule: {
-      en: 'Comprehensive mastery review: all major tenses, moods, and grammar points. This final lesson tests your ability to handle any French conjugation or grammar challenge.',
-      es: 'Revisión integral de dominio: todos los tiempos, modos y puntos gramaticales principales. Esta lección final pone a prueba tu capacidad para manejar cualquier desafío de conjugación o gramática francesa.',
-      fr: 'Révision complète de maîtrise : tous les temps, modes et points de grammaire principaux. Cette dernière leçon teste votre capacité à relever tout défi de conjugaison ou de grammaire française.',
-      de: 'Umfassende Meisterschaftswiederholung: alle wichtigen Zeiten, Modi und Grammatikpunkte. Diese letzte Lektion testet deine Fähigkeit, jede französische Konjugations- oder Grammatikherausforderung zu meistern.',
+      en: '**Comprehensive mastery review**: all major tenses, moods, and grammar points.\nThis final lesson tests your ability to handle any French conjugation or grammar challenge.',
+      es: '**Revisión integral de dominio**: todos los tiempos, modos y puntos gramaticales principales.\nEsta lección final pone a prueba tu capacidad para manejar cualquier desafío de conjugación o gramática francesa.',
+      fr: '**Révision complète de maîtrise** : tous les temps, modes et points de grammaire principaux.\nCette dernière leçon teste votre capacité à relever tout défi de conjugaison ou de grammaire française.',
+      de: '**Umfassende Meisterschaftswiederholung**: alle wichtigen Zeiten, Modi und Grammatikpunkte.\nDiese letzte Lektion testet deine Fähigkeit, jede französische Konjugations- oder Grammatikherausforderung zu meistern.',
     },
     examples: [
       {

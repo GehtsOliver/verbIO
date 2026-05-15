@@ -1,4 +1,11 @@
 {
+  "tabs": {
+    "grammar": "Grammatik",
+    "verbs": "Verben",
+    "vocab": "Vokabeln",
+    "diagnostics": "Fortschritt",
+    "settings": "Einstellungen"
+  },
   "common": {
     "start": "Start",
     "next": "Weiter",
@@ -12,7 +19,13 @@
     "score": "Punkte",
     "exercise": "Übung",
     "exercises": "Übungen",
-    "tensesForms": "Zeitformen"
+    "tensesForms": "Zeitformen",
+    "all": "Alle Niveaus",
+    "retry": "Nochmal",
+    "verbs": "Verben",
+    "verb": "Verb",
+    "verbNotFound": "Verb nicht gefunden",
+    "exportFailed": "Export fehlgeschlagen. Bitte erneut versuchen."
   },
   "onboarding": {
     "welcome": "Willkommen bei Loro Grammar!",
@@ -46,7 +59,27 @@
     "dailyChallenge": "Tages-Challenge",
     "dailyChallengeDesc": "5 Fragen — 2x XP",
     "reviewMode": "Wiederholung",
-    "reviewModeDesc": "{{count}} Aufgaben wiederholen"
+    "reviewModeDesc": "{{count}} Aufgaben wiederholen",
+    "searchPlaceholder": "Themen suchen...",
+    "reviewDue": "Wiederholung",
+    "reviewDueDesc": "{{count}} Aufgaben zur Wiederholung fällig",
+    "recommended": "Empfohlen",
+    "randomDrill": "Zufällige Übungen",
+    "randomDrillDesc": "Gemischte Übungen aus allen {{level}}-Themen",
+    "review": "Grammatik",
+    "reviewSub": "Verteilte Wiederholung",
+    "vocabReview": "Vokabeln",
+    "vocabReviewSub": "Wörter wiederholen",
+    "dueCount": "{{count}} fällig",
+    "noDue": "Alles erledigt",
+    "lastAccuracy": "{{accuracy}}% richtig",
+    "daysAgo": "vor {{count}}T",
+    "noTestYet": "Mach einen Diagnosetest, um dein Level zu sehen",
+    "drillWeaknesses": "Schwächen üben",
+    "weakAreas": "{{count}} Bereiche unter 60%"
+  },
+  "review": {
+    "title": "Wiederholung"
   },
   "tenseSelection": {
     "title": "Zeitformen wählen",
@@ -63,12 +96,19 @@
     "typeAnswer": "Antwort eingeben...",
     "check": "Prüfen",
     "accentWarning": "Richtig, aber achte auf den Akzent: {{correct}}",
+    "nearMiss": "Fast richtig! Korrekte Antwort: {{correct}}",
     "explanation": "Erklärung",
     "sessionComplete": "Sitzung abgeschlossen!",
     "yourScore": "Dein Ergebnis: {{score}}/{{total}}",
     "accuracy": "Genauigkeit: {{percent}}%",
     "backToHome": "Zurück zur Startseite",
-    "of": "von"
+    "moreExercises": "Weitere Aufgaben",
+    "of": "von",
+    "explainMore": "Erklären",
+    "thinking": "Denke nach...",
+    "aiExplanation": "KI-Erklärung",
+    "alternativeAccepted": "Gültige Alternative",
+    "validating": "Alternative wird geprüft..."
   },
   "progress": {
     "title": "Fortschritt",
@@ -169,21 +209,147 @@
   "settings": {
     "title": "Einstellungen",
     "displayLanguage": "Anzeigesprache",
+    "practiceLanguage": "Lernsprache",
     "level": "Dein Niveau",
     "resetProgress": "Fortschritt zurücksetzen",
     "resetConfirmTitle": "Wirklich zurücksetzen?",
     "resetConfirmMessage": "Dies löscht deinen gesamten Fortschritt und startet das Onboarding neu. Diese Aktion kann nicht rückgängig gemacht werden.",
     "resetConfirm": "Zurücksetzen",
     "resetCancel": "Abbrechen",
-    "exerciseCount": "Übungen pro Sitzung",
+    "exerciseCount": "Grammatik-Übungen pro Sitzung",
     "exerciseCountOption": "{{count}} Übungen",
+    "verbExerciseCount": "Verb-Übungen pro Sitzung",
     "dailyGoal": "Tagesziel (XP)",
     "sounds": "Sounds",
     "soundOn": "An",
-    "soundOff": "Aus"
+    "soundOff": "Aus",
+    "accentMode": "Akzente",
+    "accentLoose": "Tolerant",
+    "accentStrict": "Streng",
+    "accentLooseDesc": "Akzeptiert Antworten ohne Akzente (mit Warnung)",
+    "accentStrictDesc": "Akzente müssen korrekt sein",
+    "exportData": "Daten exportieren (CSV)"
   },
   "explanation": {
     "examples": "Beispiele",
     "startExercises": "Übungen starten"
+  },
+  "session": {
+    "exitTitle": "Session verlassen?",
+    "exitMessage": "Dein Fortschritt in dieser Session geht verloren.",
+    "stay": "Bleiben",
+    "leave": "Verlassen"
+  },
+  "sessionHistory": {
+    "title": "Letzte Sessions",
+    "weeklyAccuracy": "Wöchentliche Genauigkeit",
+    "noSessions": "Noch keine Sessions",
+    "accuracy": "{{accuracy}}%",
+    "exercises": "{{count}} Übungen",
+    "drill": "Drill",
+    "lesson": "Lektion",
+    "sprint": "Sprint",
+    "review": "Wiederholung",
+    "diagnostic": "Diagnose",
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "daysAgo": "vor {{count}}T"
+  },
+  "retestPrompt": {
+    "title": "Zeit für einen Re-Test?",
+    "message": "Dein letzter Diagnosetest war vor {{days}} Tagen. Wiederhole ihn, um deinen Fortschritt zu sehen.",
+    "action": "Test wiederholen",
+    "dismiss": "Später"
+  },
+  "sprint": {
+    "score": "Punkte",
+    "gameOver": "Sprint abgeschlossen!",
+    "correct": "Richtig",
+    "total": "Gesamt"
+  },
+  "verb": {
+    "search": "Verben suchen...",
+    "startDrill": "Drill starten",
+    "selectTenses": "Zeitformen wählen",
+    "irregular": "Unregelmäßig",
+    "markDifficult": "Als schwierig markieren",
+    "problemVerbs": "Meine Problemverben",
+    "drillAll": "Alle üben",
+    "allTenses": "Alle auswählen",
+    "noTenses": "Alle abwählen",
+    "conjugationTable": "Konjugationstabelle",
+    "items": "Aufgaben",
+    "noVerbs": "Keine Verben gefunden",
+    "tenseCount": "{{count}} Zeitformen ausgewählt",
+    "verbPairs": "Verbpaare"
+  },
+  "vocab": {
+    "title": "Vokabeln",
+    "dueCount": "{{count}} fällig",
+    "startReview": "Jetzt wiederholen",
+    "emptyState": "Wörter die du nachschlägst oder falsch beantwortest erscheinen hier.",
+    "searchPlaceholder": "Wörter suchen...",
+    "sortAlpha": "A-Z",
+    "sortNewest": "Neueste",
+    "sortWeakest": "Schwächste",
+    "know": "Kann ich",
+    "dontKnow": "Kann ich nicht",
+    "showTranslation": "Zeigen",
+    "translateWord": "Übersetze dieses Wort",
+    "source_lookup": "Nachgeschlagen",
+    "source_error": "Aus Fehler",
+    "whatMeans": "Was bedeutet das?"
+  },
+  "diagnostics": {
+    "title": "Diagnose",
+    "noDataYet": "Noch keine Fehlerdaten. Absolviere einige Übungen, um deine Diagnose zu sehen.",
+    "errorPatterns": "Fehlermuster",
+    "frequentTopic": "Häufiges Thema",
+    "frequentTense": "Häufige Zeitform",
+    "confusionPair": "Verwechslungspaar",
+    "errors": "Fehler",
+    "drillThis": "Üben",
+    "weeklyTrend": "Wöchentlicher Fehlertrend",
+    "sm2Queue": "Wiederholungswarteschlange",
+    "dueItems": "{{count}} Einträge fällig",
+    "noDueItems": "Keine Einträge zur Wiederholung fällig",
+    "topicMastery": "Themenbeherrschung",
+    "totalErrors": "Fehler gesamt",
+    "last30Days": "Letzte 30 Tage",
+    "statsOverview": "Überblick",
+    "accuracy": "Genauigkeit",
+    "lessonsCompleted": "Lektionen",
+    "exercisesDone": "Übungen",
+    "sectionDiagnosis": "Diagnose",
+    "sectionPractice": "Übung"
+  },
+  "diagnostic": {
+    "title": "Grammatik-Diagnose",
+    "introDescription": "Dieser Test analysiert dein Grammatik-Niveau in 5 Bereichen. Er passt sich an — Fragen werden schwerer oder leichter je nach deinen Antworten.",
+    "duration": "6-8 Minuten, max. 25 Fragen",
+    "areas": "5 Grammatikbereiche unabhängig getestet",
+    "adaptive": "Adaptive Schwierigkeit — findet dein Niveau",
+    "startTest": "Test starten",
+    "retakeTest": "Test wiederholen",
+    "startLearning": "Los geht's",
+    "lastTest": "Letzter Test: {{date}} — Niveau {{level}}",
+    "noItems": "Noch keine Diagnose-Items für diese Sprache verfügbar.",
+    "preparing": "Diagnosetest wird vorbereitet…",
+    "findError": "Finde den Grammatikfehler:",
+    "grammarProfile": "Grammatik-Profil (CEFR-Orientierung)",
+    "strengths": "Stärken",
+    "weaknesses": "Baustellen",
+    "allAreas": "Alle Bereiche",
+    "drill": "Üben",
+    "grammarTest": "Grammatik-Diagnose",
+    "grammarTestDesc": "Teste dein Grammatik-Niveau",
+    "grammarTestRetake": "Wiederholen — Letztes: {{level}}",
+    "area": {
+      "indicative_tenses": "Indikativ",
+      "subjuntivo": "Konjunktiv",
+      "conditional_hypotheses": "Konditional",
+      "mood_distinction": "Modus",
+      "structural_grammar": "Struktur"
+    }
   }
 }

@@ -1,6 +1,6 @@
 import { Tense } from './verb';
 
-export type ExerciseType = 'conjugation' | 'fill_blank' | 'translation' | 'tense_recognition' | 'choice';
+export type ExerciseType = 'conjugation' | 'fill_blank' | 'translation' | 'tense_recognition' | 'choice' | 'transformation';
 export type InputMode = 'free_text' | 'multiple_choice';
 
 interface BaseExercise {
@@ -45,16 +45,25 @@ export interface ChoiceExercise extends BaseExercise {
   correctIndex: number;
 }
 
+export interface TransformationExercise extends BaseExercise {
+  type: 'transformation';
+  sourceSentence: string;
+  instruction: string;
+  alternativeAnswers?: string[];
+}
+
 export type Exercise =
   | ConjugationExercise
   | FillBlankExercise
   | TranslationExercise
   | TenseRecognitionExercise
-  | ChoiceExercise;
+  | ChoiceExercise
+  | TransformationExercise;
 
 export interface AnswerResult {
   correct: boolean;
   accentWarning: boolean;
+  nearMiss: boolean;
   userAnswer: string;
   correctAnswer: string;
   explanation: string;

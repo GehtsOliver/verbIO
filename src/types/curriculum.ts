@@ -122,6 +122,17 @@ export interface ChoiceExerciseItem {
   explanation: Record<UILanguage, string>;
 }
 
+export interface LLMFillBlankItem {
+  id: string;
+  sentence: string;
+  correctAnswer: string;
+  explanation: Record<UILanguage, string>;
+}
+
+export type LLMExerciseItem =
+  | (ChoiceExerciseItem & { itemType?: 'choice' })
+  | (LLMFillBlankItem & { itemType: 'fill_blank' });
+
 export interface ChoiceExerciseSet {
   id: string;
   topicType: GrammarTopicType;

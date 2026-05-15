@@ -5,3 +5,6 @@ export * from './context';
 export * from './speed-drill';
 export * from './minimal-pairs';
 export * from './curriculum';
+export * from './sm2';
+export * from './diagnostic';
+export * from './vocab';

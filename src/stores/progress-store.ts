@@ -278,19 +278,6 @@ export const useProgressStore = create<ProgressState>()(
           let newStreak: number;
           if (isYesterday(lastPracticeDate)) {
             newStreak = currentStreak + 1;
-          } else if (currentStreak > 0) {
-            // Try to consume a streak freeze before resetting
-            try {
-              const { useXPStore } = require('./xp-store');
-              const consumed = useXPStore.getState().consumeStreakFreeze();
-              if (consumed) {
-                newStreak = currentStreak + 1; // Freeze saved the streak
-              } else {
-                newStreak = 1;
-              }
-            } catch {
-              newStreak = 1;
-            }
           } else {
             newStreak = 1;
           }

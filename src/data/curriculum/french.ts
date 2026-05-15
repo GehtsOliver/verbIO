@@ -23,7 +23,7 @@ export const frenchCurriculum: LevelDefinition[] = [
         order: 1,
         topicType: 'conjugation',
         title: {
-          en: 'Present: Regular -er verbs',
+          en: 'Present: Regular -er Verbs',
           es: 'Presente: Verbos regulares -er',
           fr: 'Présent : Verbes réguliers -er',
           de: 'Präsens: Regelmäßige -er-Verben',
@@ -45,7 +45,7 @@ export const frenchCurriculum: LevelDefinition[] = [
         order: 2,
         topicType: 'conjugation',
         title: {
-          en: 'Present: Regular -ir verbs',
+          en: 'Present: Regular -ir Verbs',
           es: 'Presente: Verbos regulares -ir',
           fr: 'Présent : Verbes réguliers -ir',
           de: 'Präsens: Regelmäßige -ir-Verben',
@@ -111,10 +111,10 @@ export const frenchCurriculum: LevelDefinition[] = [
         order: 5,
         topicType: 'etre_avoir',
         title: {
-          en: 'Être vs Avoir (auxiliary)',
-          es: 'Être vs Avoir (auxiliar)',
-          fr: 'Être vs Avoir (auxiliaire)',
-          de: 'Être vs Avoir (Hilfsverb)',
+          en: 'Être vs. Avoir (auxiliary)',
+          es: 'Être vs. Avoir (auxiliar)',
+          fr: 'Être vs. Avoir (auxiliaire)',
+          de: 'Être vs. Avoir (Hilfsverb)',
         },
         description: {
           en: 'Learn when to use être or avoir as an auxiliary verb.',
@@ -153,7 +153,7 @@ export const frenchCurriculum: LevelDefinition[] = [
         order: 7,
         topicType: 'conjugation',
         title: {
-          en: 'Present: Irregular verbs',
+          en: 'Present: Irregular Verbs',
           es: 'Presente: Verbos irregulares',
           fr: 'Présent : Verbes irréguliers',
           de: 'Präsens: Unregelmäßige Verben',
@@ -198,14 +198,14 @@ export const frenchCurriculum: LevelDefinition[] = [
         topicType: 'partitifs',
         title: {
           en: 'Partitive articles',
-          es: 'Articulos partitivos',
+          es: 'Artículos partitivos',
           fr: 'Articles partitifs',
           de: 'Teilungsartikel',
         },
         description: {
           en: 'Learn when to use du, de la, de l\' and des for unspecified quantities.',
-          es: 'Aprende cuando usar du, de la, de l\' y des para cantidades no especificadas.',
-          fr: 'Apprenez quand utiliser du, de la, de l\' et des pour les quantites non specifiees.',
+          es: 'Aprende cuándo usar du, de la, de l\' y des para cantidades no especificadas.',
+          fr: 'Apprenez quand utiliser du, de la, de l\' et des pour les quantités non spécifiées.',
           de: 'Lerne, wann man du, de la, de l\' und des für unbestimmte Mengen verwendet.',
         },
         exerciseTypes: ['choice'],
@@ -237,7 +237,7 @@ export const frenchCurriculum: LevelDefinition[] = [
         order: 1,
         topicType: 'conjugation',
         title: {
-          en: 'Passé composé: Regular verbs',
+          en: 'Passé composé: Regular Verbs',
           es: 'Passé composé: Verbos regulares',
           fr: 'Passé composé : Verbes réguliers',
           de: 'Passé composé: Regelmäßige Verben',
@@ -259,7 +259,7 @@ export const frenchCurriculum: LevelDefinition[] = [
         order: 2,
         topicType: 'conjugation',
         title: {
-          en: 'Passé composé: Irregular verbs',
+          en: 'Passé composé: Irregular Verbs',
           es: 'Passé composé: Verbos irregulares',
           fr: 'Passé composé : Verbes irréguliers',
           de: 'Passé composé: Unregelmäßige Verben',
@@ -302,10 +302,10 @@ export const frenchCurriculum: LevelDefinition[] = [
         order: 4,
         topicType: 'passe_compose_imparfait',
         title: {
-          en: 'Passé composé vs Imparfait',
-          es: 'Passé composé vs Imperfecto',
-          fr: 'Passé composé vs Imparfait',
-          de: 'Passé composé vs Imparfait',
+          en: 'Passé composé vs. Imparfait',
+          es: 'Passé composé vs. Imperfecto',
+          fr: 'Passé composé vs. Imparfait',
+          de: 'Passé composé vs. Imparfait',
         },
         description: {
           en: 'Choose the correct past tense based on context.',
@@ -573,10 +573,10 @@ export const frenchCurriculum: LevelDefinition[] = [
         order: 8,
         topicType: 'passe_compose_imparfait',
         title: {
-          en: 'Passé composé vs Imparfait (advanced)',
-          es: 'Passé composé vs Imperfecto (avanzado)',
-          fr: 'Passé composé vs Imparfait avancé',
-          de: 'Passé composé vs Imparfait (fortgeschritten)',
+          en: 'Passé composé vs. Imparfait (advanced)',
+          es: 'Passé composé vs. Imperfecto (avanzado)',
+          fr: 'Passé composé vs. Imparfait avancé',
+          de: 'Passé composé vs. Imparfait (fortgeschritten)',
         },
         description: {
           en: 'Advanced practice distinguishing passé composé and imparfait in complex contexts.',
@@ -601,8 +601,8 @@ export const frenchCurriculum: LevelDefinition[] = [
         },
         description: {
           en: 'Master qui, que, ou and dont to connect clauses.',
-          es: 'Domina qui, que, ou y dont para conectar clausulas.',
-          fr: 'Maitrisez qui, que, ou et dont pour relier des propositions.',
+          es: 'Domina qui, que, ou y dont para conectar cláusulas.',
+          fr: 'Maîtrisez qui, que, ou et dont pour relier des propositions.',
           de: 'Meistere qui, que, ou und dont zum Verbinden von Sätzen.',
         },
         exerciseTypes: ['choice'],
@@ -739,10 +739,10 @@ export const frenchCurriculum: LevelDefinition[] = [
         order: 4,
         topicType: 'subjonctif_indicatif_fr',
         title: {
-          en: 'Subjunctive vs Indicative',
-          es: 'Subjuntivo vs Indicativo',
-          fr: 'Subjonctif vs Indicatif',
-          de: 'Subjonctif vs Indikativ',
+          en: 'Subjunctive vs. Indicative',
+          es: 'Subjuntivo vs. Indicativo',
+          fr: 'Subjonctif vs. Indicatif',
+          de: 'Subjonctif vs. Indikativ',
         },
         description: {
           en: 'Decide when to use subjonctif or indicatif after various expressions.',
@@ -760,10 +760,10 @@ export const frenchCurriculum: LevelDefinition[] = [
         order: 5,
         topicType: 'gerondif_infinitif',
         title: {
-          en: 'Gérondif vs Infinitive',
-          es: 'Gerundio vs Infinitivo',
-          fr: 'Gérondif vs Infinitif',
-          de: 'Gérondif vs Infinitiv',
+          en: 'Gérondif vs. Infinitive',
+          es: 'Gerundio vs. Infinitivo',
+          fr: 'Gérondif vs. Infinitif',
+          de: 'Gérondif vs. Infinitiv',
         },
         description: {
           en: 'Choose between the gérondif (en + present participle) and the infinitive.',
@@ -947,7 +947,7 @@ export const frenchCurriculum: LevelDefinition[] = [
         order: 4,
         topicType: 'conjugation',
         title: {
-          en: 'Speed drill: All tenses',
+          en: 'Speed Drill: All Tenses',
           es: 'Ejercicio rápido: Todos los tiempos',
           fr: 'Drill rapide : Tous les temps',
           de: 'Schnellübung: Alle Zeiten',
@@ -1062,7 +1062,7 @@ export const frenchCurriculum: LevelDefinition[] = [
           de: 'Formelles Register',
         },
         description: {
-          en: 'Distinguish formal vs informal constructions in written French.',
+          en: 'Distinguish formal vs. informal constructions in written French.',
           es: 'Distingue construcciones formales e informales en francés escrito.',
           fr: 'Distinguez les constructions formelles et informelles du français écrit.',
           de: 'Unterscheide formelle und informelle Konstruktionen im geschriebenen Französisch.',

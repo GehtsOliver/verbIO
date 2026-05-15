@@ -1,51 +1,53 @@
 # LingoDrill — Content Guide
 
+> Content is indexed by `GrammarTopicType` for the grammar tree. All exercise types (conjugation, choice, fill-blank, translation, tense recognition, transformation) are implemented across 4 languages.
+
 ## CEFR Curriculum
 
 Curriculum data lives in `src/data/curriculum/{spanish,french,german,english}.ts` (with index in `src/data/curriculum/index.ts`).
 
-### Spanish Lessons (46 total across 6 CEFR levels)
+### Spanish Lessons (45 total across 6 CEFR levels)
 
 | Level | Lessons | Focus |
 |-------|---------|-------|
-| A1 | 8 | Presente, SER/ESTAR basics, articles, basic conjugation |
+| A1 | 9 | Presente, SER/ESTAR basics, articles, basic conjugation |
 | A2 | 8 | Past tenses (Indefinido, Imperfecto), POR/PARA, direct pronouns, comparisons |
-| B1 | 11 | Perfecto/Pluscuamperfecto, Subjuntivo Presente, indirect pronouns, advanced SER/ESTAR and POR/PARA, passive voice, relative pronouns, modal verbs |
-| B2 | 7 | Subjuntivo Imperfecto, Condicional, gerundio/infinitivo, prepositions, subjuntivo vs indicativo |
-| C1 | 5 | Advanced subjuntivo triggers, complex tense contrasts, nuanced grammar |
+| B1 | 8 | Perfecto/Pluscuamperfecto, Subjuntivo Presente, indirect pronouns, advanced SER/ESTAR and POR/PARA |
+| B2 | 7 | Subjuntivo Imperfecto, Condicional, gerundio/infinitivo, prepositions, subjuntivo vs. indicativo |
+| C1 | 6 | Advanced subjuntivo triggers, complex tense contrasts, nuanced grammar |
 | C2 | 7 | Verbal periphrases, uses of SE, mixed conditionals, reported speech, formal register |
 
-### French Lessons (47 total across 6 CEFR levels)
+### French Lessons (45 total across 6 CEFR levels)
 
 | Level | Lessons | Focus |
 |-------|---------|-------|
-| A1 | 8 | Present, ETRE/AVOIR basics, articles, basic conjugation |
-| A2 | 8 | Past tenses (Passe compose, Imparfait), pronouns COD/COI, Y/EN, comparisons |
-| B1 | 11 | Plus-que-parfait, Subjonctif present, prepositions, advanced ETRE/AVOIR and articles, passive voice, modal verbs |
-| B2 | 9 | Subjonctif vs indicatif, gerondif/infinitif, concordance des temps, passe compose vs imparfait advanced, conditional types, discourse connectors |
-| C1 | 5 | Advanced subjunctive, concordance advanced, gerondif advanced, discourse indirect |
-| C2 | 7 | Discourse indirect advanced, formal register, advanced subjunctive triggers, mastery review |
+| A1 | 9 | Présent, être/avoir basics, articles, basic conjugation |
+| A2 | 8 | Past tenses (passé composé, imparfait), pronouns COD/COI, Y/EN, comparisons |
+| B1 | 9 | Plus-que-parfait, subjonctif présent, prepositions, advanced être/avoir and articles |
+| B2 | 7 | Subjonctif vs. indicatif, gérondif/infinitif, concordance des temps, passé composé vs. imparfait advanced |
+| C1 | 5 | Advanced subjunctive, concordance advanced, gérondif advanced, discours indirect |
+| C2 | 7 | Discours indirect advanced, formal register, advanced subjunctive triggers, mastery review |
 
-### German Lessons (47 total across 6 CEFR levels)
+### German Lessons (45 total across 6 CEFR levels)
 
 | Level | Lessons | Focus |
 |-------|---------|-------|
-| A1 | 8 | Prasens, SEIN/HABEN basics, Artikel, basic conjugation |
-| A2 | 9 | Past tenses (Prateritum, Perfekt), Dativ/Akkusativ, trennbare Verben, Modalverben |
-| B1 | 11 | Plusquamperfekt, Konjunktiv II, Relativsatze, Passiv, Konjunktionen, Komparativ/Superlativ, Infinitivkonstruktionen |
-| B2 | 8 | Advanced Passiv, Prapositionen, indirekte Rede, Nominalisierung, Konditionaltypen |
-| C1 | 5 | Advanced Konjunktiv, Prapositionen advanced, Nominalisierung advanced |
+| A1 | 9 | Präsens, sein/haben basics, Artikel, basic conjugation |
+| A2 | 8 | Past tenses (Präteritum, Perfekt), Dativ/Akkusativ, trennbare Verben |
+| B1 | 9 | Plusquamperfekt, Konjunktiv II, Relativsätze, Passiv, Konjunktionen |
+| B2 | 7 | Advanced Passiv, Präpositionen, indirekte Rede, Nominalisierung |
+| C1 | 5 | Advanced Konjunktiv, Präpositionen advanced, Nominalisierung advanced |
 | C2 | 7 | Indirekte Rede advanced, Konjunktionen advanced, Nominalisierung C2, mastery review |
 
-### English Lessons (44 total across 6 CEFR levels)
+### English Lessons (45 total across 6 CEFR levels)
 
 | Level | Lessons | Focus |
 |-------|---------|-------|
 | A1 | 8 | Present Simple, TO BE/HAVE, articles, Present Continuous, countable/uncountable |
-| A2 | 8 | Past Simple/Continuous, comparatives, prepositions, going to/will |
+| A2 | 9 | Past Simple/Continuous, comparatives, prepositions, going to/will |
 | B1 | 8 | Present Perfect, conditionals, modals, passive, relative clauses, gerund/infinitive |
-| B2 | 8 | Past Perfect, reported speech, phrasal verbs, advanced passive/prepositions, discourse connectors |
-| C1 | 5 | Future Perfect, advanced modals, phrasal verbs advanced, word order/inversion |
+| B2 | 7 | Past Perfect, reported speech, phrasal verbs, advanced passive/prepositions |
+| C1 | 6 | Future Perfect, advanced modals, phrasal verbs advanced, word order/inversion |
 | C2 | 7 | Formal register, advanced reported speech/conditionals/word order, mastery review |
 
 Each lesson is defined by a `LessonDefinition` (in `src/types/curriculum.ts`) which specifies:
@@ -56,18 +58,18 @@ Each lesson is defined by a `LessonDefinition` (in `src/types/curriculum.ts`) wh
 
 ### Grammar Explanations
 
-Grammar explanation data lives in `src/data/grammar/spanish.ts` (with index in `src/data/grammar/index.ts`).
+Grammar explanation data lives in `src/data/grammar/{spanish,french,german,english}.ts` (with index in `src/data/grammar/index.ts`).
 
 Each lesson has a `GrammarExplanation` with:
-- `rule` — concise grammar rule in 4 languages (EN/ES/FR/DE)
-- `examples` — 2-3 example sentences in Spanish with translations in all 4 UI languages
+- `rule` — comprehensive grammar rule in 4 languages (EN/ES/FR/DE), 4-8 sentences covering: formation rules, usage contexts, signal words, exceptions, common mistakes, and contrasts with similar structures
+- `examples` — 3 example sentences in the practice language with translations in all 4 UI languages
 
 On first visit to a lesson, the explanation is shown before exercises. After viewing, a note icon appears on the LessonCard to re-read it.
 
-**Spanish:** 46 grammar explanations (one per lesson), covering all levels A1-C2.
-**French:** 47 grammar explanations (one per lesson), covering all levels A1-C2, in `src/data/grammar/french.ts`.
-**German:** 46 grammar explanations (one per lesson), covering all levels A1-C2, in `src/data/grammar/german.ts`.
-**English:** 44 grammar explanations (one per lesson), covering all levels A1-C2, in `src/data/grammar/english.ts`.
+**Spanish:** 45 grammar explanations (one per lesson), covering all levels A1-C2.
+**French:** 45 grammar explanations (one per lesson), covering all levels A1-C2, in `src/data/grammar/french.ts`.
+**German:** 45 grammar explanations (one per lesson), covering all levels A1-C2, in `src/data/grammar/german.ts`.
+**English:** 45 grammar explanations (one per lesson), covering all levels A1-C2, in `src/data/grammar/english.ts`.
 
 ### Lesson Unlocking
 Lessons unlock sequentially within each level. A lesson must be completed before the next one becomes available.
@@ -90,62 +92,55 @@ Placement test data lives in `src/data/placement/{spanish,french,german,english}
 
 Choice exercise data lives in `src/data/choices/{spanish,french,german,english}/` (each with its own `index.ts`).
 
-### Spanish Topics (20 files, 24 sets, 485 items)
+### Spanish Topics (18 files, 24 sets, 1,700 items)
 
 | File | Topic | Level | Items |
 |------|-------|-------|-------|
-| ser-estar.ts | SER vs ESTAR | A1 | 30 |
-| ser-estar.ts | SER vs ESTAR (advanced) | B1 | 30 |
-| por-para.ts | POR vs PARA | A2 | 30 |
-| por-para.ts | POR vs PARA (advanced) | B1 | 30 |
-| articulos.ts | el/la/un/una | A1 | 15 |
+| ser-estar.ts | SER vs ESTAR | A1, B1 | 100 |
+| por-para.ts | POR vs PARA | A2, B1 | 100 |
+| articulos.ts | el/la/un/una | A1 | 100 |
 | pronombres.ts | Direct pronouns (lo/la/los/las) | A2 | 30 |
 | pronombres.ts | Indirect pronouns (me/te/le/nos/les) | B1 | 30 |
-| comparaciones.ts | más/menos/tan...que/como | A2 | 15 |
-| subjuntivo-triggers.ts | Subjuntivo triggers | B1 | 30 |
-| subjuntivo-triggers.ts | Advanced subjuntivo triggers | C1 | 30 |
-| gerundio-infinitivo.ts | Gerundio vs infinitivo | B2 | 12 |
-| preposiciones.ts | a/en/de/con with verbs | B2 | 12 |
-| indefinido-imperfecto.ts | Indefinido vs imperfecto | A2 | 15 |
-| subjuntivo-indicativo.ts | Subjuntivo vs indicativo | B2 | 15 |
-| perifrasis.ts | Verbal periphrases (ir/venir/andar/llevar/tener) | C2 | 12 |
-| usos-de-se.ts | Uses of SE (reflexive/reciprocal/impersonal/passive/dative) | C2 | 12 |
-| condicionales-mixtas.ts | Mixed conditionals | C2 | 12 |
-| estilo-indirecto.ts | Reported speech (tense shifts) | C2 | 12 |
-| registro.ts | Formal register (passive, connectors, academic) | C2 | 12 |
-| gustar-verbos.ts | Gustar-type verbs (gustar/encantar/interesar/molestar/importar/parecer/doler/quedar/faltar/sobrar) | A1 | 30 |
-| conectores.ts | Discourse connectors (sin embargo/no obstante/por lo tanto/de ahi que/siempre y cuando/por mas que) | C1 | 30 |
-| pasiva.ts | Passive voice (ser+participio, pasiva con se, estar+participio) | B1 | 30 |
-| relativos.ts | Relative pronouns (que/quien/cuyo/donde/lo que/el que) | B1 | 30 |
-| modales.ts | Modal verbs (poder/saber/deber/tener que/hay que/soler/deber de) | B1 | 30 |
+| pronombres.ts | Combined pronouns (se lo/se la/etc.) | B2 | 40 |
+| comparaciones.ts | más/menos/tan...que/como | A2 | 30 |
+| comparaciones.ts | Advanced comparisons (de lo que, cuanto más, superlatives) | B1 | 70 |
+| subjuntivo-triggers.ts | Subjuntivo triggers | B1 | 50 |
+| subjuntivo-triggers.ts | Advanced subjuntivo triggers | C1 | 50 |
+| gerundio-infinitivo.ts | Gerundio vs infinitivo | B2 | 100 |
+| preposiciones.ts | a/en/de/con with verbs | B2 | 100 |
+| indefinido-imperfecto.ts | Indefinido vs imperfecto | A2 | 100 |
+| subjuntivo-indicativo.ts | Subjuntivo vs indicativo | B2 | 100 |
+| perifrasis.ts | Verbal periphrases (ir/venir/andar/llevar/tener) | C2 | 100 |
+| usos-de-se.ts | Uses of SE (reflexive/reciprocal/impersonal/passive/dative) | C2 | 100 |
+| condicionales-mixtas.ts | Mixed conditionals | C2 | 100 |
+| estilo-indirecto.ts | Reported speech (tense shifts) | C2 | 100 |
+| registro.ts | Formal register (passive, connectors, academic) | C2 | 100 |
+| gustar-verbos.ts | Gustar-type verbs (gustar/encantar/interesar/molestar/importar/parecer/doler/quedar/faltar/sobrar) | A1 | 100 |
+| conectores.ts | Discourse connectors (sin embargo/no obstante/por lo tanto/de ahi que/siempre y cuando/por mas que) | C1 | 100 |
 
 Each item has: sentence with `___` blank, 2-3 options, correct index, and explanations in EN/ES/FR/DE.
 
-### French Topics (19 files, 32 sets, ~708 items)
+### French Topics (15 files, 41 sets, ~1,498 items)
 
 | File | Topic | Levels | Items |
 |------|-------|--------|-------|
-| etre-avoir.ts | ETRE vs AVOIR | A1, B1 | 30 |
-| articles.ts | Articles (le/la/un/une/du/de la) | A1, B1 | 30 |
-| partitifs.ts | Partitive articles (du/de la/de l'/des) | A1 | 30 |
-| passe-compose-imparfait.ts | Passe compose vs imparfait | A2, B1 | 60 |
-| pronoms-cod-coi.ts | Direct/indirect pronouns | A2, B1 | 60 |
-| pronoms-y-en.ts | Pronouns Y and EN | A2, B2 | 30 |
-| comparaisons.ts | Comparisons (plus/moins/aussi) | A2, B1 | 30 |
-| subjonctif-declencheurs.ts | Subjunctive triggers | B1, C1 | 60 |
-| prepositions.ts | Prepositions (a/de/en/dans/pour) | B1, B2 | 60 |
-| pronoms-relatifs.ts | Relative pronouns (qui/que/où/dont) | B1 | 30 |
-| subjonctif-indicatif.ts | Subjunctive vs indicative | B2, C1 | 30 |
-| gerondif-infinitif.ts | Gerondif vs infinitif | B2, C1 | 30 |
-| concordance-temps.ts | Tense agreement | B2, C1 | 30 |
-| discours-indirect.ts | Reported speech | C1, C2 | 30 |
-| registre-formel.ts | Formal register | C2 | 30 |
-| passif.ts | Passive voice (être+PP, agent with par, on+active) | B1 | 30 |
-| conditionnels.ts | Conditional types (si+présent, si+imparfait, si+PQP) | B2 | 30 |
-| modaux.ts | Modal verbs (pouvoir/savoir/devoir/falloir/vouloir) | B1 | 30 |
-| connecteurs.ts | Discourse connectors (concession/cause/consequence/contrast/addition) | B2 | 30 |
+| etre-avoir.ts | ETRE vs AVOIR | A1, A2, B1 | 100 |
+| articles.ts | Articles (le/la/un/une/du/de la) | A1, A2, B1 | 100 |
+| partitifs.ts | Partitive articles (du/de la/de l'/des) | A1, A2, B1 | 100 |
+| passe-compose-imparfait.ts | Passe compose vs imparfait | A2, B1, B2 | 98 |
+| pronoms-cod-coi.ts | Direct/indirect pronouns | A2, B1, B2 | 100 |
+| pronoms-y-en.ts | Pronouns Y and EN | A2, B1, B2 | 100 |
+| comparaisons.ts | Comparisons (plus/moins/aussi) | A2, B1, B2 | 100 |
+| subjonctif-declencheurs.ts | Subjunctive triggers | B1, C1 | 100 |
+| prepositions.ts | Prepositions (a/de/en/dans/pour) | B1, B2, C1 | 100 |
+| pronoms-relatifs.ts | Relative pronouns (qui/que/où/dont) | B1, B2, C1 | 100 |
+| subjonctif-indicatif.ts | Subjunctive vs indicative | B2, C1 | 100 |
+| gerondif-infinitif.ts | Gerondif vs infinitif | B2, C1 | 100 |
+| concordance-temps.ts | Tense agreement | B2, C1, C2 | 100 |
+| discours-indirect.ts | Reported speech | B2, C1, C2 | 100 |
+| registre-formel.ts | Formal register | B2, C1, C2 | 100 |
 
-### German Topics (18 files, 32 sets, ~810 items)
+### German Topics (14 files, 32 sets, ~920 items)
 
 | File | Topic | Levels | Items |
 |------|-------|--------|-------|
@@ -153,22 +148,19 @@ Each item has: sentence with `___` blank, 2-3 options, correct index, and explan
 | artikel.ts | Articles (der/die/das) | A1, B1 | ~24 |
 | nicht-kein.ts | Negation: nicht vs. kein | A1 | 30 |
 | dativ-akkusativ.ts | Dative vs accusative | A2, B1 | 60 |
-| trennbare-verben.ts | Separable verbs | A1, B1 | 60 |
+| trennbare-verben.ts | Separable verbs | A1, B1 | 80 |
 | praeteritum-perfekt.ts | Prateritum vs Perfekt | A2, B2 | ~24 |
-| adjektivdeklination.ts | Adjective declension | B1 | 30 |
-| konjunktiv-triggers.ts | Konjunktiv II triggers | B1, C1 | 60 |
-| relativsaetze.ts | Relative clauses | B1, B2 | 60 |
-| passiv.ts | Passive voice | B1, B2 | 60 |
-| praepositionen.ts | Prepositions (Wechselprapositionen) | A2, B1 | 60 |
-| indirekte-rede.ts | Indirect speech (Konjunktiv I) | B2, C2 | 60 |
-| nominalisierung.ts | Nominalization | B2, C2 | 60 |
-| konjunktionen.ts | Conjunctions | B1, C2 | 60 |
 | komparativ-superlativ.ts | Comparative & Superlative | B1 | 30 |
-| infinitivkonstruktionen.ts | Infinitive constructions (zu vs bare infinitive, um/ohne/statt...zu) | B1 | 30 |
-| konditional-typen.ts | Conditional types (real, Konjunktiv II, unreal past) | B2 | 30 |
-| modalverben.ts | Modal verbs (können/dürfen/müssen/sollen/wollen/möchten/mögen) | A2 | 30 |
+| adjektivdeklination.ts | Adjective declension | B1, B2 | 70 |
+| konjunktiv-triggers.ts | Konjunktiv II triggers | B1, C1 | 80 |
+| relativsaetze.ts | Relative clauses | B1, B2 | 80 |
+| passiv.ts | Passive voice | B1, B2 | 100 |
+| praepositionen.ts | Prepositions (Wechselprapositionen) | A2, B1 | 80 |
+| indirekte-rede.ts | Indirect speech (Konjunktiv I) | B2, C2 | 80 |
+| nominalisierung.ts | Nominalization | B2, C2 | 80 |
+| konjunktionen.ts | Conjunctions | B1, C2 | 80 |
 
-### English Topics (20 files, ~35 sets, ~1125 items)
+### English Topics (19 files, ~34 sets, ~810 items)
 
 | File | Topic | Levels | Items |
 |------|-------|--------|-------|
@@ -191,7 +183,6 @@ Each item has: sentence with `___` blank, 2-3 options, correct index, and explan
 | formal-register-en.ts | Formal register | C2 | 30 |
 | used-to.ts | Used to (past habits) | A2 | 30 |
 | causative.ts | Causative have/get/make/let | C1 | 30 |
-| connectors.ts | Discourse connectors (however/therefore/furthermore/despite/whereas) | B2 | 30 |
 
 ID convention: `{topic_abbrev}-{level}-{number}`, e.g. `se-a1-001`, `pp-b1-003`, `st-c1-012`.
 
@@ -221,7 +212,21 @@ Each item:
 
 ## Verb Data (Conjugation Exercises)
 
-Verb data lives in `src/data/verbs/spanish.ts`, `src/data/verbs/french.ts`, `src/data/verbs/german.ts`, and `src/data/verbs/english.ts`.
+Verb data lives in `src/data/verbs/` with a two-tier architecture managed by `index.ts`.
+
+### Two-Tier Verb Architecture
+
+Verbs are loaded in two tiers (irregular → extended), deduplicated by infinitive:
+
+1. **Irregular** (override metadata + rule engine conjugation)
+   - `irregular-es.ts` — 420 verbs: stem changes, irregular yo/pret/fut/pp/ger
+   - `irregular-fr.ts` — 290 verbs: present forms, future stems, passé simple, être auxiliary, subjunctive overrides
+   - `irregular-de.ts` — 197 verbs: vowel changes (pres23), Präteritum/Konjunktiv II stems, pp, sein auxiliary, separable prefix support
+   - `irregular-en.ts` — 155 entries + 185 irregular forms: irregular past/pp forms, compound/prefix verbs
+   - `overrides-*.ts` — Volle Konjugationstabellen für Verben, die der Engine nicht korrekt berechnen kann (100/Sprache)
+2. **Extended** (ES: 1,524, FR: 1,810, DE: 1,726, EN: 1,828) — On-demand conjugation via rule engine
+
+**Totals (deduplicated):** Spanish 2,043 | French ~2,100 | German 2,000 | English ~2,070
 
 ### Current Verbs
 
@@ -354,3 +359,21 @@ Tense metadata lives in `src/data/tenses.ts`. Each tense has:
 - `pronouns` — list of pronouns for that language
 
 Groups are defined in `getTenseGroupsForLanguage()`: Present, Past, Future, Conditional, Subjunctive, Imperative.
+
+## Grammar Diagnostic Items
+
+Diagnostic item pools live in `src/data/diagnostic/{spanish,french,german,english}.ts`.
+
+### Structure
+- 5 areas: indicative_tenses, subjuntivo, conditional_hypotheses, mood_distinction, structural_grammar
+- 4 item types: fill_blank (typed), transformation (typed), error_finding (MC), multiple_choice (MC)
+- Difficulty scale 1-10: 1-2=A2, 3-4=B1, 5-6=B2, 7-8=C1, 9-10=C2
+- Each item has quadrilingual explanations (en/es/fr/de)
+
+### Coverage
+| Language | Items | Status |
+|----------|-------|--------|
+| Spanish | 200 | Complete (40/area, 8/difficulty band) |
+| French | 0 | Stub |
+| German | 0 | Stub |
+| English | 0 | Stub |

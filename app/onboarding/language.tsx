@@ -1,25 +1,90 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView } from 'react-native';
+import { View, Text, Image, StyleSheet, Pressable, SafeAreaView } from 'react-native';
+import Animated, { useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
 import { useRouter } from 'expo-router';
 import { useTheme, typography } from '../../src/theme';
 import { useSettingsStore } from '../../src/stores/settings-store';
 import { PracticeLanguage, UILanguage } from '../../src/types';
-import { Loro } from '../../src/components/mascot/Lingo';
 import { ProgressDots } from '../../src/components/onboarding/ProgressDots';
 
-const LANGUAGES: { id: PracticeLanguage; flag: string; label: string }[] = [
-  { id: 'es', flag: '🇪🇸', label: 'Español' },
-  { id: 'fr', flag: '🇫🇷', label: 'Français' },
-  { id: 'de', flag: '🇩🇪', label: 'Deutsch' },
-  { id: 'en', flag: '🇬🇧', label: 'English' },
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
+const FLAGS: Record<PracticeLanguage, any> = {
+  en: require('../../assets/images/flags/gb.png'),
+  es: require('../../assets/images/flags/es.png'),
+  fr: require('../../assets/images/flags/fr.png'),
+  de: require('../../assets/images/flags/de.png'),
+};
+
+const LANGUAGES: { id: PracticeLanguage; label: string }[] = [
+  { id: 'es', label: 'Español' },
+  { id: 'fr', label: 'Français' },
+  { id: 'de', label: 'Deutsch' },
+  { id: 'en', label: 'English' },
 ];
 
-const SCREEN_TEXTS: Record<UILanguage, { welcome: string; subtitle: string }> = {
-  en: { welcome: 'Welcome to Loro Grammar!', subtitle: 'Which language do you want to learn?' },
-  es: { welcome: '¡Bienvenido a Loro Grammar!', subtitle: '¿Qué idioma quieres aprender?' },
-  fr: { welcome: 'Bienvenue sur Loro Grammar !', subtitle: 'Quelle langue voulez-vous apprendre ?' },
-  de: { welcome: 'Willkommen bei Loro Grammar!', subtitle: 'Welche Sprache möchtest du lernen?' },
+const SCREEN_TEXTS: Record<UILanguage, { subtitle: string }> = {
+  en: { subtitle: 'Which grammar do you want to practice?' },
+  es: { subtitle: '¿Qué gramática quieres practicar?' },
+  fr: { subtitle: 'Quelle grammaire voulez-vous pratiquer ?' },
+  de: { subtitle: 'Welche Grammatik möchtest du üben?' },
 };
+
+function FlagCard({
+  lang,
+  label,
+  colors,
+  onPress,
+}: {
+  lang: PracticeLanguage;
+  label: string;
+  colors: any;
+  onPress: () => void;
+}) {
+  const scale = useSharedValue(1);
+  const elevation = useSharedValue(3);
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: scale.value }],
+    shadowOpacity: elevation.value * 0.027,
+    elevation: elevation.value,
+  }));
+
+  const handleHoverIn = () => {
+    scale.value = withSpring(1.06, { damping: 12, stiffness: 180 });
+    elevation.value = withSpring(8, { damping: 12, stiffness: 180 });
+  };
+
+  const handleHoverOut = () => {
+    scale.value = withSpring(1, { damping: 12, stiffness: 180 });
+    elevation.value = withSpring(3, { damping: 12, stiffness: 180 });
+  };
+
+  const handlePressIn = () => {
+    scale.value = withSpring(0.95, { damping: 15, stiffness: 200 });
+  };
+
+  const handlePressOut = () => {
+    scale.value = withSpring(1, { damping: 12, stiffness: 180 });
+    elevation.value = withSpring(3, { damping: 12, stiffness: 180 });
+  };
+
+  return (
+    <AnimatedPressable
+      style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }, animatedStyle]}
+      onPress={onPress}
+      onHoverIn={handleHoverIn}
+      onHoverOut={handleHoverOut}
+      onPressIn={handlePressIn}
+      onPressOut={handlePressOut}
+    >
+      <Image source={FLAGS[lang]} style={styles.flagImage} resizeMode="cover" />
+      <Text style={[typography.caption, { color: colors.textSecondary, marginTop: 10 }]}>
+        {label}
+      </Text>
+    </AnimatedPressable>
+  );
+}
 
 export default function LanguageScreen() {
   const { colors } = useTheme();
@@ -37,35 +102,23 @@ export default function LanguageScreen() {
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
-      <ProgressDots total={4} current={0} />
+      <ProgressDots total={2} current={0} />
 
       <View style={styles.header}>
-        <Loro size={80} emotion="waving" />
-        <Text style={[typography.h1, { color: colors.text, marginTop: 16 }]}>
-          {texts.welcome}
-        </Text>
-        <Text style={[typography.body, { color: colors.textSecondary, marginTop: 8, textAlign: 'center' }]}>
+        <Text style={[typography.h2, { color: colors.text, marginTop: 16, textAlign: 'center' }]}>
           {texts.subtitle}
         </Text>
       </View>
 
-      <View style={styles.languageList}>
+      <View style={styles.grid}>
         {LANGUAGES.map((lang) => (
-          <TouchableOpacity
+          <FlagCard
             key={lang.id}
-            style={[
-              styles.languageCard,
-              {
-                backgroundColor: colors.card,
-                borderColor: colors.border,
-              },
-            ]}
+            lang={lang.id}
+            label={lang.label}
+            colors={colors}
             onPress={() => handleSelect(lang.id)}
-            activeOpacity={0.7}
-          >
-            <Text style={styles.flag}>{lang.flag}</Text>
-            <Text style={[typography.h3, { color: colors.text }]}>{lang.label}</Text>
-          </TouchableOpacity>
+          />
         ))}
       </View>
     </SafeAreaView>
@@ -80,24 +133,31 @@ const styles = StyleSheet.create({
   },
   header: {
     alignItems: 'center',
-    marginBottom: 32,
+    marginBottom: 36,
   },
-  languageList: {
-    gap: 12,
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: 16,
+    paddingHorizontal: 12,
   },
-  languageCard: {
+  card: {
+    width: '44%',
     borderRadius: 16,
-    padding: 20,
     borderWidth: 1,
     alignItems: 'center',
+    paddingVertical: 20,
+    paddingHorizontal: 12,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.08,
     shadowRadius: 8,
     elevation: 3,
   },
-  flag: {
-    fontSize: 40,
-    marginBottom: 8,
+  flagImage: {
+    width: 96,
+    height: 64,
+    borderRadius: 6,
   },
 });

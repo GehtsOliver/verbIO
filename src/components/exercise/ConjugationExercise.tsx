@@ -6,22 +6,29 @@ import { typography } from '../../theme/typography';
 import { TextInput } from '../ui/TextInput';
 import { Button } from '../ui/Button';
 import { useTranslation } from 'react-i18next';
+import { TappableText } from './TappableText';
 
 interface Props {
   exercise: ConjugationExerciseType;
+  practiceLanguage: string;
+  uiLanguage: string;
   onSubmit: (answer: string) => void;
 }
 
-export function ConjugationExerciseView({ exercise, onSubmit }: Props) {
+export function ConjugationExerciseView({ exercise, practiceLanguage, uiLanguage, onSubmit }: Props) {
   const [answer, setAnswer] = useState('');
   const { colors } = useTheme();
   const { t } = useTranslation();
 
   return (
     <View style={styles.container}>
-      <Text style={[typography.h2, { color: colors.text, marginBottom: 24 }]}>
-        {exercise.infinitive}
-      </Text>
+      <TappableText
+        text={exercise.infinitive}
+        sentence={exercise.infinitive}
+        practiceLanguage={practiceLanguage}
+        uiLanguage={uiLanguage}
+        style={[typography.h2, { color: colors.text, marginBottom: 24 }]}
+      />
       <TextInput
         value={answer}
         onChangeText={setAnswer}

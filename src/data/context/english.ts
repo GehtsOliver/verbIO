@@ -123,7 +123,7 @@ export const englishContextSentences: ContextSentence[] = [
     id: 'en-past-013',
     template: 'We {0} at the restaurant for over an hour before the waiter {1} our order.',
     gaps: [
-      { infinitive: 'wait', correctTense: 'past_perfect_en', correctForm: 'had been waiting', pronoun: 'we', explanation: { en: 'Duration before a past event → Past Perfect Continuous', es: 'Duración antes de un evento pasado → Past Perfect Continuous', fr: 'Durée avant un événement passé → Past Perfect Continuous', de: 'Dauer vor einem vergangenen Ereignis → Past Perfect Continuous' } },
+      { infinitive: 'wait', correctTense: 'past_perfect_continuous_en', correctForm: 'had been waiting', pronoun: 'we', explanation: { en: 'Duration before a past event → Past Perfect Continuous', es: 'Duración antes de un evento pasado → Past Perfect Continuous', fr: 'Durée avant un événement passé → Past Perfect Continuous', de: 'Dauer vor einem vergangenen Ereignis → Past Perfect Continuous' } },
       { infinitive: 'take', correctTense: 'past_simple_en', correctForm: 'took', pronoun: 'he', explanation: { en: 'Completed action that ended the wait → Past Simple', es: 'Acción completada que terminó la espera → Past Simple', fr: 'Action terminée qui a mis fin à l\'attente → Past Simple', de: 'Abgeschlossene Handlung, die das Warten beendete → Past Simple' } },
     ],
     category: 'past',
@@ -151,7 +151,7 @@ export const englishContextSentences: ContextSentence[] = [
     id: 'en-past-016',
     template: 'She {0} all morning, so she was exhausted by lunchtime.',
     gaps: [
-      { infinitive: 'run', correctTense: 'past_perfect_en', correctForm: 'had been running', pronoun: 'she', explanation: { en: 'Duration leading to a past result → Past Perfect Continuous', es: 'Duración que lleva a un resultado pasado → Past Perfect Continuous', fr: 'Durée menant à un résultat passé → Past Perfect Continuous', de: 'Dauer, die zu einem vergangenen Ergebnis führt → Past Perfect Continuous' } },
+      { infinitive: 'run', correctTense: 'past_perfect_continuous_en', correctForm: 'had been running', pronoun: 'she', explanation: { en: 'Duration leading to a past result → Past Perfect Continuous', es: 'Duración que lleva a un resultado pasado → Past Perfect Continuous', fr: 'Durée menant à un résultat passé → Past Perfect Continuous', de: 'Dauer, die zu einem vergangenen Ergebnis führt → Past Perfect Continuous' } },
     ],
     category: 'past',
     language: 'en',
@@ -639,7 +639,7 @@ export const englishContextSentences: ContextSentence[] = [
     id: 'en-future-008',
     template: 'This time next week, I {0} on a beach.',
     gaps: [
-      { infinitive: 'lie', correctTense: 'future_will', correctForm: 'will be lying', pronoun: 'I', explanation: { en: 'Action in progress at a future point → Future Continuous', es: 'Acción en progreso en un punto futuro → Future Continuous', fr: 'Action en cours à un point futur → Future Continuous', de: 'Handlung in einem zukünftigen Moment → Future Continuous' } },
+      { infinitive: 'lie', correctTense: 'future_continuous_en', correctForm: 'will be lying', pronoun: 'I', explanation: { en: 'Action in progress at a future point → Future Continuous', es: 'Acción en progreso en un punto futuro → Future Continuous', fr: 'Action en cours à un point futur → Future Continuous', de: 'Handlung in einem zukünftigen Moment → Future Continuous' } },
     ],
     category: 'future',
     language: 'en',

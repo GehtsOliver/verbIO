@@ -8,22 +8,867 @@
 - **german.ts (grammar)**: Grammar explanation for `de_b1_10` with rule + 3 examples in all 4 UI languages
 - **curriculum.ts (types)**: Added `komparativ_superlativ` to `GrammarTopicType` union
 - German lessons: 43 → 44, German choice items: ~690 → ~720
-## 2026-05-15 — Close Cross-Language Grammar Gaps (11 new topics, 330 items)
+## 2026-04-26 — Vocabulary Learning (Grammar-Integrated)
 
 ### Added
-- **Spanish**: 3 new B1 lessons — Passive voice (pasiva.ts, 30 items), Relative pronouns (relativos.ts, 30 items), Modal verbs (modales.ts, 30 items)
-- **French**: 4 new lessons — Passive voice B1 (passif.ts, 30 items), Modal verbs B1 (modaux.ts, 30 items), Conditional types B2 (conditionnels.ts, 30 items), Discourse connectors B2 (connecteurs.ts, 30 items)
-- **German**: 3 new lessons — Modal verbs A2 (modalverben.ts, 30 items), Infinitive constructions B1 (infinitivkonstruktionen.ts, 30 items), Conditional types B2 (konditional-typen.ts, 30 items)
-- **English**: 1 new B2 lesson — Discourse connectors (connectors.ts, 30 items)
-- Grammar explanations added for all 11 new lessons
-- Curriculum entries added for all 11 new lessons
-- 11 new GrammarTopicType values in curriculum.ts
+- **Vocabulary Tab** — 5th tab "Vokabeln" for auto-collected vocabulary with SM-2 spaced repetition
+  - `app/(tabs)/vocab.tsx` — Word list with search, sort (newest/A-Z/weakest), ease indicators, delete
+  - `app/vocab-review.tsx` — Vocab review screen with progress bar, 3 exercise types
+  - `src/stores/vocab-store.ts` — Zustand store: collectWord, getDueVocab, recordVocabAnswer, setDistractors (max 1000/language)
+  - `src/engine/vocab-sm2.ts` — SM-2 adapter reusing `calculateSM2` from grammar SM-2 engine
+  - `src/engine/vocab-exercise-generator.ts` — Generates 30% flashcard / 30% choice / 20% type-translation, shuffled
+  - `src/types/vocab.ts` — VocabItem (with distractors), VocabFlashcard/Choice/TypeTranslation exercise types
+  - `src/components/vocab/VocabFlashcard.tsx` — Show word → reveal translation → self-grade (Know/Don't Know)
+  - `src/components/vocab/VocabChoice.tsx` — Multiple choice: 4 options (1 correct + 3 distractors)
+  - `src/components/vocab/VocabTypeTranslation.tsx` — Type translation with answer checking
+  - `src/components/vocab/VocabRow.tsx` — List row with ease dot, source icon, delete button
+
+- **Auto-Collection from TappableText** — Every word lookup via tap-to-translate is automatically collected into vocabulary store with context sentence
+
+- **LLM Distractors** — When a word is looked up via API, 3 similar-sounding/confusable translations are fetched in the background and stored on the VocabItem for Choice exercises. Fallback: random other vocab translations as distractors.
+
+- **Auto-Collection from Errors** — Wrong answers (≤3 words, non-conjugation) auto-collected as vocabulary from drill, lesson, and review screens
+
+- **Tap-to-Translate in Conjugation Exercises** — Verb infinitive is now tappable in all conjugation exercises (was plain text before)
+
+- **Vocab Review on HomeScreen** — 3rd button (purple gradient) alongside Random Exercises and Grammar Review, with animated due-count badge
 
 ### Changed
-- Spanish: 43 → 46 lessons, 395 → 485 choice items (21 → 24 sets)
-- French: 43 → 47 lessons, ~588 → ~708 choice items (28 → 32 sets)
-- German: 43 → 46 lessons, ~690 → ~780 choice items (28 → 31 sets)
-- English: 43 → 44 lessons, ~1095 → ~1125 choice items (34 → 35 sets)
+- `app/(tabs)/_layout.tsx` — Added 5th tab (Vocab) between Verbs and Diagnostics
+- `app/(tabs)/index.tsx` — Added Vocab Review button with pulse badge animation
+- `src/components/exercise/TappableText.tsx` — Emits to vocab store on successful translation
+- `app/review.tsx`, `app/drill/[topicId].tsx`, `app/lesson/[lessonId].tsx` — Error-based vocab collection
+- `src/stores/session-history-store.ts` — Added `'vocab_review'` to SessionType
+- `src/i18n/{en,de,es,fr}.json` — Added vocab tab + vocabulary UI translation keys
+
+### Fixed
+- **Vocab session abort no longer clears due items** — SM-2 grades are deferred until session completion; aborting mid-session leaves all items still due
+- **HomeScreen review buttons clearly distinguished** — Grammar Review (school-outline icon, "Grammar"/"Grammatik"/...) vs. Vocab Review (book-outline icon, "Vocabulary"/"Vokabeln"/...). Descriptive subtitles when no items due ("Spaced repetition" / "Word review" etc.)
+
+---
+
+## 2026-04-26 — UX Improvements, Word Translation, Multilingual Diagnostic Hints
+
+### Added
+- **Tap-to-Translate Words** — Tap any word in exercise sentences to see its translation
+  - `src/components/exercise/TappableText.tsx` — Splits sentence into tappable words, shows tooltip with translation
+  - `src/utils/llm-word-translator.ts` — 3-tier lookup: static dictionary → persistent cache (AsyncStorage) → Claude Haiku API
+  - `src/data/dictionary/` — Static offline dictionaries: ES (606), FR (596), DE (567), EN (676) entries with translations to all other languages + same-language definitions
+  - Persistent cache survives app restarts (AsyncStorage, max 2000 entries)
+  - Same-language tap shows brief word definition instead of translation
+  - Integrated in: ChoiceExercise, FillBlankExercise, TranslationExercise, TransformationExercise, TenseRecognitionExercise, diagnostic test
+
+- **Separate Exercise Count Settings** — Grammar and verb drills have independent exercise counts
+  - `exerciseCount` (10/20) for grammar drills, `verbExerciseCount` (10/20/30) for verb drills
+  - Random drill now respects exerciseCount setting (previously generated 30-40 exercises)
+  - Verb drill exercise count selector moved from drill screen to Settings
+
+- **Multilingual Diagnostic Hints** — All 427 diagnostic item hints converted to `Record<string, string>`
+  - Hints now display in the user's UI language instead of always English
+  - `hint` type changed to `string | Record<string, string>` for backward compatibility
+  - All 4 language files updated: Spanish (94), French (106), German (107), English (120)
+
+---
+
+## 2026-04-26 — UX Improvements: Exit Dialog, Session History, Re-Test Prompt
+
+### Added
+- **Exit Session Dialog** — Warning modal when navigating back mid-session in drill, lesson, sprint, review, and diagnostic screens
+  - `src/components/exercise/ExitSessionModal.tsx` — Reusable confirmation modal with "Stay" / "Leave" buttons
+  - Android hardware back button intercepted via `BackHandler` in all session screens
+  - Close button (X) added to drill, lesson, sprint, and review screen headers
+  - Diagnostic test close button now shows confirmation instead of immediate back navigation
+  - i18n: `session.exitTitle`, `session.exitMessage`, `session.stay`, `session.leave` in all 4 languages
+
+- **Session History** — Tracks completed sessions with accuracy data
+  - `src/stores/session-history-store.ts` — Persisted Zustand store recording session type, accuracy, exercise count, label
+  - Session recording added to drill, lesson, sprint, review, and diagnostic finish handlers
+  - Weekly accuracy bar chart on Progress tab (last 8 weeks, color-coded by performance)
+  - Recent sessions list on Progress tab (last 10 sessions with type badge, label, date, accuracy)
+  - i18n: `sessionHistory.*` keys in all 4 languages
+
+- **Re-Diagnose Prompt** — Suggests retaking diagnostic test after 4+ weeks
+  - Card on home screen when last diagnostic is ≥28 days old
+  - Shows days since last test, "Retake Test" button navigating to diagnostic intro
+  - Dismissible per session ("Later" button)
+  - i18n: `retestPrompt.*` keys in all 4 languages
+
+### Changed
+- Drill, lesson, sprint, review screens now have close button in header row
+- Progress tab empty state now also checks session history before showing "no data" message
+
+---
+
+## 2026-04-25 — Random Exercises per CEFR Level
+
+### Added
+- "Random Exercises" card on Grammar Tree tab (shuffle icon, between review card and CEFR filter)
+- Picks up to 8 random lessons from the selected CEFR level (or user's current level if no filter)
+- Navigates to existing drill screen with mixed lesson IDs
+- i18n: `home.randomDrill` and `home.randomDrillDesc` in all 4 languages
+- Level displayed in card subtitle and drill header (e.g. "Random Exercises (B2)")
+
+---
+
+## 2026-04-25 — LLM Fallback for Exhausted Diagnostic Pools
+
+### Added
+- `src/engine/llm-diagnostic-generator.ts` — Generates diagnostic items via Claude Haiku when static pool is exhausted
+  - `generateLLMDiagnosticItems()`: per-area generation with difficulty/type-specific prompts
+  - `generateLLMDiagnosticBatch()`: generates 4 items per area (20 total) in parallel
+  - Supports all 4 item types: fill_blank, multiple_choice, transformation, error_finding
+- `isPoolExhausted()` and `pickSeenItems()` helpers in diagnostic-engine.ts
+- Async initialization in `diagnostic/test.tsx` with loading spinner when LLM items are being fetched
+- When all 300 static items are exhausted: 5 items from seen pool (1 per area) + ~20 LLM-generated items
+- Falls back to full static pool (no seen filter) if LLM fails and combined pool < 15
+
+### Changed
+- `createDiagnosticState()` always excludes seen IDs (no more "drop filter when exhausted" logic)
+- `diagnostic/test.tsx` uses `useEffect` async init instead of synchronous `useState` initializer
+- i18n: added `diagnostic.preparing` key in all 4 languages
+
+---
+
+## 2026-04-25 — Diagnostic Item Expansion (200 → 300 per language) + Seen Tracking + Bugfixes
+
+### Added
+- Expanded diagnostic item pools from 200 to 300 per language (100 new items each): ES, FR, DE, EN
+- Each area now has 60 items (was 40), 6 per difficulty band (was 4)
+- Seen-tracking for diagnostic items via `seen-exercises-store` with key `diagnostic`
+- `createDiagnosticState()` now accepts `previouslySeenIds` — filters out items from prior tests
+- Items marked as seen after each completed test in `diagnostic/test.tsx`
+
+### Fixed
+- **Diagnostic history not updating**: `progress.tsx` selected `getResultHistory` function reference (stable) instead of `results` array (reactive). Second test result was invisible until app restart.
+- **CEFR "+" level logic**: Removed aggressive rounding that jumped from "B2" to "C1" at frac ≥ 0.7. Now: frac < 0.3 = base level, frac ≥ 0.3 = base+. No more skipping "+" at high fractions.
+
+---
+
+## 2026-04-25 — Diagnostic History with Animated Comparison
+
+### Added
+- Diagnostic result history on Diagnostics tab with date-based dropdown selector (modal)
+- Animated progress bars per grammar area (600ms ease-out cubic transition when switching results)
+- Diff badges showing percentage change vs. previous test (green arrow up / red arrow down)
+- Comparison hint line ("Vergleich mit vorherigem Test") when previous result exists
+- Date selector shows date + time + overall CEFR level per result
+- Single-result view shows date without dropdown
+- Always compares selected result to the chronologically previous one
+- i18n dropdown labels in 4 languages
+- CEFR level change indicator below level badge (e.g. "B2 → C1" with green arrow) when overall level changed between tests
+
+---
+
+## 2026-04-25 — Recommended Topics Filter (Diagnostic-driven)
+
+### Added
+- New `src/engine/recommended-topics.ts` — Maps diagnostic area results (<60% score) to grammar tree topicTypes per language
+- "Recommended" filter chip in Grammar Tree (red, with fitness icon), appears only when diagnostic test has been completed and weaknesses exist
+- Static mapping `AREA_TOPIC_MAP` per language: each diagnostic area maps to relevant grammar tree topicTypes
+- When "Recommended" filter active: categories auto-expand, only weak topics shown
+- Empty state message when no weaknesses found ("Keine Schwachstellen gefunden — gut gemacht!")
+- Always uses the latest diagnostic result; re-taking the test automatically updates recommendations
+- i18n keys for "Recommended" in all 4 languages (en/de/es/fr)
+- Extended `CEFRFilterBar` to accept `FilterValue = CEFRLevel | 'recommended' | null`
+- Extended `settings-store.cefrFilter` type to support `'recommended'`
+- Extended `GrammarTreeView` with `recommendedTopics` prop for filtered rendering
+
+### Threshold Logic
+- Diagnostic test asks 3-5 questions per grammar area (adaptive CAT, locks at 3 with direction reversal or max 5)
+- Weakness threshold: <60% per area (chosen because possible scores at 3-5 items are 0%, 25%, 33%, 40%, 50%, 60%, 67%, 75%, 80%, 100% — 60% cleanly separates real gaps from minor mistakes)
+
+---
+
+## 2026-04-24 — Seen Exercises Tracking (No-Repeat System)
+
+### Added
+- New `src/stores/seen-exercises-store.ts` — Zustand + AsyncStorage persisted store tracking which choice/fill-blank exercise items a user has completed per `lang:topicType`
+- Methods: `markSeen()`, `filterUnseen()`, `isExhausted()`, `pickRandomSeen()`, `resetTopic()`
+- Modified `generateChoiceExercises()` in `lesson-exercise-generator.ts` to filter out already-seen static items
+- When all static items exhausted: picks 1 random from seen pool + fills rest from LLM cache
+- Added `markSeen` calls in `app/drill/[topicId].tsx` and `app/lesson/[lessonId].tsx` on session finish
+- Only static item IDs tracked (LLM-generated items with `choice-*` prefix excluded)
+- SM-2 review exercises unaffected (they use a separate generation path)
+
+---
+
+## 2026-04-24 — French Choice Exercise Expansion (~588 → ~1,498 items)
+
+### Added
+- Expanded 13 French choice exercise files with ~910 new items total
+- articles.ts: 30 → 100 items (new A2 set +35, new B1 set +35)
+- etre-avoir.ts: 30 → 100 items (new A2 set +35, new B1 set +35)
+- partitifs.ts: 30 → 100 items (new A2 set +35, new B1 set +35)
+- pronoms-y-en.ts: 30 → 100 items (new B1 set +35, new B2 set +35)
+- passe-compose-imparfait.ts: 60 → 98 items (new B2 set +38)
+- concordance-temps.ts: 70 → 100 items (new C1 set +30)
+- discours-indirect.ts: 70 → 100 items (new C1 set +30)
+- prepositions.ts: 70 → 100 items (new C1 set +30)
+- pronoms-relatifs.ts: 70 → 100 items (new C1 set +30)
+- registre-formel.ts: 70 → 100 items (new C1 set +30)
+- subjonctif-declencheurs.ts: 85 → 100 items (C1 +15)
+- subjonctif-indicatif.ts: 80 → 100 items (C1 +20)
+- pronoms-cod-coi.ts: 90 → 100 items (B2 +10)
+- All new items have varied correctIndex, natural French B1-C1 sentences, plausible distractors, and 4-language explanations
+- Updated CLAUDE.md French choice item count
+
+---
+
+## 2026-04-24 — German Choice Exercise Expansion (~690 → ~920 items)
+
+### Added
+- Expanded 9 German choice exercise files with 230 new items total
+- konjunktiv-triggers.ts: 60 → 80 items (B1 +10, C1 +10)
+- passiv.ts: 60 → 100 items (B1 +20, B2 +20)
+- nominalisierung.ts: 60 → 80 items (B2 +10, C2 +10)
+- indirekte-rede.ts: 60 → 80 items (B2 +10, C2 +10)
+- adjektivdeklination.ts: 30 → 70 items (B1 +10, new B2 set +30)
+- relativsaetze.ts: 60 → 80 items (B1 +10, B2 +10)
+- konjunktionen.ts: 60 → 80 items (B1 +10, C2 +10)
+- trennbare-verben.ts: 60 → 80 items (A1 +10, B1 +10)
+- praepositionen.ts: 60 → 80 items (A2 +10, B1 +10)
+- All new items have varied correctIndex (0/1/2), natural German sentences, plausible distractors, and 4-language explanations
+
+---
+
+## 2026-04-24 — LLM-Generated Fill-Blank Exercises
+
+### Added
+- LLM batch generator now produces a mix of choice (50%) and fill_blank (50%) exercises instead of choice-only
+- New `LLMFillBlankItem` type and `LLMExerciseItem` union type in `src/types/curriculum.ts`
+- `llmItemToExercise()` converter in `lesson-exercise-generator.ts` handles both LLM exercise types
+- Fill-blank exercises use free-text input with LLM validation for alternative answers
+
+### Changed
+- `src/engine/llm-exercise-generator.ts` — Prompt requests mixed exercise types, parser handles both `choice` and `fill_blank` JSON items
+- `src/stores/llm-exercise-cache.ts` — Cache stores `LLMExerciseItem[]` instead of `ChoiceExerciseItem[]`
+- `src/engine/lesson-exercise-generator.ts` — `generateChoiceExercises()` returns `Exercise[]` to support both types from LLM cache
+
+---
+
+## 2026-04-24 — Shuffle Choice Exercise Options
+
+### Fixed
+- Choice exercise options are now randomly shuffled (Fisher-Yates) so the correct answer no longer appears at a predictable position
+- Shuffle applied at 3 levels: `choiceItemToExercise()` (catches all paths), `grammar-template-engine.ts` (template combos), `llm-exercise-generator.ts` (LLM responses)
+
+---
+
+## 2026-04-24 — LLM Request Logging
+
+### Added
+- `console.log('LLM requested: ...')` before every LLM API call in:
+  - `explainAnswer()` in `src/utils/llm-explainer.ts`
+  - `validateAlternativeAnswer()` in `src/utils/llm-explainer.ts`
+  - `generateLLMExercises()` in `src/engine/llm-exercise-generator.ts`
+
+---
+
+## 2026-04-24 — Pronoun Quotes in Transformation Instructions
+
+### Changed
+- `src/data/transformations/german.ts` — Wrapped pronouns in German quotes (`„er"`, `„wir"`)
+- `src/data/transformations/spanish.ts` — Wrapped pronouns in Spanish quotes (`«él»`, `«nosotros»`)
+- `src/data/transformations/french.ts` — Wrapped pronouns in French quotes (`« il »`, `« nous »`)
+- `src/data/transformations/english.ts` — Wrapped pronouns in English quotes (`"he"`, `"we"`)
+
+---
+
+## 2026-04-24 — Person Badges in Exercise Headers
+
+### Added
+- Grammatical person badges (e.g., "1. Sg.", "3. Pl.") shown as first badge in conjugation exercises
+- `PERSON_LABELS` mapping for all 4 languages' pronoun systems in `app/drill/[topicId].tsx`, `app/lesson/[lessonId].tsx`, `app/review.tsx`
+
+---
+
+## 2026-04-24 — Fix "sie/Sie" Display in German Verb Data
+
+### Fixed
+- `src/engine/conjugation/german.ts` — Changed `PRONOUNS` from `'sie/Sie'` to `'sie'`
+- `src/data/tenses.ts` — Changed `germanPronouns` from `'sie/Sie'` to `'sie'`
+- `src/data/verbs/overrides-de.ts` — Replaced 752 occurrences of `'sie/Sie':` → `'sie':`
+
+---
+
+## 2026-04-24 — Fix Near-Miss Threshold for Short Answers
+
+### Fixed
+- `src/utils/normalize-accent.ts` — Removed `Math.max(1, ...)` from Levenshtein threshold. Previously, answers ≤9 characters had a guaranteed threshold of 1, allowing wrong conjugations to pass as near-miss (e.g. "schreiben" accepted for "schreibe"). Now: threshold = `floor(length * 0.1)`, so short answers must be exact.
+
+---
+
+## 2026-04-24 — Remove Translation from Conjugation Exercises
+
+### Changed
+- `src/engine/exercise-generator.ts` — Removed `buildTranslationExercise` and `translation` from exercise type rotation. Conjugation drills now use only `conjugation` + `tense_recognition` (≥3 tenses). Translation exercises were redundant (single-word translation = conjugation with extra step).
+
+---
+
+## 2026-04-24 — French Grammar Templates
+
+### Added
+- **French grammar template sets** (`src/data/grammar-templates/french/`) — 5 topics, 774 template × word combos total
+  - `etre-avoir.ts`: 6 templates × 26 verbs = 156 combos (être for movement/state-change, avoir for transitive)
+  - `articles-fr.ts`: 6 templates × 30 nouns = 180 combos (le/la/les, un/une/des)
+  - `passe-compose-imparfait.ts`: 6 templates × 23 words = 138 combos (PC vs. Imparfait by time markers)
+  - `partitifs.ts`: 6 templates × 25 nouns = 150 combos (du/de la/de l'/des)
+  - `pronoms-y-en.ts`: 6 templates × 25 phrases = 150 combos (y replaces à+noun, en replaces de+noun)
+
+### Changed
+- `src/engine/lesson-exercise-generator.ts` — Added French template lookup in `getTemplateSet()`
+- CLAUDE.md, ARCHITECTURE.md — Updated grammar template counts and French template documentation
+
+---
+
+## 2026-04-24 — English Grammar Templates
+
+### Added
+- **English grammar template sets** (`src/data/grammar-templates/english/`) — 5 topics, 842 template x word combos total
+  - `articles-en.ts`: 8 templates x 28 nouns = 224 combos (a/an/the/zero article by sound and countability)
+  - `present-tenses.ts`: 6 templates x 26 words = 156 combos (Present Simple vs. Present Continuous by time marker)
+  - `going-to-will.ts`: 6 templates x 26 words = 156 combos (going to for plans vs. will for spontaneous decisions)
+  - `countable-uncountable.ts`: 6 templates x 26 nouns = 156 combos (much/many, a few/a little, fewer/less)
+  - `comparatives.ts`: 6 templates x 25 adjectives = 150 combos (-er/-est vs. more/most vs. irregular forms)
+
+### Changed
+- `src/engine/lesson-exercise-generator.ts` — Added English template lookup in `getTemplateSet()`
+- CLAUDE.md, ARCHITECTURE.md — Updated grammar template counts and English template documentation
+
+---
+
+## 2026-04-24 — Spanish Grammar Templates
+
+### Added
+- **Spanish grammar template sets** (`src/data/grammar-templates/spanish/`) — 5 topics, 850 template × word combos total
+  - `ser-estar.ts`: 8 templates × 26 words = 208 combos (ser for identity/origin, estar for state/location)
+  - `por-para.ts`: 6 templates × 26 words = 156 combos (por for cause/exchange, para for purpose/destination)
+  - `articulos.ts`: 6 templates × 32 nouns = 192 combos (el/la/los/las article selection)
+  - `indefinido-imperfecto.ts`: 6 templates × 24 words = 144 combos (tense selection by time marker)
+  - `gustar-verbos.ts`: 6 templates × 25 words = 150 combos (gusta vs. gustan agreement)
+
+### Changed
+- `src/engine/lesson-exercise-generator.ts` — Added Spanish template lookup in `getTemplateSet()`
+- CLAUDE.md, ARCHITECTURE.md — Updated grammar template counts and Spanish template documentation
+
+---
+
+## 2026-04-24 — LLM Batch Exercise Generator (Strategie C)
+
+### Added
+- **LLM exercise generator** (`src/engine/llm-exercise-generator.ts`) — Generates choice exercises via Claude Haiku for complex grammar topics
+  - Supports all 4 languages, 60+ topic types with detailed grammar descriptions
+  - Structured JSON output with multilingual explanations (en/de/es/fr)
+  - 15s timeout, online check, robust JSON parsing with validation
+- **LLM exercise cache** (`src/stores/llm-exercise-cache.ts`) — Zustand store for background batch caching
+  - Batch size: 9 items per fetch, 30-min TTL
+  - `consumeItems()` for FIFO consumption, `fetchBatch()` for background pre-loading
+  - Prevents duplicate fetches, graceful offline fallback
+
+### Changed
+- `src/engine/lesson-exercise-generator.ts` — 3-tier exercise generation: templates → LLM cache → static pool
+- `app/drill/[topicId].tsx` — Pre-fetches LLM exercises when entering choice-based drills
+- ARCHITECTURE.md, CLAUDE.md — Documented Strategie C architecture
+
+---
+
+## 2026-04-24 — Grammar Template Engine (Strategie A)
+
+### Added
+- **Grammar template engine** (`src/engine/grammar-template-engine.ts`) — Generates choice exercises from template × word combinations instead of static pools
+- **5 German template sets** in `src/data/grammar-templates/german/`:
+  - `artikel.ts` — 8 templates × 50 nouns = 400 combos (der/die/das across Nom/Akk/Dat)
+  - `sein-haben.ts` — 6 templates × 30 words = 180 combos (auxiliary verb selection)
+  - `nicht-kein.ts` — 5 templates × 30 words = 150 combos (negation rules)
+  - `dativ-akkusativ.ts` — 10 templates × 20 nouns = 200 combos (case after verbs)
+  - `praeteritum-perfekt.ts` — 6 templates × 25 words = 150 combos (tense selection)
+- Total: **1,080 unique exercises** from templates (vs. ~150 static items for same topics)
+
+### Changed
+- `src/engine/lesson-exercise-generator.ts` — Template engine integrated: checks for templates before falling back to static choice pool
+- ARCHITECTURE.md — Documented template engine architecture and strategy
+
+---
+
+## 2026-04-24 — Merge Placement Test + Diagnostic Test
+
+### Changed
+- **Onboarding now uses diagnostic test** instead of separate placement test
+  - `app/onboarding/experience.tsx` — "Has experience" routes to `diagnostic/test?fromOnboarding=true`
+  - `app/diagnostic/test.tsx` — Reads `fromOnboarding` param, hides close button during onboarding
+  - `app/diagnostic/result.tsx` — When `fromOnboarding`: sets CEFR level, completes onboarding, shows "Start Learning" button
+  - ProgressDots updated from 3 to 2 steps (language.tsx, experience.tsx)
+- `src/i18n/{en,es,fr,de}.json` — Added `diagnostic.startLearning` key
+
+### Removed
+- `app/onboarding/placement-test.tsx` — Replaced by diagnostic test
+- `app/onboarding/result.tsx` — Replaced by diagnostic result screen
+
+---
+
+## 2026-04-20 — FR/EN Irregular Verb Expansion
+
+### Changed
+- `src/data/verbs/irregular-fr.ts` — Expanded from 290 to 323 entries (+33 rare 3rd group verbs: défaillir, saillir, poindre, ouïr, férir, seoir, messeoir, enquérir, etc.). FR irregular coverage: ~87% (323/370)
+- `src/data/verbs/irregular-en.ts` — Expanded from 185 to 248 entries (+63 verbs: bereave, chide, gild, gird, heave, hew, lade, shrive, recast, etc.). EN irregular coverage: ~89% (248/280)
+
+---
+
+## 2026-04-20 — German + English Diagnostic Item Pools
+
+### Added
+- `src/data/diagnostic/german.ts` — 200 diagnostic items (40 per area, 8 per difficulty band 1-10)
+  - indicative_tenses: Präsens, Perfekt, Präteritum, Plusquamperfekt, Futur I/II
+  - subjuntivo: Konjunktiv II (würde + synthetic), Konjunktiv I (indirekte Rede)
+  - conditional_hypotheses: wenn-Sätze (Gegenwart/Vergangenheit), verb-first conditionals, mixed time
+  - mood_distinction: indirekte Rede, als ob, newspaper Konjunktiv, register shifts
+  - structural_grammar: Artikel, Dativ/Akkusativ, trennbare Verben, Wortstellung, Relativsätze, Passiv, Adjektivdeklination
+- `src/data/diagnostic/english.ts` — 200 diagnostic items (40 per area, 8 per difficulty band 1-10)
+  - indicative_tenses: simple/continuous/perfect across past/present/future
+  - subjuntivo: mandative subjunctive, unreal past, wish/if only, were-subjunctive
+  - conditional_hypotheses: zero/first/second/third conditionals, mixed conditionals
+  - mood_distinction: modals, reported speech, indirect questions
+  - structural_grammar: articles, relative clauses, passive, inversion, cleft sentences
+
+### Changed
+- All 4 diagnostic item pools now complete (800 total items across ES/FR/DE/EN)
+
+---
+
+## 2026-04-20 — French Diagnostic Item Pool
+
+### Added
+- `src/data/diagnostic/french.ts` — 200 diagnostic items (40 per area, 8 per difficulty band 1-10)
+  - indicative_tenses: présent, passé composé (être/avoir + accord), imparfait, plus-que-parfait, futur, passé simple
+  - subjuntivo: subjonctif triggers, irregular stems, subjonctif passé/imparfait/plus-que-parfait
+  - conditional_hypotheses: all 3 si-clause patterns, mixed conditionals, conditionnel passé, literary forms
+  - mood_distinction: indicatif vs subjonctif (penser/croire, après que, il semble, superlative relatives)
+  - structural_grammar: partitifs, pronoms y/en/COD/COI, relatifs, accord participe passé, gérondif
+
+---
+
+## 2026-04-20 — LLM Alternative Answer Validation
+
+### Added
+- **LLM-based alternative answer validation** — auto-validates potentially correct alternatives when static check fails
+  - `src/utils/llm-explainer.ts` — Added `validateAlternativeAnswer()`, `shouldValidateWithLLM()`, `ValidationContext` type
+  - Precise prompt returns ACCEPTED/REJECTED with brief reason; max 60 tokens
+  - Eligible types: fill_blank, translation, transformation (NOT conjugation, choice, tense_recognition)
+- `src/components/exercise/FeedbackOverlay.tsx` — Auto-triggers LLM validation on wrong answers for eligible types; shows "Valid alternative" banner when accepted; `onOverrideCorrect` callback for SM-2 correction
+- `app/diagnostic/test.tsx` — LLM validation for fill_blank and transformation diagnostic items; flips feedback to correct if accepted
+- `app/drill/[topicId].tsx`, `app/review.tsx`, `app/lesson/[lessonId].tsx`, `app/verb/drill.tsx` — Pass `onOverrideCorrect` to FeedbackOverlay for SM-2 grade correction
+- `src/i18n/{en,es,fr,de}.json` — Added `exercise.alternativeAccepted` and `exercise.validating` keys
+
+---
+
+## 2026-04-19 — Grammar Diagnostic Test (Adaptive CAT)
+
+### Added
+- **Adaptive grammar diagnostic test** — main conversion feature
+  - `src/types/diagnostic.ts` — Type definitions: DiagnosticItem (4 subtypes), DiagnosticState, DiagnosticResult, AreaResult
+  - `src/engine/diagnostic-engine.ts` — Adaptive CAT algorithm: per-area difficulty branching, convergence detection, CEFR profile generation
+  - `src/stores/diagnostic-store.ts` — Zustand store for persisting diagnostic results (history, comparison)
+  - `src/data/diagnostic/index.ts` — Language-specific item pool loader
+  - `src/data/diagnostic/spanish.ts` — 200 diagnostic items (40 per area, 8 per difficulty band 1-10)
+  - `src/data/diagnostic/french.ts`, `german.ts`, `english.ts` — Empty stubs for future expansion
+  - `app/diagnostic/_layout.tsx` — Stack navigation layout
+  - `app/diagnostic/intro.tsx` — Pre-test intro screen (description, last result, start/retake)
+  - `app/diagnostic/test.tsx` — Main test screen (4 item types, progress bar, area badge, feedback banners)
+  - `app/diagnostic/result.tsx` — Structured result screen (CEFR profile, strengths, weaknesses with drill links, delta comparison)
+
+### Changed
+- `app/(tabs)/index.tsx` — Added diagnostic card at top of Grammar tab (navigates to diagnostic intro)
+- `src/i18n/{en,es,fr,de}.json` — Added `diagnostic` section with 18 keys each
+- `src/types/index.ts` — Re-exports diagnostic types
+
+### Architecture
+- 5 diagnostic areas tested independently: indicative_tenses, subjuntivo, conditional_hypotheses, mood_distinction, structural_grammar
+- 4 item types: fill_blank (typed), transformation (typed), error_finding (MC), multiple_choice (MC)
+- Difficulty 1-10 maps to CEFR A2-C2; areas converge after direction reversal or 5 items
+- Test completes in 15-25 items (~6-8 minutes), permanently accessible for retake
+
+---
+
+## 2026-04-19 — Grammar UX Improvements + Irregular Verb Expansion
+
+### Grammar Explanations Reformatted
+- All 4 grammar data files (spanish.ts, french.ts, german.ts, english.ts) reformatted for readability
+- 720 rule text blocks now use `**bold**` for key terms, `\n` line breaks, and `•` bullet lists
+- GrammarHelpOverlay updated to render structured markup (bold, bullets, paragraphs)
+
+### CEFR Filter Persisted
+- Moved CEFR level filter from local `useState` to `settings-store` (Zustand + AsyncStorage)
+- Filter selection now survives navigation to exercises and back
+
+### Exercise Session Reset Fix
+- Added `resetSession()` to `exercise-store.ts` — fully clears old exercises, answers, and index
+- All exercise screens (drill, lesson, review, verb drill) call `resetSession()` on mount
+- Fixes bug where old exercises appeared when starting a new session after browser-back exit
+
+### French Irregular Verb Expansion (95 → 290)
+- `src/data/verbs/irregular-fr.ts` — Expanded from 95 to 290 irregular verb entries (+195)
+- New groups: -indre, -oindre, -uire, -ire, -aître, -endre/-ondre, -ettre, -attre, -ompre, -oir, 3rd group -ir, -ivre, -aire, -clure, -oudre, faire compounds, special verbs
+- **French irregular coverage:** ~78% (290/370) — up from ~26% (95/370)
+
+---
+
+## 2026-04-19 — English Irregular Verb Expansion (73 → 185 forms, 155 entries)
+
+### Added
+- `src/data/verbs/irregular-en.ts` — Expanded from 73 to 155 irregular verb entries (+82) and from 96 to 185 irregular forms (+89)
+- New categories: compound/prefix verbs (foresee, overthrow, rebuild, redo, rewrite, etc.), literary verbs (beseech, cleave, smite, slay, strew), practical verbs (proofread, sunburn, sublet, wed)
+- All new verbs include accurate translations in all 4 languages (en, es, fr, de)
+
+### Updated
+- **English verb total:** 2,070 (1,828 extended + 155 irregular + 100 overrides, deduplicated)
+- **English irregular coverage:** ~66% (185/280) — up from ~29% (73/250)
+
+---
+
+## 2026-04-19 — Static Verb Elimination + All Languages to 2,000+
+
+### Architecture Change: Three-Tier → Two-Tier
+- **Eliminated static verb tier entirely.** Old hand-verified conjugation tables (100/language) migrated to `static-*.ts` files with `full` overrides, merged into the irregular forms map. No more separate static verb loading.
+- Added `full` field to all 4 override interfaces (SpanishIrregularForms, FrenchIrregularForms, GermanIrregularForms, EnglishIrregularForms) — engine returns provided conjugation table directly for suppletive verbs
+- `src/data/verbs/index.ts` — Rewritten: two-tier loading (irregular+static → extended), dedup via seen Set
+
+### Deleted (28 static verb files + 3 migration scripts)
+- `src/data/verbs/spanish.ts`, `spanish-41-50.ts` … `spanish-91-100.ts` (7 files)
+- `src/data/verbs/french.ts`, `french-41-50.ts` … `french-91-100.ts` (7 files)
+- `src/data/verbs/german.ts`, `german-41-50.ts` … `german-91-100.ts` (7 files)
+- `src/data/verbs/english.ts`, `english-41-50.ts` … `english-91-100.ts` (7 files)
+- `scripts/verify-engine.ts`, `scripts/extract-static.ts`, `scripts/generate-overridess.ts`
+
+### Added
+- `src/data/verbs/overrides-es.ts` — 60 full overrides + 40 engine-matching entries (migrated from old static)
+- `src/data/verbs/overrides-fr.ts` — 63 full overrides + 37 engine-matching entries
+- `src/data/verbs/overrides-de.ts` — 94 full overrides + 6 engine-matching entries
+- `src/data/verbs/overrides-en.ts` — 63 full overrides + 37 engine-matching entries
+- `src/data/verbs/extended-de.ts` — +281 regular German verbs (1,460 → 1,726)
+- `src/data/verbs/extended-en.ts` — +273 regular English verbs (1,557 → 1,829)
+
+### Final Verb Counts (all 2,000+)
+- **Spanish:** 2,043 (1,524 extended + 420 irregular + 100 overrides, deduplicated)
+- **French:** 2,004 (1,810 extended + 95 irregular + 100 overrides, deduplicated)
+- **German:** 2,000 (1,726 extended + 197 irregular + 100 overrides, deduplicated)
+- **English:** 2,001 (1,829 extended + 73 irregular + 100 overrides, deduplicated)
+
+## 2026-04-19 — German Irregular Verb System (197 verbs)
+
+### Added
+- `src/data/verbs/irregular-de.ts` — 197 German irregular (strong/mixed) verbs with override metadata
+  - `GermanIrregularForms` overrides: `pres23` (du/er vowel changes), `praet` (Präteritum stem), `pp` (past participle), `konjII` (Konjunktiv II stem), `auxSein` (sein auxiliary), `imp` (imperative du-form)
+  - Categories: a→ä/u/ie, e→i/ie, ei→ie/i, ie→o, i→a/u, mixed verbs (brennen/kennen/etc.), separable prefix verbs (45+)
+  - Three-tier architecture: static (100) → irregular (197) → regular (1,503) = ~1,700 total
+
+### Changed
+- `src/data/verbs/index.ts` — Three-tier verb loading now active for German (was `de: []` / `de: {}`, now uses `germanIrregularEntries` / `germanIrregularForms`)
+- `CONTENT.md` — Updated verb totals and irregular verb documentation
+
+## 2026-04-19 — Verb Scaling to 2000 (Spanish + French)
+
+### Added
+- Spanish irregular verb system (390→420 verbs):
+  - `src/data/verbs/irregular-es.ts` — 420 irregular Spanish verbs with override metadata
+  - `SpanishIrregularForms` interface: stem changes (e>ie, o>ue, e>i, u>ue, i>ie), irregular yo, preterite stems, future stems, past participles, gerunds
+  - Three-tier architecture: static (100) → irregular (420) → regular (1541) = **2000 total**
+- French irregular verb system (95 verbs):
+  - `src/data/verbs/irregular-fr.ts` — 95 irregular French verbs with override metadata
+  - `FrenchIrregularForms` interface: present forms, future stems, past participles, passé simple stems/patterns, subjunctive overrides, être auxiliary support
+  - Three-tier architecture: static (100) → irregular (95) → regular (1862) = **2004 total**
+- `src/engine/conjugation/french.ts` — Extended with irregular override support (present, imparfait, passé simple, futur, subjonctif, être auxiliary for compound tenses)
+- `src/engine/conjugation/spanish.ts` — Extended with irregular override support
+
+### Changed
+- `src/engine/conjugation/index.ts` — `conjugateIrregular()` now passes overrides to French engine
+- `src/data/verbs/index.ts` — Three-tier verb loading for ES and FR (static → irregular → regular, dedup via seen Set)
+
+## 2026-04-19 — Verb Scaling (Rule Engine + Extended Dictionaries)
+
+### Added
+- `src/engine/conjugation/` — Rule-based conjugation engine for regular verbs (4 languages)
+  - `spanish.ts` — All 16 Spanish tenses for regular -ar/-er/-ir verbs
+  - `french.ts` — All 15 French tenses for regular -er/-ir/-re verbs
+  - `german.ts` — All 9 German tenses for regular (weak) verbs, with e-insertion and ge- prefix logic
+  - `english.ts` — All 15 English tenses with morphology helpers (past, -ing, 3rd person)
+  - `index.ts` — Unified API: `conjugateRegular(lang, infinitive)`
+- Extended verb dictionaries (regular verbs only, with 4-language translations):
+  - `src/data/verbs/extended-es.ts` — 1,541 Spanish regular verbs
+  - `src/data/verbs/extended-fr.ts` — 1,862 French regular verbs
+  - `src/data/verbs/extended-de.ts` — 1,503 German regular (weak) verbs
+  - `src/data/verbs/extended-en.ts` — 1,597 English regular verbs
+
+### Changed
+- `src/data/verbs/index.ts` — Merges static verbs (100/language, hand-verified) with irregular + extended verbs (conjugations generated on-demand via rule engine, cached).
+
+## 2026-04-19 — Verb Search + Targeted Drill
+
+### Added
+- New "Verbs" tab (2nd tab) with search bar, problem verbs card, and alphabetical verb list
+- `app/verb/[infinitive].tsx` — Verb detail screen with expandable conjugation tables per tense, bookmark toggle, drill FAB
+- `app/verb/drill.tsx` — Tense selection + drill session with SM-2 + error logging integration
+- `src/components/verb/VerbCard.tsx` — List row component (infinitive, translation, irregular badge, bookmark)
+- `src/components/verb/ConjugationTable.tsx` — Expandable pronoun-form grid per tense
+- `src/stores/problem-verbs-store.ts` — Zustand store for marking problem verbs (persisted)
+- Exercise header badges (pronoun + tense) in verb drill, matching grammar drill style
+- i18n: 15 new keys under "verb" namespace in all 4 languages
+
+### Changed
+- Verb search filters by practice language infinitive only (not UI language translations)
+
+### Fixed
+- Exercise spread algorithm: no more 3-4 same tenses in a row, maximizes distance between same-tense exercises
+- SM-2 date crash (`Invalid time value` on `toISOString`) — replaced `new Date("YYYY-MM-DD")` with safe local date construction
+
+## 2026-04-19 — Title Quality & TS Fixes
+
+### Fixed
+- All "vs" abbreviations in curriculum titles now have a period: "vs." (102 occurrences across 4 languages)
+- ~130 accent and capitalization fixes in lesson titles/descriptions (French accents, German capitalization, English Title Case)
+- `src/engine/context-checker.ts` — Fixed 4 TypeScript errors: `gap.explanation.en` (type `string | undefined`) now uses `?? ''` fallback
+
+## 2026-04-19 — LLM Explainer (Nice-to-Have)
+
+### Added
+- `src/utils/llm-explainer.ts` — Anthropic API client (Claude Haiku 4.5) that generates personalized grammar explanations from exercise context
+- `.env.example` — Template for API key configuration
+- "Explain" button in FeedbackOverlay on wrong answers — triggers LLM call, shows AI explanation inline
+- `src/components/ui/Button.tsx` — Added `icon` prop for icon+text buttons
+- i18n: `exercise.explainMore`, `exercise.thinking`, `exercise.aiExplanation` in all 4 languages
+
+### Changed
+- `src/components/exercise/FeedbackOverlay.tsx` — New props: `exercise`, `grammarRule`, `practiceLanguage`, `uiLanguage`. Shows "Explain" button on wrong answers, loading state, LLM response card.
+- `app/drill/[topicId].tsx` — Passes exercise context to FeedbackOverlay
+- `app/lesson/[lessonId].tsx` — Passes exercise context to FeedbackOverlay
+- `app/review.tsx` — Passes exercise context to FeedbackOverlay
+
+## 2026-04-19 — Grammar Tree UX Redesign
+
+### Added
+- Search button (magnifying glass) in CEFR filter bar — opens search bar that filters all drillable topics by label across all languages
+- i18n: `home.searchPlaceholder` in all 4 languages
+
+### Changed
+- `src/data/grammar-tree/index.ts` — Flattened tree: removed all leaf nodes (depth 2), topics are directly drillable. Consolidated categories from 4 to 3 per language (Conjugation, Grammar, Advanced). CEFR badges only shown on topics with a single level, omitted for multi-level topics.
+- `src/components/grammar-tree/GrammarTreeView.tsx` — Complete rewrite: card-based categories, animated expand/collapse, maxWidth 640px, search results view. No more 3-level nesting.
+- `src/components/grammar-tree/GrammarNodeRow.tsx` — Simplified to 2 depths: category headers and drillable topic rows.
+- `src/components/grammar-tree/CEFRFilterBar.tsx` — Integrated search button, maxWidth constraint
+- `app/(tabs)/index.tsx` — Search bar, review card with maxWidth
+
+## 2026-04-19 — Grammar Explanations Rewrite & Data Audit
+
+### Rewritten
+- `src/data/grammar/spanish.ts` — All 45 explanations rewritten with 4-8 sentence rules covering formation, usage, signal words, exceptions, common mistakes, and contrasts (4 UI languages)
+- `src/data/grammar/french.ts` — All 45 explanations rewritten (same comprehensive format)
+- `src/data/grammar/german.ts` — All 45 explanations rewritten (same comprehensive format)
+- `src/data/grammar/english.ts` — All 45 explanations rewritten (same comprehensive format)
+
+### Fixed (Data Audit)
+- `src/data/choices/spanish/gustar-verbos.ts` — ~13 accent fixes
+- `src/data/choices/spanish/conectores.ts` — ~40+ accent fixes
+- `src/data/choices/german/trennbare-verben.ts` — Fixed auxiliary verb (hat → ist for aufstehen)
+- `src/data/context/french.ts` — 8 grammar/accent fixes
+- `src/data/choices/english/conditionals.ts` — Grammar fixes
+- `src/data/context/english.ts` — Grammar fixes
+- `src/types/verb.ts` — Added `past_perfect_continuous_en` and `future_continuous_en` to `EnglishTense` type
+- `src/data/tenses.ts` — Added tense definitions for the two new English tense types
+
+## 2026-04-18 — Phase 7: Onboarding Simplification & Export (COMPLETE)
+
+### Added
+- `src/utils/export-csv.ts` — CSV export of error log + SM-2 review items via expo-file-system + expo-sharing
+- Accent strictness toggle (strict/loose) in settings — strict mode rejects accent-free answers
+- i18n: `settings.accentMode`, `accentLoose`, `accentStrict`, `accentLooseDesc`, `accentStrictDesc`, `exportData` in all 4 languages
+
+### Changed
+- `src/stores/settings-store.ts` — Added `accentMode: 'strict' | 'loose'` setting with `setAccentMode`
+- `src/stores/sm2-store.ts` — Added `getAllItems(lang)` method for export
+- `src/utils/normalize-accent.ts` — `compareAnswers` accepts `strictAccents` param; strict mode rejects accent mismatches
+- `src/engine/answer-checker.ts` — `checkAnswer` passes `strictAccents` through to `compareAnswers`
+- All exercise screens (drill, lesson, review, sprint) pass `accentMode === 'strict'` to answer checker
+- `app/(tabs)/settings.tsx` — Added accent toggle (Tolerant/Strict) and Export Data (CSV) button
+
+### Simplified
+- Onboarding: removed self-assessment screen (users go directly from experience check to placement test)
+- Progress dots reduced from 4 to 3 steps
+
+### Deleted
+- `app/onboarding/self-assessment.tsx` — Redundant level picker (placement test determines level automatically)
+
+## 2026-04-18 — Phase 6: Grammar Reference per Exercise (COMPLETE)
+
+### Added
+- `src/components/exercise/GrammarHelpButton.tsx` — "?" icon button (36px circle)
+- `src/components/exercise/GrammarHelpOverlay.tsx` — Bottom sheet modal with grammar rule + examples from lesson data
+- Grammar help button visible during exercises when explanation data exists for the current topic
+
+### Changed
+- `app/drill/[topicId].tsx` — Added GrammarHelpButton in progress bar + GrammarHelpOverlay, looks up explanation via `getGrammarExplanation`
+- `app/lesson/[lessonId].tsx` — Same grammar help integration (already had grammar data loaded)
+
+## 2026-04-18 — Phase 5: Sprint & Context Integration (COMPLETE)
+
+### Added
+- `app/sprint/[topicId].tsx` — New sprint screen: 60s timer, +3s correct bonus, -2s wrong penalty, 50 speed drill challenges, SM-2 + error-log integration, game-over stats (score/total/accuracy%)
+- `app/sprint/_layout.tsx` — Stack layout for sprint route
+- i18n: `sprint.*` keys (score, gameOver, correct, total) in all 4 languages
+
+### Changed
+- `src/components/grammar-tree/GrammarNodeRow.tsx` — Added sprint icon (flash) for leaf nodes with conjugation drill mode
+- `src/components/grammar-tree/GrammarTreeView.tsx` — Added `onSprint` callback prop, passed through to GrammarNodeRow
+- `app/(tabs)/index.tsx` — Added `handleSprint` handler navigating to `/sprint/[topicId]`
+
+### Deleted
+- `app/mode-a/` — Legacy tense drill mode (replaced by grammar tree drills)
+- `app/mode-b/` — Legacy context mode (context data retained for future use)
+- `app/mode-c/` — Legacy speed drill mode (replaced by new sprint)
+- `app/mode-e/` — Legacy minimal pairs mode
+- `src/stores/context-store.ts` — Legacy context state
+- `src/stores/speed-drill-store.ts` — Legacy speed drill state
+- `src/stores/minimal-pairs-store.ts` — Legacy minimal pairs state
+
+## 2026-04-18 — Phase 4b: Fuzzy Matching Layer (COMPLETE)
+
+### Added
+- `src/utils/levenshtein.ts` — Pure Levenshtein distance (Wagner-Fischer, O(n*m), single-row optimized)
+- `src/utils/normalize-sentence.ts` — Strip punctuation + normalize whitespace for sentence comparison
+- Near-miss feedback: orange banner showing user's answer vs correct answer
+
+### Changed
+- `src/utils/normalize-accent.ts` — Complete rewrite with 4-tier comparison + Levenshtein fallback (threshold: max(1, floor(length * 0.1)))
+- `src/types/exercise.ts` — `AnswerResult` extended with `nearMiss: boolean`
+- `src/engine/sm2.ts` — `gradeFromAnswer` updated: nearMiss counts as grade 3 (correct with warning)
+- `src/components/exercise/FeedbackOverlay.tsx` — Near-miss banner, disabled auto-advance for nearMiss + accentWarning
+- All exercise screens: pass `result.nearMiss` to `gradeFromAnswer`
+- i18n: `exercise.nearMiss` key in all 4 languages
+
+## 2026-04-18 — Phase 4: Transformation Exercise (COMPLETE)
+
+### Added
+- `src/types/exercise.ts` — New `TransformationExercise` type with `sourceSentence`, `instruction`, `alternativeAnswers`
+- `src/components/exercise/TransformationExercise.tsx` — Exercise view: instruction card + source sentence + text input
+- `src/engine/transformation-generator.ts` — `generateTransformationExercises()` from template data, filtered by tense
+- `src/data/transformations/types.ts` — `TransformationItem` type (6 transformation types: tense_change, person_change, mood_change, negation, voice_change, question_form)
+- `src/data/transformations/spanish.ts` — 30 transformation items (tense changes, person changes, negation, subjuntivo, imperativo, questions)
+- `src/data/transformations/french.ts` — 20 items (passé composé with être, imparfait, futur, subjonctif, negation, questions)
+- `src/data/transformations/german.ts` — 20 items (Perfekt with sein/haben, Präteritum, Futur I, Konjunktiv II, negation, questions)
+- `src/data/transformations/english.ts` — 20 items (past simple, present perfect, continuous, conditional, negation, questions)
+- `src/data/transformations/index.ts` — Language accessor + tense filter
+
+### Changed
+- `src/engine/answer-checker.ts` — `checkAnswer()` now accepts optional `alternativeAnswers` array, checks all candidates
+- `src/engine/lesson-exercise-generator.ts` — Conjugation lessons now include ~20% transformation exercises mixed in
+- `src/types/grammar-tree.ts` — `DrillMode` union extended with `'transformation'`
+- `app/drill/[topicId].tsx` — Renders TransformationExerciseView, passes alternativeAnswers to checkAnswer
+- `app/lesson/[lessonId].tsx` — Same transformation rendering + answer checking
+- `app/review.tsx` — Same transformation rendering + answer checking
+
+## 2026-04-18 — Phase 3: Diagnostics & Error Pattern Recognition (COMPLETE)
+
+### Added
+- `src/types/error-pattern.ts` — ErrorLogEntry, ErrorPattern types (frequent_topic, frequent_tense, confusion_pair)
+- `src/stores/error-log-store.ts` — Zustand store logging wrong answers with full context (max 500/language, persisted)
+- `src/engine/error-pattern-engine.ts` — `analyzeErrorPatterns()` detects frequent topics (>=3), tenses (>=3), confusion pairs (>=2). `getWeeklyTrend()` returns last 8 weeks of error counts.
+- i18n: `diagnostics.*` keys added to all 4 language files (en/es/fr/de)
+
+### Changed
+- `app/(tabs)/progress.tsx` — Complete rewrite as Diagnostics tab: stats overview (accuracy, lessons, 30-day errors), SM-2 review queue with drill button, error pattern cards, weekly error trend chart, tense mastery bars
+- `app/lesson/[lessonId].tsx` — Logs errors to error-log-store on wrong answers (with topicType, tense, verb)
+- `app/drill/[topicId].tsx` — Logs errors to error-log-store on wrong answers
+- `app/review.tsx` — Logs errors to error-log-store on wrong answers
+- `app/mode-a/exercise.tsx` — Logs errors to error-log-store on wrong answers
+- `app/(tabs)/settings.tsx` — Reset progress now also clears error log
+
+## 2026-04-18 — Phase 2: Grammar Tree Navigation (COMPLETE)
+
+### Added
+- `src/types/grammar-tree.ts` — GrammarNode, GrammarTree, DrillMode type definitions
+- `src/data/grammar-tree/index.ts` — Auto-generates hierarchical grammar tree from existing curriculum. Categories per language (Verbs, Structure, Subjunctive, Advanced), topic labels for all 75 GrammarTopicTypes in 4 languages.
+- `src/components/grammar-tree/GrammarTreeView.tsx` — Collapsible tree browser with CEFR filtering
+- `src/components/grammar-tree/GrammarNodeRow.tsx` — Tree row with expand/collapse, CEFR badge, drill button
+- `src/components/grammar-tree/CEFRFilterBar.tsx` — Horizontal chip bar: All / A1 / A2 / B1 / B2 / C1 / C2
+- `app/drill/[topicId].tsx` — Drill screen parametrized by topic (accepts lessonIds, generates exercises from matched lessons)
+
+### Changed
+- `app/(tabs)/index.tsx` — Complete rewrite: flat lesson list replaced by hierarchical grammar tree browser with CEFR filter + SM-2 review card
+- `app/(tabs)/_layout.tsx` — Tabs renamed: "Grammar" (library icon), "Diagnostics" (analytics icon), "Settings"
+- All topics immediately accessible — CEFR is filter, not gate
+
+---
+
+## 2026-04-18 — Phase 1: SM-2 Spaced Repetition (COMPLETE)
+
+### Added
+- `src/types/sm2.ts` — SM2Item, SM2Grade, SM2ReviewResult type definitions
+- `src/engine/sm2.ts` — Pure SM-2 algorithm (calculateSM2, createSM2Item, isDue, gradeFromAnswer)
+- `src/stores/sm2-store.ts` — Zustand store replacing tense-mastery-store + verb-repeat-store with real SM-2 intervals
+- `src/engine/review-exercise-generator.ts` — Generates exercises from SM-2 due items
+- `app/review.tsx` — Review screen for SM-2 due items (accessible from home screen)
+
+### Changed
+- `app/lesson/[lessonId].tsx` — Uses SM-2 grades (0-5) instead of binary correct/wrong for tense and verb tracking
+- `app/mode-a/exercise.tsx` — Uses SM-2 grades instead of old mastery store
+- `app/(tabs)/index.tsx` — Shows "Review" card when SM-2 items are due, uses SM-2 store for weak tenses
+- `app/(tabs)/progress.tsx` — Tense mastery scores computed from SM-2 ease factors instead of flat scores
+- `app/(tabs)/settings.tsx` — Reset clears SM-2 store instead of old tense-mastery + verb-repeat stores
+
+### Deleted
+- `src/stores/tense-mastery-store.ts` — Replaced by SM-2 store
+- `src/stores/verb-repeat-store.ts` — Replaced by SM-2 store
+
+### SM-2 Algorithm Details
+- Grade mapping: wrong=1, correct-with-accent-warning=3, correct=4
+- EF formula: EF' = max(1.3, EF + (0.1 - (5-q) * (0.08 + (5-q) * 0.02)))
+- Intervals: 1d → 6d → I(n) = I(n-1) * EF
+- Failed items (grade < 3) reset to interval=1, repetitions=0
+- Due items shown as review card on home screen
+
+---
+
+## 2026-04-18 — Phase 0: Gamification Teardown (COMPLETE)
+
+### Deleted
+- `src/stores/xp-store.ts` — XP system (totalXP, dailyGoal, weeklyHistory, streak freezes, levels)
+- `src/stores/achievements-store.ts` — 19 badges, 6 categories
+- `src/stores/daily-challenge-store.ts` — Daily challenge tracking
+- `src/components/animations/XPPopup.tsx`, `ComboCounter.tsx`, `ScoreCountUp.tsx` — Gamification animations
+- `src/components/mascot/Lingo.tsx` — Loro parrot mascot (8 emotions)
+- `src/components/home/DailyStatusBar.tsx` — Streak flame, XP ring, level badge
+- `app/daily-challenge.tsx`, `app/review.tsx`, `app/levelup-test.tsx` — Gamification routes
+
+### Changed
+- `src/stores/exercise-store.ts` — Removed combo and XP fields (currentCombo, bestCombo, sessionXP, addSessionXP)
+- `src/stores/progress-store.ts` — Removed XP store dependency from streak freeze logic
+- `src/components/animations/index.ts` — Only exports CorrectFlash and ShakeView
+- `src/components/exercise/FeedbackOverlay.tsx` — Removed XP/combo display, kept correct/incorrect feedback
+- `src/components/exercise/SessionComplete.tsx` — Removed medals/XP/mascot, shows accuracy % + stats
+- `app/lesson/[lessonId].tsx` — Removed XP calculation, achievement hooks, combo tracking
+- `app/(tabs)/index.tsx` — Removed Loro, DailyStatusBar, challenge card, review card, level-up test button, sequential unlock logic (all lessons now active)
+- `app/(tabs)/progress.tsx` — Removed XPLevelCard, WeeklyChart, AchievementsScroll, streak display
+- `app/(tabs)/settings.tsx` — Removed Daily Goal XP section and useXPStore import
+- `app/onboarding/language.tsx` — Removed Loro mascot, updated branding to LingoDrill
+- `app/onboarding/result.tsx` — Replaced Loro mascot with target emoji
+
+---
+
+## 2026-04-18 — Project Start
+
+### Added
+- **Git repository initialized** with initial commit (233 files, 74k lines)
+- Pivot from gamified Duolingo-style app to serious grammar drill tool for B1+ adults (8 phases, all completed)
+
+### Added (Monetization Strategy)
+- **Freemium model:** Spanisch A1-A2 gratis + voller Diagnosetest. B1+/weitere Sprachen = Premium.
+- **Pricing:** Single Language 14,99 EUR / Polyglot Lifetime 49,99 EUR. Keine Abos.
+- **Early Bird Launch:** 9,99 EUR (3 Monate), dann regulaer 14,99 EUR.
+- **Paywall design:** Transparent (Premium-Icons), kontextuell (nach Diagnose), keine Dark Patterns.
+- **Conversion mechanics:** Premium-Wochenende, Geschenk-Optionen, Bildungsrabatt, offene Roadmap.
+- **Launch-Plan:** Monat 1-6 nur Spanisch, Monat 6-12 Franzoesisch dazu, danach iterativ.
+
+### Changed
+- Updated CLAUDE.md, ARCHITECTURE.md, CONTENT.md with pivot context and planned changes
+
+---
 
 ## 2026-04-18 — Expand English Choice Exercises (6 files, 12 sets)
 

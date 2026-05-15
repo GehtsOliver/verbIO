@@ -6,6 +6,8 @@ import { typography } from '../../theme/typography';
 import { TextInput } from '../ui/TextInput';
 import { Button } from '../ui/Button';
 import { useTranslation } from 'react-i18next';
+import { useSettingsStore } from '../../stores/settings-store';
+import { TappableText } from './TappableText';
 
 interface Props {
   exercise: FillBlankExerciseType;
@@ -16,16 +18,31 @@ export function FillBlankExerciseView({ exercise, onSubmit }: Props) {
   const [answer, setAnswer] = useState('');
   const { colors } = useTheme();
   const { t } = useTranslation();
+  const practiceLanguage = useSettingsStore((s) => s.practiceLanguage);
+  const uiLanguage = useSettingsStore((s) => s.uiLanguage);
 
   const parts = exercise.sentence.split('______');
+  const sentenceStyle = [typography.h3, { color: colors.text, marginBottom: 24, textAlign: 'center' as const }];
 
   return (
     <View style={styles.container}>
-      <Text style={[typography.h3, { color: colors.text, marginBottom: 24, textAlign: 'center' }]}>
-        {parts[0]}
-        <Text style={{ color: colors.primary }}>___</Text>
-        {parts[1]}
-      </Text>
+      <View style={styles.sentenceRow}>
+        <TappableText
+          text={parts[0]}
+          sentence={exercise.sentence}
+          practiceLanguage={practiceLanguage}
+          uiLanguage={uiLanguage}
+          style={sentenceStyle}
+        />
+        <Text style={[typography.h3, { color: colors.primary }]}>___</Text>
+        <TappableText
+          text={parts[1] || ''}
+          sentence={exercise.sentence}
+          practiceLanguage={practiceLanguage}
+          uiLanguage={uiLanguage}
+          style={sentenceStyle}
+        />
+      </View>
       <TextInput
         value={answer}
         onChangeText={setAnswer}
@@ -47,5 +64,12 @@ const styles = StyleSheet.create({
   container: {
     alignItems: 'center',
     paddingHorizontal: 20,
+  },
+  sentenceRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    alignItems: 'baseline',
+    marginBottom: 0,
   },
 });

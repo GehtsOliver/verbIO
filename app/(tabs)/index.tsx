@@ -1,222 +1,434 @@
-import React, { useMemo } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, SafeAreaView } from 'react-native';
+import React, { useState, useMemo, useRef, useCallback, useEffect } from 'react';
+import { View, Text, TextInput, StyleSheet, SafeAreaView, TouchableOpacity, Platform } from 'react-native';
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withTiming,
+  withSpring,
+  withDelay,
+  withRepeat,
+  withSequence,
+  Easing,
+  interpolate,
+} from 'react-native-reanimated';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../src/theme';
 import { typography } from '../../src/theme/typography';
+import { LEVEL_COLORS } from '../../src/theme/colors';
 import { useSettingsStore } from '../../src/stores/settings-store';
 import { useLevelStore } from '../../src/stores/level-store';
-import { useLessonProgressStore } from '../../src/stores/lesson-progress-store';
+import { useSM2Store } from '../../src/stores/sm2-store';
+import { useVocabStore } from '../../src/stores/vocab-store';
+import { useDiagnosticStore } from '../../src/stores/diagnostic-store';
+import { buildGrammarTree } from '../../src/data/grammar-tree';
 import { getCurriculumForLanguage } from '../../src/data/curriculum';
-import { LevelHeader } from '../../src/components/lesson/LevelHeader';
-import { LessonCard } from '../../src/components/lesson/LessonCard';
-import { Ionicons } from '@expo/vector-icons';
-import { CEFRLevel, LessonDefinition } from '../../src/types';
-import { useTenseMasteryStore } from '../../src/stores/tense-mastery-store';
-import { Loro } from '../../src/components/mascot/Lingo';
-import { DailyStatusBar } from '../../src/components/home/DailyStatusBar';
-import { useDailyChallengeStore } from '../../src/stores/daily-challenge-store';
-import { useVerbRepeatStore } from '../../src/stores/verb-repeat-store';
+import { GrammarTreeView } from '../../src/components/grammar-tree/GrammarTreeView';
+import { CEFRFilterBar } from '../../src/components/grammar-tree/CEFRFilterBar';
+import { getRecommendedTopicTypes } from '../../src/engine/recommended-topics';
+import { CEFRLevel } from '../../src/types';
+import { LinearGradient } from 'expo-linear-gradient';
 
-const LEVELS_ORDER: CEFRLevel[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+import { Ionicons } from '@expo/vector-icons';
+
+const AnimatedTouchable = Animated.createAnimatedComponent(TouchableOpacity);
 
 export default function HomeScreen() {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const { t } = useTranslation();
   const router = useRouter();
   const practiceLanguage = useSettingsStore((s) => s.practiceLanguage);
   const uiLanguage = useSettingsStore((s) => s.uiLanguage);
+  const getDueCount = useSM2Store((s) => s.getDueCount);
+  const dueCount = getDueCount(practiceLanguage);
+  const vocabDueCount = useVocabStore((s) => s.getDueVocabCount)(practiceLanguage);
+  const diagnosticResult = useDiagnosticStore((s) => s.getLatestResult(practiceLanguage));
+
   const currentLevel = useLevelStore((s) => s.currentLevel);
-  const isLessonCompleted = useLessonProgressStore((s) => s.isLessonCompleted);
-  const getLessonProgress = useLessonProgressStore((s) => s.getLessonProgress);
-  const hasViewedExplanation = useLessonProgressStore((s) => s.hasViewedExplanation);
-  const getWeakTenses = useTenseMasteryStore((s) => s.getWeakTenses);
-  const isChallengeCompletedToday = useDailyChallengeStore((s) => s.isCompletedToday);
-  const getRepeatVerbs = useVerbRepeatStore((s) => s.getRepeatVerbs);
+  const cefrFilter = useSettingsStore((s) => s.cefrFilter);
+  const setCefrFilter = useSettingsStore((s) => s.setCefrFilter);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const searchRef = useRef<TextInput>(null);
 
-  const challengeDone = isChallengeCompletedToday();
-
-  // Count weak items for review card
-  const weakItemCount = useMemo(() => {
-    const weak = getWeakTenses(practiceLanguage, 10);
-    const repeatCount = weak.reduce((sum, w) => {
-      return sum + getRepeatVerbs(practiceLanguage, w.tense).length;
-    }, 0);
-    return weak.length + repeatCount;
-  }, [practiceLanguage, getWeakTenses, getRepeatVerbs]);
-
-  const weakTenses = useMemo(
-    () => getWeakTenses(practiceLanguage, 5),
-    [getWeakTenses, practiceLanguage]
-  );
-
-  // Lesson IDs that contain weak tenses — used for highlighting + sorting
-  const recommendedLessonIds = useMemo(() => {
-    if (weakTenses.length === 0) return new Set<string>();
-    const allLessons = getCurriculumForLanguage(practiceLanguage).flatMap((lv) => lv.lessons);
-    const ids = new Set<string>();
-    for (const { tense } of weakTenses) {
-      const lesson = allLessons.find((l) => l.tenses?.includes(tense));
-      if (lesson) ids.add(lesson.id);
-    }
-    return ids;
-  }, [weakTenses, practiceLanguage]);
-
-  const curriculum = useMemo(
-    () => getCurriculumForLanguage(practiceLanguage),
+  const tree = useMemo(
+    () => buildGrammarTree(practiceLanguage),
     [practiceLanguage]
   );
 
-  const currentLevelDef = curriculum.find((l) => l.level === currentLevel);
-  const currentLevelIdx = LEVELS_ORDER.indexOf(currentLevel);
+  const recommendedTopics = useMemo(() => {
+    if (!diagnosticResult) return undefined;
+    return getRecommendedTopicTypes(diagnosticResult, practiceLanguage);
+  }, [diagnosticResult, practiceLanguage]);
 
+  const hasRecommendations = recommendedTopics && recommendedTopics.size > 0;
 
+  const [retestDismissed, setRetestDismissed] = useState(false);
+  const daysSinceDiagnostic = useMemo(() => {
+    if (!diagnosticResult) return null;
+    const diff = Date.now() - new Date(diagnosticResult.completedAt).getTime();
+    return Math.floor(diff / (1000 * 60 * 60 * 24));
+  }, [diagnosticResult]);
+  const showRetestPrompt = !retestDismissed && daysSinceDiagnostic !== null && daysSinceDiagnostic >= 28;
 
-  const completedCount = useMemo(() => {
-    if (!currentLevelDef) return 0;
-    return currentLevelDef.lessons.filter((l) =>
-      isLessonCompleted(practiceLanguage, l.id)
-    ).length;
-  }, [currentLevelDef, practiceLanguage, isLessonCompleted]);
+  const displayLevel = diagnosticResult?.overallLevel ?? currentLevel;
+  const baseCefrLevel = displayLevel.replace('+', '') as CEFRLevel;
 
-  const getLessonStatus = (lesson: LessonDefinition, index: number, levelIdx: number): 'completed' | 'active' | 'locked' => {
-    if (isLessonCompleted(practiceLanguage, lesson.id)) return 'completed';
-    if (levelIdx > currentLevelIdx) return 'locked';
-    if (levelIdx < currentLevelIdx) return 'active';
-    // Current level: first uncompleted lesson is active, rest are locked
-    if (index === 0) return 'active';
-    const lessons = currentLevelDef?.lessons ?? [];
-    const prevLesson = lessons[index - 1];
-    if (prevLesson && isLessonCompleted(practiceLanguage, prevLesson.id)) return 'active';
-    return 'locked';
+  // --- Animations ---
+  const card1Enter = useSharedValue(0);
+  const card2Enter = useSharedValue(0);
+  const card3Enter = useSharedValue(0);
+  const shimmer = useSharedValue(0);
+  const duePulse = useSharedValue(1);
+  const vocabPulse = useSharedValue(1);
+
+  useEffect(() => {
+    card1Enter.value = withSpring(1, { damping: 14, stiffness: 120 });
+    card2Enter.value = withDelay(80, withSpring(1, { damping: 14, stiffness: 120 }));
+    card3Enter.value = withDelay(160, withSpring(1, { damping: 14, stiffness: 120 }));
+
+    shimmer.value = withRepeat(
+      withTiming(1, { duration: 3000, easing: Easing.inOut(Easing.ease) }),
+      -1,
+      true
+    );
+
+    if (dueCount > 0) {
+      duePulse.value = withRepeat(
+        withSequence(
+          withTiming(1.12, { duration: 800, easing: Easing.inOut(Easing.ease) }),
+          withTiming(1, { duration: 800, easing: Easing.inOut(Easing.ease) }),
+        ),
+        -1,
+        false
+      );
+    }
+    if (vocabDueCount > 0) {
+      vocabPulse.value = withRepeat(
+        withSequence(
+          withTiming(1.12, { duration: 800, easing: Easing.inOut(Easing.ease) }),
+          withTiming(1, { duration: 800, easing: Easing.inOut(Easing.ease) }),
+        ),
+        -1,
+        false
+      );
+    }
+  }, []);
+
+  const card1Style = useAnimatedStyle(() => ({
+    opacity: card1Enter.value,
+    transform: [
+      { translateY: interpolate(card1Enter.value, [0, 1], [20, 0]) },
+      { scale: interpolate(card1Enter.value, [0, 1], [0.95, 1]) },
+    ],
+  }));
+
+  const card2Style = useAnimatedStyle(() => ({
+    opacity: card2Enter.value,
+    transform: [
+      { translateY: interpolate(card2Enter.value, [0, 1], [20, 0]) },
+      { scale: interpolate(card2Enter.value, [0, 1], [0.95, 1]) },
+    ],
+  }));
+
+  const card3Style = useAnimatedStyle(() => ({
+    opacity: card3Enter.value,
+    transform: [
+      { translateY: interpolate(card3Enter.value, [0, 1], [20, 0]) },
+      { scale: interpolate(card3Enter.value, [0, 1], [0.95, 1]) },
+    ],
+  }));
+
+  const dueBadgeStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: duePulse.value }],
+  }));
+
+  const vocabBadgeStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: vocabPulse.value }],
+  }));
+
+  const shimmerStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(shimmer.value, [0, 0.5, 1], [0.6, 1, 0.6]),
+  }));
+
+  // --- Handlers ---
+  const handleDrill = (lessonIds: string[], topicLabel: string) => {
+    router.push({
+      pathname: '/drill/[topicId]',
+      params: {
+        topicId: lessonIds[0],
+        lessonIds: lessonIds.join(','),
+        label: topicLabel,
+      },
+    } as any);
   };
 
-  const handleLessonPress = (lessonId: string) => {
-    router.push(`/lesson/${lessonId}` as any);
+  const handleSprint = (lessonIds: string[], topicLabel: string) => {
+    router.push({
+      pathname: '/sprint/[topicId]',
+      params: {
+        topicId: lessonIds[0],
+        lessonIds: lessonIds.join(','),
+        label: topicLabel,
+      },
+    } as any);
   };
 
-  const handleNotesPress = (lessonId: string) => {
-    router.push(`/lesson/${lessonId}?showExplanation=true` as any);
+  const randomDrillLevel: CEFRLevel = useMemo(() => {
+    if (cefrFilter && cefrFilter !== 'recommended') return cefrFilter;
+    return baseCefrLevel;
+  }, [cefrFilter, baseCefrLevel]);
+
+  const handleRandomDrill = useCallback(() => {
+    const curriculum = getCurriculumForLanguage(practiceLanguage);
+    const allLessons = curriculum.flatMap((lv) => lv.lessons);
+    const levelLessons = allLessons.filter((l) => l.level === randomDrillLevel);
+    if (levelLessons.length === 0) return;
+
+    const shuffled = levelLessons.sort(() => Math.random() - 0.5);
+    const picked = shuffled.slice(0, 3);
+    const ids = picked.map((l) => l.id);
+
+    router.push({
+      pathname: '/drill/[topicId]',
+      params: {
+        topicId: 'random',
+        lessonIds: ids.join(','),
+        label: t('home.randomDrill') + ` (${randomDrillLevel})`,
+      },
+    } as any);
+  }, [randomDrillLevel, practiceLanguage, router, t]);
+
+  const handleToggleSearch = () => {
+    if (searchOpen) {
+      setSearchQuery('');
+      setSearchOpen(false);
+    } else {
+      setSearchOpen(true);
+      setTimeout(() => searchRef.current?.focus(), 100);
+    }
   };
+
+  const cardShadow = isDark ? styles.cardShadowDark : styles.cardShadowLight;
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={[styles.topBar, { backgroundColor: colors.card, borderColor: colors.border }]}>
-          <Loro size={48} emotion="neutral" />
-          <DailyStatusBar />
-        </View>
-
-        {/* Daily Challenge Card */}
-        {!challengeDone && (
-          <TouchableOpacity
-            style={[styles.challengeCard, { backgroundColor: colors.xpLight, borderColor: colors.xp }]}
-            onPress={() => router.push('/daily-challenge' as any)}
-            activeOpacity={0.8}
-          >
-            <View style={styles.challengeContent}>
-              <Text style={[typography.bodyBold, { color: colors.xp }]}>
-                {t('home.dailyChallenge', { defaultValue: 'Daily Challenge' })}
-              </Text>
-              <Text style={[typography.caption, { color: colors.textSecondary }]}>
-                {t('home.dailyChallengeDesc', { defaultValue: '5 questions — 2x XP' })}
-              </Text>
-            </View>
-            <Ionicons name="flash" size={24} color={colors.xp} />
-          </TouchableOpacity>
-        )}
-
-        {/* Review Card */}
-        {weakItemCount >= 5 && (
-          <TouchableOpacity
-            style={[styles.reviewCard, { backgroundColor: colors.warningLight, borderColor: colors.warning }]}
-            onPress={() => router.push('/review' as any)}
-            activeOpacity={0.8}
-          >
-            <View style={styles.challengeContent}>
-              <Text style={[typography.bodyBold, { color: colors.warning }]}>
-                {t('home.reviewMode', { defaultValue: 'Review' })}
-              </Text>
-              <Text style={[typography.caption, { color: colors.textSecondary }]}>
-                {t('home.reviewModeDesc', { count: weakItemCount, defaultValue: '{{count}} items to review' })}
-              </Text>
-            </View>
-            <Ionicons name="refresh" size={24} color={colors.warning} />
-          </TouchableOpacity>
-        )}
-
-        {currentLevelDef && (
-          <LevelHeader
-            level={currentLevel}
-            levelTitle={currentLevelDef.title[uiLanguage]}
-            completedLessons={completedCount}
-            totalLessons={currentLevelDef.lessons.length}
-          />
-        )}
-
-        {(() => {
-          const lessons = currentLevelDef?.lessons ?? [];
-          // Build display list: recommended first, then the rest in original order
-          const recommended = lessons.filter((l) => recommendedLessonIds.has(l.id));
-          const rest = lessons.filter((l) => !recommendedLessonIds.has(l.id));
-          const sorted = [...recommended, ...rest];
-
-          return sorted.map((lesson) => {
-            const originalIndex = lessons.indexOf(lesson);
-            const status = getLessonStatus(lesson, originalIndex, currentLevelIdx);
-            const progress = getLessonProgress(practiceLanguage, lesson.id);
-            const descLang = currentLevelIdx >= 2 ? practiceLanguage : uiLanguage;
-            const explanationViewed = hasViewedExplanation(practiceLanguage, lesson.id);
-            const isRec = recommendedLessonIds.has(lesson.id);
-
-            return (
-              <View key={lesson.id} style={styles.cardWrapper}>
-                <LessonCard
-                  order={lesson.order}
-                  title={lesson.title[practiceLanguage]}
-                  description={lesson.description[descLang]}
-                  status={status}
-                  bestAccuracy={progress?.bestAccuracy}
-                  hasExplanation={explanationViewed}
-                  isRecommended={isRec}
-                  onPress={() => handleLessonPress(lesson.id)}
-                  onNotesPress={() => handleNotesPress(lesson.id)}
-                />
-              </View>
-            );
-          });
-        })()}
-
-        {/* Level-up test button */}
-        {currentLevelIdx < LEVELS_ORDER.length - 1 ? (
-          <View style={styles.levelUpSection}>
-            <View style={[styles.divider, { backgroundColor: colors.border }]} />
-            <TouchableOpacity
-              style={[styles.levelUpButton, { backgroundColor: colors.primary }]}
-              onPress={() => router.push('/levelup-test' as any)}
-              activeOpacity={0.8}
+      {!searchOpen && (
+        <View style={styles.heroWrapper}>
+          <View style={styles.actionsRow}>
+            {/* Random Drill button */}
+            <AnimatedTouchable
+              style={[styles.actionBtn, cardShadow, card1Style]}
+              onPress={handleRandomDrill}
+              activeOpacity={0.85}
             >
-              <Ionicons name="arrow-up-circle" size={24} color="#fff" />
-              <View style={styles.levelUpTextContainer}>
-                <Text style={[typography.bodyBold, { color: '#fff' }]}>
-                  {t('home.levelUpButton', { level: LEVELS_ORDER[currentLevelIdx + 1] })}
+              <LinearGradient
+                colors={isDark ? ['#166534', '#14532D'] : ['#DCFCE7', '#BBF7D0']}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={styles.actionGradient}
+              >
+                <Animated.View style={[
+                  styles.iconCircle,
+                  { backgroundColor: colors.primary + '20' },
+                  shimmerStyle,
+                ]}>
+                  <Ionicons name="shuffle" size={20} color={colors.primary} />
+                </Animated.View>
+                <Text style={[styles.actionLabel, { color: isDark ? '#F0FDF4' : '#15803D' }]}>
+                  {t('home.randomDrill')}
                 </Text>
-                <Text style={[typography.caption, { color: 'rgba(255,255,255,0.8)' }]}>
-                  {t('home.levelUpDescription')}
+                <View style={[styles.levelChip, { backgroundColor: colors.primary + '18' }]}>
+                  <Text style={[styles.levelChipText, { color: colors.primary }]}>
+                    {randomDrillLevel}
+                  </Text>
+                </View>
+              </LinearGradient>
+            </AnimatedTouchable>
+
+            {/* Review button */}
+            <AnimatedTouchable
+              style={[styles.actionBtn, cardShadow, card2Style]}
+              onPress={() => router.push('/review' as any)}
+              activeOpacity={0.85}
+              disabled={dueCount === 0}
+            >
+              <LinearGradient
+                colors={
+                  dueCount > 0
+                    ? isDark ? ['#451A03', '#422006'] : ['#FEF3C7', '#FDE68A']
+                    : isDark ? ['#1F2937', '#1F2937'] : ['#F9FAFB', '#F3F4F6']
+                }
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={styles.actionGradient}
+              >
+                <View style={[
+                  styles.iconCircle,
+                  { backgroundColor: dueCount > 0 ? colors.warning + '20' : colors.textMuted + '15' },
+                ]}>
+                  <Ionicons
+                    name="school-outline"
+                    size={20}
+                    color={dueCount > 0 ? colors.warning : colors.textMuted}
+                  />
+                  {dueCount > 0 && (
+                    <Animated.View style={[
+                      styles.dueBadge,
+                      { backgroundColor: colors.warning },
+                      dueBadgeStyle,
+                    ]}>
+                      <Text style={styles.dueBadgeText}>
+                        {dueCount > 99 ? '99' : dueCount}
+                      </Text>
+                    </Animated.View>
+                  )}
+                </View>
+                <Text style={[
+                  styles.actionLabel,
+                  { color: dueCount > 0 ? (isDark ? '#FEF3C7' : '#92400E') : colors.textMuted },
+                ]}>
+                  {t('home.review')}
                 </Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color="rgba(255,255,255,0.8)" />
-            </TouchableOpacity>
+                <Text style={[
+                  styles.actionSub,
+                  { color: dueCount > 0 ? (isDark ? '#FBBF24' : '#B45309') : colors.textMuted },
+                ]}>
+                  {dueCount > 0
+                    ? t('home.dueCount', { count: dueCount })
+                    : t('home.reviewSub')}
+                </Text>
+              </LinearGradient>
+            </AnimatedTouchable>
+
+            {/* Vocab Review button */}
+            <AnimatedTouchable
+              style={[styles.actionBtn, cardShadow, card3Style]}
+              onPress={() => router.push('/vocab-review' as any)}
+              activeOpacity={0.85}
+              disabled={vocabDueCount === 0}
+            >
+              <LinearGradient
+                colors={
+                  vocabDueCount > 0
+                    ? isDark ? ['#1E1B4B', '#312E81'] : ['#EDE9FE', '#DDD6FE']
+                    : isDark ? ['#1F2937', '#1F2937'] : ['#F9FAFB', '#F3F4F6']
+                }
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={styles.actionGradient}
+              >
+                <View style={[
+                  styles.iconCircle,
+                  { backgroundColor: vocabDueCount > 0 ? '#8B5CF6' + '20' : colors.textMuted + '15' },
+                ]}>
+                  <Ionicons
+                    name="book-outline"
+                    size={20}
+                    color={vocabDueCount > 0 ? '#8B5CF6' : colors.textMuted}
+                  />
+                  {vocabDueCount > 0 && (
+                    <Animated.View style={[
+                      styles.dueBadge,
+                      { backgroundColor: '#8B5CF6' },
+                      vocabBadgeStyle,
+                    ]}>
+                      <Text style={styles.dueBadgeText}>
+                        {vocabDueCount > 99 ? '99' : vocabDueCount}
+                      </Text>
+                    </Animated.View>
+                  )}
+                </View>
+                <Text style={[
+                  styles.actionLabel,
+                  { color: vocabDueCount > 0 ? (isDark ? '#EDE9FE' : '#5B21B6') : colors.textMuted },
+                ]}>
+                  {t('home.vocabReview')}
+                </Text>
+                <Text style={[
+                  styles.actionSub,
+                  { color: vocabDueCount > 0 ? (isDark ? '#A78BFA' : '#7C3AED') : colors.textMuted },
+                ]}>
+                  {vocabDueCount > 0
+                    ? t('home.dueCount', { count: vocabDueCount })
+                    : t('home.vocabReviewSub')}
+                </Text>
+              </LinearGradient>
+            </AnimatedTouchable>
           </View>
-        ) : (
-          <View style={styles.levelUpSection}>
-            <View style={[styles.divider, { backgroundColor: colors.border }]} />
-            <Text style={[typography.body, { color: colors.textMuted, textAlign: 'center', marginTop: 16 }]}>
-              {t('home.maxLevelReached')}
-            </Text>
+        </View>
+      )}
+
+      {showRetestPrompt && !searchOpen && (
+        <View style={styles.retestWrapper}>
+          <View style={[styles.retestCard, { backgroundColor: colors.primaryLight, borderColor: colors.primary + '30' }]}>
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.retestTitle, { color: colors.primary }]}>
+                {t('retestPrompt.title')}
+              </Text>
+              <Text style={[styles.retestMessage, { color: colors.textSecondary }]}>
+                {t('retestPrompt.message', { days: daysSinceDiagnostic })}
+              </Text>
+            </View>
+            <View style={styles.retestActions}>
+              <TouchableOpacity
+                style={[styles.retestBtn, { backgroundColor: colors.primary }]}
+                onPress={() => router.push('/diagnostic/intro' as any)}
+                activeOpacity={0.8}
+              >
+                <Ionicons name="pulse" size={14} color="#fff" />
+                <Text style={styles.retestBtnText}>{t('retestPrompt.action')}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity onPress={() => setRetestDismissed(true)} hitSlop={8}>
+                <Text style={[styles.retestDismiss, { color: colors.textMuted }]}>
+                  {t('retestPrompt.dismiss')}
+                </Text>
+              </TouchableOpacity>
+            </View>
           </View>
-        )}
-      </ScrollView>
+        </View>
+      )}
+
+      <CEFRFilterBar
+        selected={cefrFilter}
+        onSelect={setCefrFilter}
+        searchActive={searchOpen}
+        onSearchToggle={handleToggleSearch}
+        showRecommended={!!hasRecommendations}
+      />
+
+      {searchOpen && (
+        <View style={styles.searchWrapper}>
+          <View style={[styles.searchBar, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            <Ionicons name="search" size={18} color={colors.textMuted} style={styles.searchIcon} />
+            <TextInput
+              ref={searchRef}
+              style={[styles.searchInput, { color: colors.text }]}
+              placeholder={t('home.searchPlaceholder', { defaultValue: 'Search topics...' })}
+              placeholderTextColor={colors.textMuted}
+              value={searchQuery}
+              onChangeText={setSearchQuery}
+              autoCorrect={false}
+              returnKeyType="search"
+            />
+            {searchQuery.length > 0 && (
+              <TouchableOpacity onPress={() => setSearchQuery('')} hitSlop={8}>
+                <Ionicons name="close-circle" size={18} color={colors.textMuted} />
+              </TouchableOpacity>
+            )}
+          </View>
+        </View>
+      )}
+
+      <GrammarTreeView
+        tree={tree}
+        uiLanguage={uiLanguage}
+        cefrFilter={searchOpen ? null : cefrFilter}
+        searchQuery={searchQuery}
+        onDrill={handleDrill}
+        onSprint={handleSprint}
+        recommendedTopics={recommendedTopics}
+      />
     </SafeAreaView>
   );
 }
@@ -225,60 +437,165 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  topBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: 12,
+  heroWrapper: {
+    maxWidth: 640,
+    width: '100%',
+    alignSelf: 'center',
     paddingHorizontal: 16,
-    borderRadius: 16,
-    borderWidth: 1,
-    marginBottom: 14,
+    paddingTop: 10,
+    paddingBottom: 2,
   },
-  content: {
-    paddingHorizontal: 24,
-    paddingTop: 16,
-    paddingBottom: 40,
-  },
-  challengeCard: {
+  actionsRow: {
     flexDirection: 'row',
-    alignItems: 'center',
-    padding: 14,
-    borderRadius: 14,
-    borderWidth: 1,
-    marginBottom: 12,
-  },
-  reviewCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 14,
-    borderRadius: 14,
-    borderWidth: 1,
-    marginBottom: 12,
-  },
-  challengeContent: {
-    flex: 1,
-    gap: 2,
-  },
-  cardWrapper: {
-    marginBottom: 10,
-  },
-  levelUpSection: {
-    marginTop: 8,
-  },
-  divider: {
-    height: 1,
-    marginHorizontal: 20,
-  },
-  levelUpButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderRadius: 14,
-    padding: 16,
-    marginTop: 16,
     gap: 12,
   },
-  levelUpTextContainer: {
+  actionBtn: {
     flex: 1,
+    borderRadius: 16,
+    overflow: 'hidden',
+  },
+  actionGradient: {
+    alignItems: 'center',
+    paddingVertical: 18,
+    paddingHorizontal: 12,
+    borderRadius: 16,
+  },
+  iconCircle: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 10,
+  },
+  actionLabel: {
+    fontSize: 14,
+    fontWeight: '700',
+    letterSpacing: -0.2,
+  },
+  actionSub: {
+    fontSize: 12,
+    fontWeight: '500',
+    marginTop: 3,
+  },
+  levelChip: {
+    marginTop: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 8,
+  },
+  levelChipText: {
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  dueBadge: {
+    position: 'absolute',
+    top: -2,
+    right: -6,
+    minWidth: 20,
+    height: 20,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 5,
+  },
+  dueBadgeText: {
+    fontSize: 10,
+    fontWeight: '800',
+    color: '#FFFFFF',
+  },
+  cardShadowLight: {
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.1,
+        shadowRadius: 12,
+      },
+      android: {
+        elevation: 6,
+      },
+    }),
+  },
+  cardShadowDark: {
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.35,
+        shadowRadius: 12,
+      },
+      android: {
+        elevation: 8,
+      },
+    }),
+  },
+  retestWrapper: {
+    maxWidth: 640,
+    width: '100%',
+    alignSelf: 'center',
+    paddingHorizontal: 16,
+    paddingBottom: 4,
+  },
+  retestCard: {
+    flexDirection: 'row',
+    borderRadius: 14,
+    borderWidth: 1,
+    padding: 14,
+    alignItems: 'center',
+    gap: 12,
+  },
+  retestTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    marginBottom: 2,
+  },
+  retestMessage: {
+    fontSize: 12,
+    lineHeight: 16,
+  },
+  retestActions: {
+    alignItems: 'center',
+    gap: 6,
+  },
+  retestBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 10,
+    gap: 4,
+  },
+  retestBtnText: {
+    color: '#fff',
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  retestDismiss: {
+    fontSize: 11,
+    fontWeight: '500',
+  },
+  searchWrapper: {
+    maxWidth: 640,
+    width: '100%',
+    alignSelf: 'center',
+    paddingHorizontal: 16,
+    paddingBottom: 6,
+  },
+  searchBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 12,
+    borderWidth: 1,
+    paddingHorizontal: 12,
+    height: 44,
+  },
+  searchIcon: {
+    marginRight: 8,
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: 15,
+    paddingVertical: 0,
   },
 });

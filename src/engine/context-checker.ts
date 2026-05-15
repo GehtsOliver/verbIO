@@ -48,7 +48,7 @@ export function checkContextAnswer(
       userAnswer: userInput.trim(),
       correctAnswer: gap.correctForm,
       correctTense: gap.correctTense,
-      explanation: gap.explanation.en, // will be overridden by UI based on uiLang
+      explanation: gap.explanation.en ?? '',
     };
   }
 
@@ -67,7 +67,7 @@ export function checkContextAnswer(
         userAnswer: userInput.trim(),
         correctAnswer: gap.correctForm,
         correctTense: gap.correctTense,
-        explanation: gap.explanation.en,
+        explanation: gap.explanation.en ?? '',
       };
     }
 
@@ -83,7 +83,7 @@ export function checkContextAnswer(
           userAnswer: userInput.trim(),
           correctAnswer: gap.correctForm,
           correctTense: gap.correctTense,
-          explanation: gap.explanation.en,
+          explanation: gap.explanation.en ?? '',
         };
       }
     }
@@ -98,6 +98,6 @@ export function checkContextAnswer(
     userAnswer: userInput.trim(),
     correctAnswer: gap.correctForm,
     correctTense: gap.correctTense,
-    explanation: gap.explanation.en,
+    explanation: gap.explanation.en ?? '',
   };
 }

@@ -4,7 +4,7 @@ export const spanishPronouns = ['yo', 'tú', 'él/ella', 'nosotros', 'vosotros',
 export const spanishImperativePronouns = ['tú', 'usted', 'nosotros', 'vosotros', 'ustedes'];
 export const frenchPronouns = ['je', 'tu', 'il/elle', 'nous', 'vous', 'ils/elles'];
 export const frenchImperativePronouns = ['tu', 'nous', 'vous'];
-export const germanPronouns = ['ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie/Sie'];
+export const germanPronouns = ['ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie'];
 export const germanImperativePronouns = ['du', 'ihr', 'Sie'];
 export const englishPronouns = ['I', 'you', 'he/she', 'we', 'they'];
 export const englishImperativePronouns = ['you'];
@@ -64,7 +64,9 @@ export const tensesByLanguage: Record<PracticeLanguage, TenseDefinition[]> = {
     { id: 'present_perfect_en', label: { en: 'Present Perfect', es: 'Presente Perfecto', fr: 'Present Perfect', de: 'Present Perfect' }, pronouns: englishPronouns },
     { id: 'present_perfect_continuous_en', label: { en: 'Present Perfect Continuous', es: 'Presente Perfecto Continuo', fr: 'Present Perfect continu', de: 'Present Perfect Continuous' }, pronouns: englishPronouns },
     { id: 'past_perfect_en', label: { en: 'Past Perfect', es: 'Pasado Perfecto', fr: 'Past Perfect', de: 'Past Perfect' }, pronouns: englishPronouns },
+    { id: 'past_perfect_continuous_en', label: { en: 'Past Perfect Continuous', es: 'Pasado Perfecto Continuo', fr: 'Past Perfect Continuous', de: 'Past Perfect Continuous' }, pronouns: englishPronouns },
     { id: 'future_will', label: { en: 'Future (will)', es: 'Futuro (will)', fr: 'Futur (will)', de: 'Future (will)' }, pronouns: englishPronouns },
+    { id: 'future_continuous_en', label: { en: 'Future Continuous', es: 'Futuro Continuo', fr: 'Future Continuous', de: 'Future Continuous' }, pronouns: englishPronouns },
     { id: 'future_going_to', label: { en: 'Future (going to)', es: 'Futuro (going to)', fr: 'Futur (going to)', de: 'Future (going to)' }, pronouns: englishPronouns },
     { id: 'future_perfect_en', label: { en: 'Future Perfect', es: 'Futuro Perfecto', fr: 'Futur parfait', de: 'Future Perfect' }, pronouns: englishPronouns },
     { id: 'conditional_en', label: { en: 'Conditional (would)', es: 'Condicional (would)', fr: 'Conditionnel (would)', de: 'Conditional (would)' }, pronouns: englishPronouns },

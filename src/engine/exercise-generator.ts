@@ -6,8 +6,6 @@ import {
   UILanguage,
   Verb,
   ConjugationExercise,
-  FillBlankExercise,
-  TranslationExercise,
   TenseRecognitionExercise,
 } from '../types';
 import { getVerbsForLanguage } from '../data/verbs';
@@ -20,7 +18,7 @@ function nextId(): string {
 }
 
 function getExerciseTypes(selectedTenseCount: number): ExerciseType[] {
-  const types: ExerciseType[] = ['conjugation', 'fill_blank', 'translation'];
+  const types: ExerciseType[] = ['conjugation'];
   if (selectedTenseCount >= 3) {
     types.push('tense_recognition');
   }
@@ -55,51 +53,6 @@ function buildConjugationExercise(
   };
 }
 
-function buildFillBlankExercise(
-  verb: Verb,
-  tense: Tense,
-  practiceLang: PracticeLanguage,
-  tenseName: string
-): FillBlankExercise | null {
-  const result = getRandomPronoun(verb, tense);
-  if (!result) return null;
-
-  return {
-    id: nextId(),
-    type: 'fill_blank',
-    tense,
-    verb: verb.infinitive,
-    correctAnswer: result.form,
-    explanation: `${verb.infinitive} (${tenseName}): ${result.pronoun} → ${result.form}`,
-    sentence: `______ (${verb.infinitive})`,
-    pronoun: result.pronoun,
-    inputMode: 'free_text',
-  };
-}
-
-function buildTranslationExercise(
-  verb: Verb,
-  tense: Tense,
-  uiLang: UILanguage,
-  tenseName: string
-): TranslationExercise | null {
-  const result = getRandomPronoun(verb, tense);
-  if (!result) return null;
-
-  const translation = verb.translation[uiLang] || verb.translation.en;
-  const verbDisplay = uiLang === 'en' ? translation.replace(/^to /, '') : translation;
-
-  return {
-    id: nextId(),
-    type: 'translation',
-    tense,
-    verb: verb.infinitive,
-    correctAnswer: result.form,
-    explanation: `${verb.infinitive} (${tenseName}): ${result.pronoun} → ${result.form}`,
-    sourceSentence: verbDisplay,
-    pronoun: result.pronoun,
-  };
-}
 
 const tenseRecognitionTemplates: Record<UILanguage, (form: string, verb: string, tense: string) => string> = {
   en: (form, verb, tense) => `"${form}" is ${verb} conjugated in ${tense}`,
@@ -143,7 +96,7 @@ export function generateExercises(
   selectedTenses: Tense[],
   count: number = 10,
   verbFilter?: { infinitives?: string[]; irregularOnly?: boolean },
-  repeatVerbs?: string[]
+  repeatVerbs?: string[],
 ): Exercise[] {
   let verbs = getVerbsForLanguage(practiceLang);
   if (verbFilter?.infinitives) {
@@ -189,12 +142,6 @@ export function generateExercises(
       case 'conjugation':
         exercise = buildConjugationExercise(verb, tense, uiLang, tenseName);
         break;
-      case 'fill_blank':
-        exercise = buildFillBlankExercise(verb, tense, practiceLang, tenseName);
-        break;
-      case 'translation':
-        exercise = buildTranslationExercise(verb, tense, uiLang, tenseName);
-        break;
       case 'tense_recognition':
         exercise = buildTenseRecognitionExercise(verb, tense, practiceLang, tenseName, uiLang);
         break;
@@ -206,5 +153,34 @@ export function generateExercises(
     }
   }
 
-  return shuffle(exercises);
+  return spreadExercises(exercises);
+}
+
+function spreadExercises(exercises: Exercise[]): Exercise[] {
+  if (exercises.length <= 2) return shuffle(exercises);
+
+  const byTense = new Map<string | undefined, Exercise[]>();
+  for (const ex of shuffle(exercises)) {
+    const key = ex.tense ?? '__none__';
+    if (!byTense.has(key)) byTense.set(key, []);
+    byTense.get(key)!.push(ex);
+  }
+
+  const buckets = [...byTense.values()].sort((a, b) => b.length - a.length);
+  const result: Exercise[] = [];
+
+  while (buckets.some((b) => b.length > 0)) {
+    buckets.sort((a, b) => b.length - a.length);
+    for (const bucket of buckets) {
+      if (bucket.length === 0) continue;
+      const lastTense = result.length > 0 ? result[result.length - 1].tense : undefined;
+      if (bucket[0].tense === lastTense && buckets.some((b) => b.length > 0 && b[0].tense !== lastTense)) {
+        continue;
+      }
+      result.push(bucket.shift()!);
+      break;
+    }
+  }
+
+  return result;
 }

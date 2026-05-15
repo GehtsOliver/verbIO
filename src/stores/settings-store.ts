@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform, NativeModules } from 'react-native';
-import { UILanguage, PracticeLanguage } from '../types';
+import { UILanguage, PracticeLanguage, CEFRLevel } from '../types';
 import i18n from '../i18n';
 
 type OnboardingStep = 'language' | 'self-assessment' | 'placement-test' | 'result' | 'done';
@@ -28,6 +28,9 @@ function getDeviceLanguage(): UILanguage {
 }
 
 type ExerciseCount = 10 | 20;
+type VerbExerciseCount = 10 | 20 | 30;
+
+type AccentMode = 'strict' | 'loose';
 
 interface SettingsState {
   onboarded: boolean;
@@ -35,13 +38,19 @@ interface SettingsState {
   uiLanguage: UILanguage;
   practiceLanguage: PracticeLanguage;
   exerciseCount: ExerciseCount;
+  verbExerciseCount: VerbExerciseCount;
   soundEnabled: boolean;
+  accentMode: AccentMode;
+  cefrFilter: CEFRLevel | 'recommended' | null;
   setOnboarded: (value: boolean) => void;
   setOnboardingStep: (step: OnboardingStep) => void;
   setUILanguage: (lang: UILanguage) => void;
   setPracticeLanguage: (lang: PracticeLanguage) => void;
   setExerciseCount: (count: ExerciseCount) => void;
+  setVerbExerciseCount: (count: VerbExerciseCount) => void;
   setSoundEnabled: (enabled: boolean) => void;
+  setAccentMode: (mode: AccentMode) => void;
+  setCefrFilter: (level: CEFRLevel | 'recommended' | null) => void;
 }
 
 const detectedLang = getDeviceLanguage();
@@ -54,7 +63,10 @@ export const useSettingsStore = create<SettingsState>()(
       uiLanguage: detectedLang,
       practiceLanguage: 'es',
       exerciseCount: 10,
+      verbExerciseCount: 20,
       soundEnabled: true,
+      accentMode: 'loose',
+      cefrFilter: null,
       setOnboarded: (value) => set({ onboarded: value }),
       setOnboardingStep: (step) => set({ onboardingStep: step }),
       setUILanguage: (lang) => {
@@ -63,7 +75,10 @@ export const useSettingsStore = create<SettingsState>()(
       },
       setPracticeLanguage: (lang) => set({ practiceLanguage: lang }),
       setExerciseCount: (count) => set({ exerciseCount: count }),
+      setVerbExerciseCount: (count) => set({ verbExerciseCount: count }),
       setSoundEnabled: (enabled) => set({ soundEnabled: enabled }),
+      setAccentMode: (mode) => set({ accentMode: mode }),
+      setCefrFilter: (level) => set({ cefrFilter: level }),
     }),
     {
       name: 'lingodrill-settings',

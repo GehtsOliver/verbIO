@@ -2,6 +2,7 @@ import React from 'react';
 import {
   TouchableOpacity,
   Text,
+  View,
   StyleSheet,
   ViewStyle,
   TextStyle,
@@ -16,6 +17,7 @@ interface ButtonProps {
   variant?: 'primary' | 'secondary' | 'outline';
   disabled?: boolean;
   loading?: boolean;
+  icon?: React.ReactNode;
   style?: ViewStyle;
 }
 
@@ -25,6 +27,7 @@ export function Button({
   variant = 'primary',
   disabled = false,
   loading = false,
+  icon,
   style,
 }: ButtonProps) {
   const { colors } = useTheme();
@@ -66,6 +69,11 @@ export function Button({
     >
       {loading ? (
         <ActivityIndicator color={variant === 'primary' ? '#FFFFFF' : colors.primary} />
+      ) : icon ? (
+        <View style={styles.iconRow}>
+          {icon}
+          <Text style={[textStyles, { marginLeft: 8 }]}>{title}</Text>
+        </View>
       ) : (
         <Text style={textStyles}>{title}</Text>
       )}
@@ -81,5 +89,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     minHeight: 52,
+  },
+  iconRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
 });

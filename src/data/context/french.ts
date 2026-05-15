@@ -63,7 +63,7 @@ export const frenchContextSentences: ContextSentence[] = [
       {
         infinitive: 'préparer',
         correctTense: 'plus_que_parfait',
-        correctForm: 'avaient déjà préparé',
+        correctForm: 'avaient préparé',
         pronoun: 'ils',
         explanation: {
           en: 'Action completed before another past action ("already") → Plus-que-parfait',
@@ -452,7 +452,7 @@ export const frenchContextSentences: ContextSentence[] = [
       {
         infinitive: 'finir',
         correctTense: 'plus_que_parfait',
-        correctForm: 'avions déjà fini',
+        correctForm: 'avions fini',
         pronoun: 'nous',
         explanation: {
           en: 'Action completed before another past event ("already") → Plus-que-parfait',
@@ -2979,7 +2979,7 @@ export const frenchContextSentences: ContextSentence[] = [
       {
         infinitive: 'arriver',
         correctTense: 'conditionnel_passe',
-        correctForm: 'serais pas arrivé',
+        correctForm: 'serais arrivé',
         pronoun: 'je',
         explanation: {
           en: 'Hypothetical past ("si + plus-que-parfait" → conditionnel passé)',
@@ -3059,7 +3059,7 @@ export const frenchContextSentences: ContextSentence[] = [
       {
         infinitive: 'perdre',
         correctTense: 'conditionnel_passe',
-        correctForm: 'aurait pas perdu',
+        correctForm: 'aurait perdu',
         pronoun: 'elle',
         explanation: {
           en: 'Hypothetical past ("si + plus-que-parfait" → conditionnel passé)',
@@ -3123,7 +3123,7 @@ export const frenchContextSentences: ContextSentence[] = [
       {
         infinitive: 'voir',
         correctTense: 'conditionnel_passe',
-        correctForm: 'aurais plus vu',
+        correctForm: 'aurais vu',
         pronoun: 'je',
         explanation: {
           en: 'Hypothetical past consequence → Conditionnel passé',
@@ -3243,7 +3243,7 @@ export const frenchContextSentences: ContextSentence[] = [
       {
         infinitive: 'faire',
         correctTense: 'conditionnel_passe',
-        correctForm: 'auriez pas fait',
+        correctForm: 'auriez fait',
         pronoun: 'vous',
         explanation: {
           en: 'Hypothetical past ("si + plus-que-parfait" → conditionnel passé)',
@@ -3418,7 +3418,7 @@ export const frenchContextSentences: ContextSentence[] = [
   },
   {
     id: 'fr-conditional-026',
-    template: 'Si il faisait beau, on {0} pique-niquer au parc.',
+    template: 'S\'il faisait beau, on {0} pique-niquer au parc.',
     gaps: [
       {
         infinitive: 'aller',
@@ -3438,7 +3438,7 @@ export const frenchContextSentences: ContextSentence[] = [
   },
   {
     id: 'fr-conditional-027',
-    template: 'Si il avait neigé, les routes {0} dangereuses.',
+    template: 'S\'il avait neigé, les routes {0} dangereuses.',
     gaps: [
       {
         infinitive: 'devenir',

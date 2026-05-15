@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, Modal, Alert, Platform } from 'react-native';
+import { View, Text, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, Modal, Alert } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useRouter } from 'expo-router';
 import { useTheme } from '../../src/theme';
@@ -8,11 +8,14 @@ import { useSettingsStore } from '../../src/stores/settings-store';
 import { useLevelStore } from '../../src/stores/level-store';
 import { useLessonProgressStore } from '../../src/stores/lesson-progress-store';
 import { useProgressStore } from '../../src/stores/progress-store';
-import { useTenseMasteryStore } from '../../src/stores/tense-mastery-store';
-import { useVerbRepeatStore } from '../../src/stores/verb-repeat-store';
-import { useXPStore } from '../../src/stores/xp-store';
+import { useSM2Store } from '../../src/stores/sm2-store';
+import { useErrorLogStore } from '../../src/stores/error-log-store';
 import { Ionicons } from '@expo/vector-icons';
-import { UILanguage, PracticeLanguage, CEFRLevel } from '../../src/types';
+import { UILanguage, PracticeLanguage } from '../../src/types';
+import { exportDataAsCsv } from '../../src/utils/export-csv';
+import { useDiagnosticStore } from '../../src/stores/diagnostic-store';
+import { useProblemVerbsStore } from '../../src/stores/problem-verbs-store';
+import { FlagIcon } from '../../src/components/ui/FlagIcon';
 
 const UI_LANGUAGES: { id: UILanguage; label: string }[] = [
   { id: 'en', label: 'English' },
@@ -21,21 +24,12 @@ const UI_LANGUAGES: { id: UILanguage; label: string }[] = [
   { id: 'de', label: 'Deutsch' },
 ];
 
-const PRACTICE_LANGUAGES: { id: PracticeLanguage; flag: string; label: string }[] = [
-  { id: 'es', flag: '🇪🇸', label: 'Español' },
-  { id: 'fr', flag: '🇫🇷', label: 'Français' },
-  { id: 'de', flag: '🇩🇪', label: 'Deutsch' },
-  { id: 'en', flag: '🇬🇧', label: 'English' },
+const PRACTICE_LANGUAGES: { id: PracticeLanguage; label: string }[] = [
+  { id: 'es', label: 'Español' },
+  { id: 'fr', label: 'Français' },
+  { id: 'de', label: 'Deutsch' },
+  { id: 'en', label: 'English' },
 ];
-
-const LEVEL_NAMES: Record<CEFRLevel, string> = {
-  A1: 'Beginner',
-  A2: 'Elementary',
-  B1: 'Intermediate',
-  B2: 'Upper Intermediate',
-  C1: 'Advanced',
-  C2: 'Mastery',
-};
 
 export default function SettingsScreen() {
   const { colors } = useTheme();
@@ -43,21 +37,26 @@ export default function SettingsScreen() {
   const uiLanguage = useSettingsStore((s) => s.uiLanguage);
   const practiceLanguage = useSettingsStore((s) => s.practiceLanguage);
   const setUILanguage = useSettingsStore((s) => s.setUILanguage);
-  const currentLevel = useLevelStore((s) => s.currentLevel);
+  const setPracticeLanguage = useSettingsStore((s) => s.setPracticeLanguage);
   const router = useRouter();
   const resetLessonProgress = useLessonProgressStore((s) => s.resetLanguageProgress);
   const resetLegacyProgress = useProgressStore((s) => s.resetProgress);
-  const resetTenseMastery = useTenseMasteryStore((s) => s.resetLanguage);
-  const resetVerbRepeat = useVerbRepeatStore((s) => s.resetLanguage);
+  const resetSM2 = useSM2Store((s) => s.resetLanguage);
+  const resetErrorLog = useErrorLogStore((s) => s.resetLanguage);
+  const resetDiagnostic = useDiagnosticStore((s) => s.resetLanguage);
+  const resetProblemVerbs = useProblemVerbsStore((s) => s.resetLanguage);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [practiceDropdownOpen, setPracticeDropdownOpen] = useState(false);
   const [resetConfirmVisible, setResetConfirmVisible] = useState(false);
 
   const exerciseCount = useSettingsStore((s) => s.exerciseCount);
   const setExerciseCount = useSettingsStore((s) => s.setExerciseCount);
+  const verbExerciseCount = useSettingsStore((s) => s.verbExerciseCount);
+  const setVerbExerciseCount = useSettingsStore((s) => s.setVerbExerciseCount);
   const soundEnabled = useSettingsStore((s) => s.soundEnabled);
   const setSoundEnabled = useSettingsStore((s) => s.setSoundEnabled);
-  const dailyGoal = useXPStore((s) => s.dailyGoal);
-  const setDailyGoal = useXPStore((s) => s.setDailyGoal);
+  const accentMode = useSettingsStore((s) => s.accentMode);
+  const setAccentMode = useSettingsStore((s) => s.setAccentMode);
   const selectedLang = UI_LANGUAGES.find((l) => l.id === uiLanguage);
 
   const handleSelect = (id: UILanguage) => {
@@ -65,12 +64,21 @@ export default function SettingsScreen() {
     setDropdownOpen(false);
   };
 
+  const handleExport = async () => {
+    try {
+      await exportDataAsCsv(practiceLanguage);
+    } catch (e) {
+      Alert.alert('Export', t('common.exportFailed'));
+    }
+  };
+
   const handleReset = () => {
-    // Reset all stores
     resetLessonProgress(practiceLanguage);
     resetLegacyProgress(practiceLanguage);
-    resetTenseMastery(practiceLanguage);
-    resetVerbRepeat(practiceLanguage);
+    resetSM2(practiceLanguage);
+    resetErrorLog(practiceLanguage);
+    resetDiagnostic(practiceLanguage);
+    resetProblemVerbs(practiceLanguage);
     useLevelStore.setState({
       currentLevel: 'A1',
       selfAssessedLevel: null,
@@ -88,25 +96,6 @@ export default function SettingsScreen() {
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        {/* Level Info */}
-        <View style={styles.section}>
-          <Text style={[typography.captionBold, { color: colors.textMuted, marginBottom: 8, textTransform: 'uppercase', letterSpacing: 1 }]}>
-            {t('settings.level')}
-          </Text>
-          <View style={[styles.infoCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
-            <View style={[styles.levelBadge, { backgroundColor: colors.primaryLight }]}>
-              <Text style={[styles.levelText, { color: colors.primary }]}>{currentLevel}</Text>
-            </View>
-            <View style={styles.infoText}>
-              <Text style={[typography.bodyBold, { color: colors.text }]}>{LEVEL_NAMES[currentLevel]}</Text>
-              <Text style={[typography.caption, { color: colors.textSecondary }]}>
-                {PRACTICE_LANGUAGES.find((l) => l.id === practiceLanguage)?.flag}{' '}
-                {PRACTICE_LANGUAGES.find((l) => l.id === practiceLanguage)?.label}
-              </Text>
-            </View>
-          </View>
-        </View>
-
         {/* Display Language Dropdown */}
         <View style={styles.section}>
           <Text style={[typography.captionBold, { color: colors.textMuted, marginBottom: 8, textTransform: 'uppercase', letterSpacing: 1 }]}>
@@ -117,7 +106,30 @@ export default function SettingsScreen() {
             onPress={() => setDropdownOpen(true)}
             activeOpacity={0.7}
           >
-            <Text style={[typography.body, { color: colors.text }]}>{selectedLang?.label}</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              {selectedLang && <FlagIcon code={selectedLang.id} size={22} />}
+              <Text style={[typography.body, { color: colors.text }]}>{selectedLang?.label}</Text>
+            </View>
+            <Ionicons name="chevron-down" size={20} color={colors.textSecondary} />
+          </TouchableOpacity>
+        </View>
+
+        {/* Practice Language Dropdown */}
+        <View style={styles.section}>
+          <Text style={[typography.captionBold, { color: colors.textMuted, marginBottom: 8, textTransform: 'uppercase', letterSpacing: 1 }]}>
+            {t('settings.practiceLanguage', { defaultValue: 'Practice Language' })}
+          </Text>
+          <TouchableOpacity
+            style={[styles.dropdown, { backgroundColor: colors.card, borderColor: colors.border }]}
+            onPress={() => setPracticeDropdownOpen(true)}
+            activeOpacity={0.7}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <FlagIcon code={practiceLanguage} size={22} />
+              <Text style={[typography.body, { color: colors.text }]}>
+                {PRACTICE_LANGUAGES.find((l) => l.id === practiceLanguage)?.label}
+              </Text>
+            </View>
             <Ionicons name="chevron-down" size={20} color={colors.textSecondary} />
           </TouchableOpacity>
         </View>
@@ -154,32 +166,32 @@ export default function SettingsScreen() {
           </View>
         </View>
 
-        {/* Daily Goal */}
+        {/* Verb Exercise Count */}
         <View style={styles.section}>
           <Text style={[typography.captionBold, { color: colors.textMuted, marginBottom: 8, textTransform: 'uppercase', letterSpacing: 1 }]}>
-            {t('settings.dailyGoal', { defaultValue: 'Daily Goal (XP)' })}
+            {t('settings.verbExerciseCount')}
           </Text>
           <View style={styles.toggleRow}>
-            {([50, 100, 150, 200] as const).map((goal) => (
+            {([10, 20, 30] as const).map((count) => (
               <TouchableOpacity
-                key={goal}
+                key={count}
                 style={[
                   styles.toggleOption,
                   {
-                    backgroundColor: dailyGoal === goal ? colors.xp : colors.card,
-                    borderColor: dailyGoal === goal ? colors.xp : colors.border,
+                    backgroundColor: verbExerciseCount === count ? colors.primary : colors.card,
+                    borderColor: verbExerciseCount === count ? colors.primary : colors.border,
                   },
                 ]}
-                onPress={() => setDailyGoal(goal)}
+                onPress={() => setVerbExerciseCount(count)}
                 activeOpacity={0.7}
               >
                 <Text
                   style={[
                     typography.bodyBold,
-                    { color: dailyGoal === goal ? '#000' : colors.text },
+                    { color: verbExerciseCount === count ? '#fff' : colors.text },
                   ]}
                 >
-                  {goal}
+                  {count}
                 </Text>
               </TouchableOpacity>
             ))}
@@ -208,6 +220,61 @@ export default function SettingsScreen() {
               }
             </Text>
             <View style={[styles.toggleDot, { backgroundColor: soundEnabled ? colors.success : colors.textMuted }]} />
+          </TouchableOpacity>
+        </View>
+
+        {/* Accent Strictness */}
+        <View style={styles.section}>
+          <Text style={[typography.captionBold, { color: colors.textMuted, marginBottom: 8, textTransform: 'uppercase', letterSpacing: 1 }]}>
+            {t('settings.accentMode', { defaultValue: 'Accent Strictness' })}
+          </Text>
+          <View style={styles.toggleRow}>
+            {(['loose', 'strict'] as const).map((mode) => (
+              <TouchableOpacity
+                key={mode}
+                style={[
+                  styles.toggleOption,
+                  {
+                    backgroundColor: accentMode === mode ? colors.primary : colors.card,
+                    borderColor: accentMode === mode ? colors.primary : colors.border,
+                  },
+                ]}
+                onPress={() => setAccentMode(mode)}
+                activeOpacity={0.7}
+              >
+                <Text
+                  style={[
+                    typography.bodyBold,
+                    { color: accentMode === mode ? '#fff' : colors.text },
+                  ]}
+                >
+                  {mode === 'loose'
+                    ? t('settings.accentLoose', { defaultValue: 'Tolerant' })
+                    : t('settings.accentStrict', { defaultValue: 'Strict' })
+                  }
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+          <Text style={[typography.caption, { color: colors.textSecondary, marginTop: 6 }]}>
+            {accentMode === 'strict'
+              ? t('settings.accentStrictDesc', { defaultValue: 'Accents must be correct' })
+              : t('settings.accentLooseDesc', { defaultValue: 'Accepts answers without accents (with warning)' })
+            }
+          </Text>
+        </View>
+
+        {/* Export */}
+        <View style={styles.section}>
+          <TouchableOpacity
+            style={[styles.exportButton, { backgroundColor: colors.card, borderColor: colors.border }]}
+            onPress={handleExport}
+            activeOpacity={0.7}
+          >
+            <Ionicons name="download-outline" size={20} color={colors.primary} />
+            <Text style={[typography.bodyBold, { color: colors.primary, marginLeft: 8 }]}>
+              {t('settings.exportData', { defaultValue: 'Export Data (CSV)' })}
+            </Text>
           </TouchableOpacity>
         </View>
 
@@ -256,7 +323,7 @@ export default function SettingsScreen() {
         </View>
       </Modal>
 
-      {/* Dropdown Modal */}
+      {/* UI Language Dropdown Modal */}
       <Modal visible={dropdownOpen} transparent animationType="fade" onRequestClose={() => setDropdownOpen(false)}>
         <TouchableOpacity style={styles.modalOverlay} activeOpacity={1} onPress={() => setDropdownOpen(false)}>
           <View style={[styles.modalContent, { backgroundColor: colors.card, borderColor: colors.border }]}>
@@ -270,8 +337,41 @@ export default function SettingsScreen() {
                 onPress={() => handleSelect(lang.id)}
                 activeOpacity={0.7}
               >
-                <Text style={[typography.body, { color: colors.text }]}>{lang.label}</Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                  <FlagIcon code={lang.id} size={22} />
+                  <Text style={[typography.body, { color: colors.text }]}>{lang.label}</Text>
+                </View>
                 {uiLanguage === lang.id && (
+                  <Ionicons name="checkmark" size={20} color={colors.primary} />
+                )}
+              </TouchableOpacity>
+            ))}
+          </View>
+        </TouchableOpacity>
+      </Modal>
+
+      {/* Practice Language Dropdown Modal */}
+      <Modal visible={practiceDropdownOpen} transparent animationType="fade" onRequestClose={() => setPracticeDropdownOpen(false)}>
+        <TouchableOpacity style={styles.modalOverlay} activeOpacity={1} onPress={() => setPracticeDropdownOpen(false)}>
+          <View style={[styles.modalContent, { backgroundColor: colors.card, borderColor: colors.border }]}>
+            {PRACTICE_LANGUAGES.map((lang, index) => (
+              <TouchableOpacity
+                key={lang.id}
+                style={[
+                  styles.modalRow,
+                  index < PRACTICE_LANGUAGES.length - 1 && { borderBottomWidth: 1, borderBottomColor: colors.border },
+                ]}
+                onPress={() => {
+                  setPracticeLanguage(lang.id);
+                  setPracticeDropdownOpen(false);
+                }}
+                activeOpacity={0.7}
+              >
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                  <FlagIcon code={lang.id as any} size={22} />
+                  <Text style={[typography.body, { color: colors.text }]}>{lang.label}</Text>
+                </View>
+                {practiceLanguage === lang.id && (
                   <Ionicons name="checkmark" size={20} color={colors.primary} />
                 )}
               </TouchableOpacity>
@@ -289,28 +389,6 @@ const styles = StyleSheet.create({
   section: {
     paddingHorizontal: 24,
     marginTop: 24,
-  },
-  infoCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderRadius: 14,
-    padding: 16,
-    borderWidth: 1,
-  },
-  levelBadge: {
-    width: 48,
-    height: 48,
-    borderRadius: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 14,
-  },
-  levelText: {
-    fontSize: 20,
-    fontWeight: '800',
-  },
-  infoText: {
-    flex: 1,
   },
   dropdown: {
     flexDirection: 'row',
@@ -345,6 +423,14 @@ const styles = StyleSheet.create({
     width: 10,
     height: 10,
     borderRadius: 5,
+  },
+  exportButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 14,
+    borderWidth: 1,
+    paddingVertical: 14,
   },
   resetButton: {
     flexDirection: 'row',

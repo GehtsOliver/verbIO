@@ -1,0 +1,155 @@
+import { GrammarTemplateSet } from '../../../engine/grammar-template-engine';
+
+const ARTIKEL_NOM = ['der', 'die', 'das'];
+const ARTIKEL_AKK = ['den', 'die', 'das'];
+const ARTIKEL_DAT = ['dem', 'der', 'dem'];
+
+function genusIndex(g: string): number {
+  return g === 'm' ? 0 : g === 'f' ? 1 : 2;
+}
+
+export const artikelTemplates: GrammarTemplateSet = {
+  topicType: 'artikel_de',
+  templates: [
+    {
+      sentenceTemplate: '___ {word} ist sehr schön.',
+      options: ['Der', 'Die', 'Das'],
+      getCorrectIndex: (w) => genusIndex(w.meta.genus),
+      getExplanation: (w) => ({
+        en: `"${w.word}" is ${w.meta.genus === 'm' ? 'masculine' : w.meta.genus === 'f' ? 'feminine' : 'neuter'}: ${ARTIKEL_NOM[genusIndex(w.meta.genus)]} ${w.word}.`,
+        de: `"${w.word}" ist ${w.meta.genus === 'm' ? 'maskulin' : w.meta.genus === 'f' ? 'feminin' : 'neutral'}: ${ARTIKEL_NOM[genusIndex(w.meta.genus)]} ${w.word}.`,
+        es: `"${w.word}" es ${w.meta.genus === 'm' ? 'masculino' : w.meta.genus === 'f' ? 'femenino' : 'neutro'}: ${ARTIKEL_NOM[genusIndex(w.meta.genus)]} ${w.word}.`,
+        fr: `"${w.word}" est ${w.meta.genus === 'm' ? 'masculin' : w.meta.genus === 'f' ? 'féminin' : 'neutre'} : ${ARTIKEL_NOM[genusIndex(w.meta.genus)]} ${w.word}.`,
+      }),
+    },
+    {
+      sentenceTemplate: 'Wo ist ___ {word}?',
+      options: ['der', 'die', 'das'],
+      getCorrectIndex: (w) => genusIndex(w.meta.genus),
+      getExplanation: (w) => ({
+        en: `Nominative: ${ARTIKEL_NOM[genusIndex(w.meta.genus)]} ${w.word}.`,
+        de: `Nominativ: ${ARTIKEL_NOM[genusIndex(w.meta.genus)]} ${w.word}.`,
+        es: `Nominativo: ${ARTIKEL_NOM[genusIndex(w.meta.genus)]} ${w.word}.`,
+        fr: `Nominatif : ${ARTIKEL_NOM[genusIndex(w.meta.genus)]} ${w.word}.`,
+      }),
+    },
+    {
+      sentenceTemplate: 'Ich sehe ___ {word}.',
+      options: ['den', 'die', 'das'],
+      getCorrectIndex: (w) => genusIndex(w.meta.genus),
+      getExplanation: (w) => ({
+        en: `Accusative: ${ARTIKEL_AKK[genusIndex(w.meta.genus)]} ${w.word}.`,
+        de: `Akkusativ: ${ARTIKEL_AKK[genusIndex(w.meta.genus)]} ${w.word}.`,
+        es: `Acusativo: ${ARTIKEL_AKK[genusIndex(w.meta.genus)]} ${w.word}.`,
+        fr: `Accusatif : ${ARTIKEL_AKK[genusIndex(w.meta.genus)]} ${w.word}.`,
+      }),
+    },
+    {
+      sentenceTemplate: 'Ich gebe ___ {word} etwas.',
+      options: ['dem', 'der', 'dem'],
+      getCorrectIndex: (w) => genusIndex(w.meta.genus),
+      getExplanation: (w) => ({
+        en: `Dative: ${ARTIKEL_DAT[genusIndex(w.meta.genus)]} ${w.word}.`,
+        de: `Dativ: ${ARTIKEL_DAT[genusIndex(w.meta.genus)]} ${w.word}.`,
+        es: `Dativo: ${ARTIKEL_DAT[genusIndex(w.meta.genus)]} ${w.word}.`,
+        fr: `Datif : ${ARTIKEL_DAT[genusIndex(w.meta.genus)]} ${w.word}.`,
+      }),
+    },
+    {
+      sentenceTemplate: 'Hast du ___ {word} gesehen?',
+      options: ['den', 'die', 'das'],
+      getCorrectIndex: (w) => genusIndex(w.meta.genus),
+      getExplanation: (w) => ({
+        en: `Accusative after "sehen": ${ARTIKEL_AKK[genusIndex(w.meta.genus)]} ${w.word}.`,
+        de: `Akkusativ nach "sehen": ${ARTIKEL_AKK[genusIndex(w.meta.genus)]} ${w.word}.`,
+        es: `Acusativo tras "sehen": ${ARTIKEL_AKK[genusIndex(w.meta.genus)]} ${w.word}.`,
+        fr: `Accusatif après "sehen" : ${ARTIKEL_AKK[genusIndex(w.meta.genus)]} ${w.word}.`,
+      }),
+    },
+    {
+      sentenceTemplate: '___ {word} gehört mir.',
+      options: ['Der', 'Die', 'Das'],
+      getCorrectIndex: (w) => genusIndex(w.meta.genus),
+      getExplanation: (w) => ({
+        en: `Nominative (subject): ${ARTIKEL_NOM[genusIndex(w.meta.genus)]} ${w.word}.`,
+        de: `Nominativ (Subjekt): ${ARTIKEL_NOM[genusIndex(w.meta.genus)]} ${w.word}.`,
+        es: `Nominativo (sujeto): ${ARTIKEL_NOM[genusIndex(w.meta.genus)]} ${w.word}.`,
+        fr: `Nominatif (sujet) : ${ARTIKEL_NOM[genusIndex(w.meta.genus)]} ${w.word}.`,
+      }),
+    },
+    {
+      sentenceTemplate: 'Er hilft ___ {word}.',
+      options: ['dem', 'der', 'dem'],
+      getCorrectIndex: (w) => genusIndex(w.meta.genus),
+      getExplanation: (w) => ({
+        en: `"helfen" requires dative: ${ARTIKEL_DAT[genusIndex(w.meta.genus)]} ${w.word}.`,
+        de: `"helfen" verlangt Dativ: ${ARTIKEL_DAT[genusIndex(w.meta.genus)]} ${w.word}.`,
+        es: `"helfen" rige dativo: ${ARTIKEL_DAT[genusIndex(w.meta.genus)]} ${w.word}.`,
+        fr: `"helfen" régit le datif : ${ARTIKEL_DAT[genusIndex(w.meta.genus)]} ${w.word}.`,
+      }),
+    },
+    {
+      sentenceTemplate: 'Kennst du ___ {word}?',
+      options: ['den', 'die', 'das'],
+      getCorrectIndex: (w) => genusIndex(w.meta.genus),
+      getExplanation: (w) => ({
+        en: `Accusative after "kennen": ${ARTIKEL_AKK[genusIndex(w.meta.genus)]} ${w.word}.`,
+        de: `Akkusativ nach "kennen": ${ARTIKEL_AKK[genusIndex(w.meta.genus)]} ${w.word}.`,
+        es: `Acusativo tras "kennen": ${ARTIKEL_AKK[genusIndex(w.meta.genus)]} ${w.word}.`,
+        fr: `Accusatif après "kennen" : ${ARTIKEL_AKK[genusIndex(w.meta.genus)]} ${w.word}.`,
+      }),
+    },
+  ],
+  words: [
+    { word: 'Hund', meta: { genus: 'm' } },
+    { word: 'Katze', meta: { genus: 'f' } },
+    { word: 'Kind', meta: { genus: 'n' } },
+    { word: 'Mann', meta: { genus: 'm' } },
+    { word: 'Frau', meta: { genus: 'f' } },
+    { word: 'Buch', meta: { genus: 'n' } },
+    { word: 'Tisch', meta: { genus: 'm' } },
+    { word: 'Lampe', meta: { genus: 'f' } },
+    { word: 'Fenster', meta: { genus: 'n' } },
+    { word: 'Stuhl', meta: { genus: 'm' } },
+    { word: 'Tür', meta: { genus: 'f' } },
+    { word: 'Auto', meta: { genus: 'n' } },
+    { word: 'Baum', meta: { genus: 'm' } },
+    { word: 'Blume', meta: { genus: 'f' } },
+    { word: 'Haus', meta: { genus: 'n' } },
+    { word: 'Lehrer', meta: { genus: 'm' } },
+    { word: 'Schule', meta: { genus: 'f' } },
+    { word: 'Mädchen', meta: { genus: 'n' } },
+    { word: 'Arzt', meta: { genus: 'm' } },
+    { word: 'Stadt', meta: { genus: 'f' } },
+    { word: 'Telefon', meta: { genus: 'n' } },
+    { word: 'Bruder', meta: { genus: 'm' } },
+    { word: 'Schwester', meta: { genus: 'f' } },
+    { word: 'Geld', meta: { genus: 'n' } },
+    { word: 'Zug', meta: { genus: 'm' } },
+    { word: 'Straße', meta: { genus: 'f' } },
+    { word: 'Bild', meta: { genus: 'n' } },
+    { word: 'Freund', meta: { genus: 'm' } },
+    { word: 'Küche', meta: { genus: 'f' } },
+    { word: 'Zimmer', meta: { genus: 'n' } },
+    { word: 'Berg', meta: { genus: 'm' } },
+    { word: 'Kirche', meta: { genus: 'f' } },
+    { word: 'Bett', meta: { genus: 'n' } },
+    { word: 'Schlüssel', meta: { genus: 'm' } },
+    { word: 'Tasche', meta: { genus: 'f' } },
+    { word: 'Radio', meta: { genus: 'n' } },
+    { word: 'Garten', meta: { genus: 'm' } },
+    { word: 'Zeitung', meta: { genus: 'f' } },
+    { word: 'Hemd', meta: { genus: 'n' } },
+    { word: 'Vogel', meta: { genus: 'm' } },
+    { word: 'Uhr', meta: { genus: 'f' } },
+    { word: 'Kleid', meta: { genus: 'n' } },
+    { word: 'Schuh', meta: { genus: 'm' } },
+    { word: 'Brille', meta: { genus: 'f' } },
+    { word: 'Handy', meta: { genus: 'n' } },
+    { word: 'Computer', meta: { genus: 'm' } },
+    { word: 'Musik', meta: { genus: 'f' } },
+    { word: 'Fahrrad', meta: { genus: 'n' } },
+    { word: 'Kuchen', meta: { genus: 'm' } },
+    { word: 'Suppe', meta: { genus: 'f' } },
+  ],
+};
