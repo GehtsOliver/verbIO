@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-05-15 — Add German Komparativ & Superlativ Lesson
+
+### Added
+- **komparativ-superlativ.ts**: New choice exercise set with 30 items covering comparative and superlative forms (umlaut rules, irregular forms gut/viel/gern/nah, je...desto, attributive comparatives, am+sten predicative superlative, intensifiers viel/etwas)
+- **german.ts (curriculum)**: New lesson `de_b1_10` — Komparativ & Superlativ (B1, topicType `komparativ_superlativ`)
+- **german.ts (grammar)**: Grammar explanation for `de_b1_10` with rule + 3 examples in all 4 UI languages
+- **curriculum.ts (types)**: Added `komparativ_superlativ` to `GrammarTopicType` union
+- German lessons: 43 → 44, German choice items: ~690 → ~720
+
 ## 2026-04-18 — Expand English Choice Exercises (6 files, 12 sets)
 
 ### Changed

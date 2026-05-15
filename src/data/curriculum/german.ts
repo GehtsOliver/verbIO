@@ -607,6 +607,27 @@ export const germanCurriculum: LevelDefinition[] = [
         choiceDataId: 'adjektivdeklination_b1',
         exerciseCount: 12,
       },
+      {
+        id: 'de_b1_10',
+        level: 'B1',
+        order: 10,
+        topicType: 'komparativ_superlativ',
+        title: {
+          en: 'Comparative & Superlative',
+          es: 'Comparativo y superlativo',
+          fr: 'Comparatif et superlatif',
+          de: 'Komparativ & Superlativ',
+        },
+        description: {
+          en: 'Practice comparative and superlative forms of adjectives and adverbs.',
+          es: 'Practica las formas comparativas y superlativas de adjetivos y adverbios.',
+          fr: 'Entrainez-vous aux formes comparatives et superlatives des adjectifs et adverbes.',
+          de: 'Übe die Komparativ- und Superlativformen von Adjektiven und Adverbien.',
+        },
+        exerciseTypes: ['choice'],
+        choiceDataId: 'komparativ_superlativ_b1',
+        exerciseCount: 12,
+      },
     ],
   },
 

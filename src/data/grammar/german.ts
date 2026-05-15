@@ -517,6 +517,29 @@ export const germanGrammarExplanations: Record<string, GrammarExplanation> = {
     ],
   },
 
+  de_b1_10: {
+    rule: {
+      en: 'Comparative: adjective + -er (schnell → schneller). Superlative: am + adjective + -sten (am schnellsten) or der/die/das + adjective + -ste (der schnellste). Short adjectives with a/o/u often get an umlaut: alt → älter, groß → größer. Irregular: gut → besser → am besten, viel → mehr → am meisten, gern → lieber → am liebsten.',
+      es: 'Comparativo: adjetivo + -er (schnell → schneller). Superlativo: am + adjetivo + -sten o der/die/das + adjetivo + -ste. Los adjetivos cortos con a/o/u suelen llevar dieresis. Irregulares: gut → besser → am besten, viel → mehr → am meisten.',
+      fr: 'Comparatif : adjectif + -er (schnell → schneller). Superlatif : am + adjectif + -sten ou der/die/das + adjectif + -ste. Les adjectifs courts avec a/o/u prennent souvent un trema. Irreguliers : gut → besser → am besten, viel → mehr → am meisten.',
+      de: 'Komparativ: Adjektiv + -er (schnell → schneller). Superlativ: am + Adjektiv + -sten (am schnellsten) oder der/die/das + Adjektiv + -ste (der schnellste). Kurze Adjektive mit a/o/u bekommen oft Umlaut: alt → älter, groß → größer. Unregelmäßig: gut → besser → am besten, viel → mehr → am meisten, gern → lieber → am liebsten.',
+    },
+    examples: [
+      {
+        sentence: 'Mein Bruder ist älter als ich, aber meine Schwester ist am ältesten.',
+        translation: { en: 'My brother is older than me, but my sister is the oldest.', es: 'Mi hermano es mayor que yo, pero mi hermana es la mayor.', fr: 'Mon frere est plus age que moi, mais ma soeur est la plus agee.', de: 'Mein Bruder ist älter als ich, aber meine Schwester ist am ältesten.' },
+      },
+      {
+        sentence: 'Dieses Restaurant ist besser als das andere.',
+        translation: { en: 'This restaurant is better than the other one.', es: 'Este restaurante es mejor que el otro.', fr: 'Ce restaurant est meilleur que l\'autre.', de: 'Dieses Restaurant ist besser als das andere.' },
+      },
+      {
+        sentence: 'Je mehr man übt, desto besser wird man.',
+        translation: { en: 'The more you practice, the better you get.', es: 'Cuanto mas practicas, mejor te vuelves.', fr: 'Plus on s\'entraine, mieux on devient.', de: 'Je mehr man übt, desto besser wird man.' },
+      },
+    ],
+  },
+
   // ─── B2 ───────────────────────────────────────────────────────────────
 
   de_b2_01: {

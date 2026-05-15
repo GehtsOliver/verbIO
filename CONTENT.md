@@ -26,13 +26,13 @@ Curriculum data lives in `src/data/curriculum/{spanish,french,german,english}.ts
 | C1 | 5 | Advanced subjunctive, concordance advanced, gerondif advanced, discourse indirect |
 | C2 | 7 | Discourse indirect advanced, formal register, advanced subjunctive triggers, mastery review |
 
-### German Lessons (43 total across 6 CEFR levels)
+### German Lessons (44 total across 6 CEFR levels)
 
 | Level | Lessons | Focus |
 |-------|---------|-------|
 | A1 | 8 | Prasens, SEIN/HABEN basics, Artikel, basic conjugation |
 | A2 | 8 | Past tenses (Prateritum, Perfekt), Dativ/Akkusativ, trennbare Verben |
-| B1 | 8 | Plusquamperfekt, Konjunktiv II, Relativsatze, Passiv, Konjunktionen |
+| B1 | 10 | Plusquamperfekt, Konjunktiv II, Relativsatze, Passiv, Konjunktionen, Komparativ/Superlativ |
 | B2 | 7 | Advanced Passiv, Prapositionen, indirekte Rede, Nominalisierung |
 | C1 | 5 | Advanced Konjunktiv, Prapositionen advanced, Nominalisierung advanced |
 | C2 | 7 | Indirekte Rede advanced, Konjunktionen advanced, Nominalisierung C2, mastery review |
@@ -66,7 +66,7 @@ On first visit to a lesson, the explanation is shown before exercises. After vie
 
 **Spanish:** 43 grammar explanations (one per lesson), covering all levels A1-C2.
 **French:** 43 grammar explanations (one per lesson), covering all levels A1-C2, in `src/data/grammar/french.ts`.
-**German:** 43 grammar explanations (one per lesson), covering all levels A1-C2, in `src/data/grammar/german.ts`.
+**German:** 44 grammar explanations (one per lesson), covering all levels A1-C2, in `src/data/grammar/german.ts`.
 **English:** 43 grammar explanations (one per lesson), covering all levels A1-C2, in `src/data/grammar/english.ts`.
 
 ### Lesson Unlocking
@@ -138,7 +138,7 @@ Each item has: sentence with `___` blank, 2-3 options, correct index, and explan
 | discours-indirect.ts | Reported speech | C1, C2 | 30 |
 | registre-formel.ts | Formal register | C2 | 30 |
 
-### German Topics (14 files, 28 sets, ~690 items)
+### German Topics (15 files, 29 sets, ~720 items)
 
 | File | Topic | Levels | Items |
 |------|-------|--------|-------|
@@ -156,6 +156,7 @@ Each item has: sentence with `___` blank, 2-3 options, correct index, and explan
 | indirekte-rede.ts | Indirect speech (Konjunktiv I) | B2, C2 | 60 |
 | nominalisierung.ts | Nominalization | B2, C2 | 60 |
 | konjunktionen.ts | Conjunctions | B1, C2 | 60 |
+| komparativ-superlativ.ts | Comparative & Superlative | B1 | 30 |
 
 ### English Topics (19 files, ~34 sets, ~810 items)
 

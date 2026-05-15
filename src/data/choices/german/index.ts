@@ -13,6 +13,7 @@ import { nominalisierungSets } from './nominalisierung';
 import { konjunktionenSets } from './konjunktionen';
 import { nichtKeinSets } from './nicht-kein';
 import { adjektivdeklinationSets } from './adjektivdeklination';
+import { komparativSuperlativSets } from './komparativ-superlativ';
 
 const allSets: ChoiceExerciseSet[] = [
   ...seinHabenSets,
@@ -29,6 +30,7 @@ const allSets: ChoiceExerciseSet[] = [
   ...konjunktionenSets,
   ...nichtKeinSets,
   ...adjektivdeklinationSets,
+  ...komparativSuperlativSets,
 ];
 
 const choiceExerciseMap = new Map<string, ChoiceExerciseSet>(

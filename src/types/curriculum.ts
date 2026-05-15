@@ -53,6 +53,7 @@ export type GrammarTopicType =
   | 'konjunktionen'
   | 'nicht_kein'
   | 'adjektivdeklination'
+  | 'komparativ_superlativ'
   // English
   | 'articles_en'
   | 'present_simple_continuous'
