@@ -22,6 +22,9 @@ export type GrammarTopicType =
   | 'registro'
   | 'gustar_verbos'
   | 'conectores_es'
+  | 'pasiva_es'
+  | 'relativos_es'
+  | 'modales_es'
   // French
   | 'etre_avoir'
   | 'articles_fr'
@@ -38,6 +41,10 @@ export type GrammarTopicType =
   | 'concordance_temps'
   | 'partitifs'
   | 'pronoms_relatifs_fr'
+  | 'passif_fr'
+  | 'conditionnels_fr'
+  | 'modaux_fr'
+  | 'connecteurs_fr'
   // German
   | 'sein_haben'
   | 'artikel_de'
@@ -53,6 +60,9 @@ export type GrammarTopicType =
   | 'konjunktionen'
   | 'nicht_kein'
   | 'adjektivdeklination'
+  | 'infinitivkonstruktionen'
+  | 'konditional_typen'
+  | 'modalverben_de'
   // English
   | 'articles_en'
   | 'present_simple_continuous'
@@ -72,7 +82,8 @@ export type GrammarTopicType =
   | 'word_order_en'
   | 'formal_register_en'
   | 'used_to_en'
-  | 'causative_en';
+  | 'causative_en'
+  | 'connectors_en';
 
 export type LessonExerciseType =
   | 'conjugation'

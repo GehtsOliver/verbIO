@@ -4,47 +4,47 @@
 
 Curriculum data lives in `src/data/curriculum/{spanish,french,german,english}.ts` (with index in `src/data/curriculum/index.ts`).
 
-### Spanish Lessons (43 total across 6 CEFR levels)
+### Spanish Lessons (46 total across 6 CEFR levels)
 
 | Level | Lessons | Focus |
 |-------|---------|-------|
 | A1 | 8 | Presente, SER/ESTAR basics, articles, basic conjugation |
 | A2 | 8 | Past tenses (Indefinido, Imperfecto), POR/PARA, direct pronouns, comparisons |
-| B1 | 8 | Perfecto/Pluscuamperfecto, Subjuntivo Presente, indirect pronouns, advanced SER/ESTAR and POR/PARA |
+| B1 | 11 | Perfecto/Pluscuamperfecto, Subjuntivo Presente, indirect pronouns, advanced SER/ESTAR and POR/PARA, passive voice, relative pronouns, modal verbs |
 | B2 | 7 | Subjuntivo Imperfecto, Condicional, gerundio/infinitivo, prepositions, subjuntivo vs indicativo |
 | C1 | 5 | Advanced subjuntivo triggers, complex tense contrasts, nuanced grammar |
 | C2 | 7 | Verbal periphrases, uses of SE, mixed conditionals, reported speech, formal register |
 
-### French Lessons (43 total across 6 CEFR levels)
+### French Lessons (47 total across 6 CEFR levels)
 
 | Level | Lessons | Focus |
 |-------|---------|-------|
 | A1 | 8 | Present, ETRE/AVOIR basics, articles, basic conjugation |
 | A2 | 8 | Past tenses (Passe compose, Imparfait), pronouns COD/COI, Y/EN, comparisons |
-| B1 | 8 | Plus-que-parfait, Subjonctif present, prepositions, advanced ETRE/AVOIR and articles |
-| B2 | 7 | Subjonctif vs indicatif, gerondif/infinitif, concordance des temps, passe compose vs imparfait advanced |
+| B1 | 11 | Plus-que-parfait, Subjonctif present, prepositions, advanced ETRE/AVOIR and articles, passive voice, modal verbs |
+| B2 | 9 | Subjonctif vs indicatif, gerondif/infinitif, concordance des temps, passe compose vs imparfait advanced, conditional types, discourse connectors |
 | C1 | 5 | Advanced subjunctive, concordance advanced, gerondif advanced, discourse indirect |
 | C2 | 7 | Discourse indirect advanced, formal register, advanced subjunctive triggers, mastery review |
 
-### German Lessons (43 total across 6 CEFR levels)
+### German Lessons (46 total across 6 CEFR levels)
 
 | Level | Lessons | Focus |
 |-------|---------|-------|
 | A1 | 8 | Prasens, SEIN/HABEN basics, Artikel, basic conjugation |
-| A2 | 8 | Past tenses (Prateritum, Perfekt), Dativ/Akkusativ, trennbare Verben |
-| B1 | 8 | Plusquamperfekt, Konjunktiv II, Relativsatze, Passiv, Konjunktionen |
-| B2 | 7 | Advanced Passiv, Prapositionen, indirekte Rede, Nominalisierung |
+| A2 | 9 | Past tenses (Prateritum, Perfekt), Dativ/Akkusativ, trennbare Verben, Modalverben |
+| B1 | 10 | Plusquamperfekt, Konjunktiv II, Relativsatze, Passiv, Konjunktionen, Infinitivkonstruktionen |
+| B2 | 8 | Advanced Passiv, Prapositionen, indirekte Rede, Nominalisierung, Konditionaltypen |
 | C1 | 5 | Advanced Konjunktiv, Prapositionen advanced, Nominalisierung advanced |
 | C2 | 7 | Indirekte Rede advanced, Konjunktionen advanced, Nominalisierung C2, mastery review |
 
-### English Lessons (43 total across 6 CEFR levels)
+### English Lessons (44 total across 6 CEFR levels)
 
 | Level | Lessons | Focus |
 |-------|---------|-------|
 | A1 | 8 | Present Simple, TO BE/HAVE, articles, Present Continuous, countable/uncountable |
 | A2 | 8 | Past Simple/Continuous, comparatives, prepositions, going to/will |
 | B1 | 8 | Present Perfect, conditionals, modals, passive, relative clauses, gerund/infinitive |
-| B2 | 7 | Past Perfect, reported speech, phrasal verbs, advanced passive/prepositions |
+| B2 | 8 | Past Perfect, reported speech, phrasal verbs, advanced passive/prepositions, discourse connectors |
 | C1 | 5 | Future Perfect, advanced modals, phrasal verbs advanced, word order/inversion |
 | C2 | 7 | Formal register, advanced reported speech/conditionals/word order, mastery review |
 
@@ -64,10 +64,10 @@ Each lesson has a `GrammarExplanation` with:
 
 On first visit to a lesson, the explanation is shown before exercises. After viewing, a note icon appears on the LessonCard to re-read it.
 
-**Spanish:** 43 grammar explanations (one per lesson), covering all levels A1-C2.
-**French:** 43 grammar explanations (one per lesson), covering all levels A1-C2, in `src/data/grammar/french.ts`.
-**German:** 43 grammar explanations (one per lesson), covering all levels A1-C2, in `src/data/grammar/german.ts`.
-**English:** 43 grammar explanations (one per lesson), covering all levels A1-C2, in `src/data/grammar/english.ts`.
+**Spanish:** 46 grammar explanations (one per lesson), covering all levels A1-C2.
+**French:** 47 grammar explanations (one per lesson), covering all levels A1-C2, in `src/data/grammar/french.ts`.
+**German:** 46 grammar explanations (one per lesson), covering all levels A1-C2, in `src/data/grammar/german.ts`.
+**English:** 44 grammar explanations (one per lesson), covering all levels A1-C2, in `src/data/grammar/english.ts`.
 
 ### Lesson Unlocking
 Lessons unlock sequentially within each level. A lesson must be completed before the next one becomes available.
@@ -90,7 +90,7 @@ Placement test data lives in `src/data/placement/{spanish,french,german,english}
 
 Choice exercise data lives in `src/data/choices/{spanish,french,german,english}/` (each with its own `index.ts`).
 
-### Spanish Topics (17 files, 21 sets, 395 items)
+### Spanish Topics (20 files, 24 sets, 485 items)
 
 | File | Topic | Level | Items |
 |------|-------|-------|-------|
@@ -115,10 +115,13 @@ Choice exercise data lives in `src/data/choices/{spanish,french,german,english}/
 | registro.ts | Formal register (passive, connectors, academic) | C2 | 12 |
 | gustar-verbos.ts | Gustar-type verbs (gustar/encantar/interesar/molestar/importar/parecer/doler/quedar/faltar/sobrar) | A1 | 30 |
 | conectores.ts | Discourse connectors (sin embargo/no obstante/por lo tanto/de ahi que/siempre y cuando/por mas que) | C1 | 30 |
+| pasiva.ts | Passive voice (ser+participio, pasiva con se, estar+participio) | B1 | 30 |
+| relativos.ts | Relative pronouns (que/quien/cuyo/donde/lo que/el que) | B1 | 30 |
+| modales.ts | Modal verbs (poder/saber/deber/tener que/hay que/soler/deber de) | B1 | 30 |
 
 Each item has: sentence with `___` blank, 2-3 options, correct index, and explanations in EN/ES/FR/DE.
 
-### French Topics (15 files, 28 sets, ~588 items)
+### French Topics (19 files, 32 sets, ~708 items)
 
 | File | Topic | Levels | Items |
 |------|-------|--------|-------|
@@ -137,8 +140,12 @@ Each item has: sentence with `___` blank, 2-3 options, correct index, and explan
 | concordance-temps.ts | Tense agreement | B2, C1 | 30 |
 | discours-indirect.ts | Reported speech | C1, C2 | 30 |
 | registre-formel.ts | Formal register | C2 | 30 |
+| passif.ts | Passive voice (être+PP, agent with par, on+active) | B1 | 30 |
+| conditionnels.ts | Conditional types (si+présent, si+imparfait, si+PQP) | B2 | 30 |
+| modaux.ts | Modal verbs (pouvoir/savoir/devoir/falloir/vouloir) | B1 | 30 |
+| connecteurs.ts | Discourse connectors (concession/cause/consequence/contrast/addition) | B2 | 30 |
 
-### German Topics (14 files, 28 sets, ~690 items)
+### German Topics (17 files, 31 sets, ~780 items)
 
 | File | Topic | Levels | Items |
 |------|-------|--------|-------|
@@ -156,8 +163,11 @@ Each item has: sentence with `___` blank, 2-3 options, correct index, and explan
 | indirekte-rede.ts | Indirect speech (Konjunktiv I) | B2, C2 | 60 |
 | nominalisierung.ts | Nominalization | B2, C2 | 60 |
 | konjunktionen.ts | Conjunctions | B1, C2 | 60 |
+| infinitivkonstruktionen.ts | Infinitive constructions (zu vs bare infinitive, um/ohne/statt...zu) | B1 | 30 |
+| konditional-typen.ts | Conditional types (real, Konjunktiv II, unreal past) | B2 | 30 |
+| modalverben.ts | Modal verbs (können/dürfen/müssen/sollen/wollen/möchten/mögen) | A2 | 30 |
 
-### English Topics (19 files, ~34 sets, ~810 items)
+### English Topics (20 files, ~35 sets, ~1125 items)
 
 | File | Topic | Levels | Items |
 |------|-------|--------|-------|
@@ -180,6 +190,7 @@ Each item has: sentence with `___` blank, 2-3 options, correct index, and explan
 | formal-register-en.ts | Formal register | C2 | 30 |
 | used-to.ts | Used to (past habits) | A2 | 30 |
 | causative.ts | Causative have/get/make/let | C1 | 30 |
+| connectors.ts | Discourse connectors (however/therefore/furthermore/despite/whereas) | B2 | 30 |
 
 ID convention: `{topic_abbrev}-{level}-{number}`, e.g. `se-a1-001`, `pp-b1-003`, `st-c1-012`.
 

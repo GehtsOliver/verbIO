@@ -13,6 +13,9 @@ import { nominalisierungSets } from './nominalisierung';
 import { konjunktionenSets } from './konjunktionen';
 import { nichtKeinSets } from './nicht-kein';
 import { adjektivdeklinationSets } from './adjektivdeklination';
+import { infinitivkonstruktionenSets } from './infinitivkonstruktionen';
+import { konditionalTypenSets } from './konditional-typen';
+import { modalverbenSets } from './modalverben';
 
 const allSets: ChoiceExerciseSet[] = [
   ...seinHabenSets,
@@ -29,6 +32,9 @@ const allSets: ChoiceExerciseSet[] = [
   ...konjunktionenSets,
   ...nichtKeinSets,
   ...adjektivdeklinationSets,
+  ...infinitivkonstruktionenSets,
+  ...konditionalTypenSets,
+  ...modalverbenSets,
 ];
 
 const choiceExerciseMap = new Map<string, ChoiceExerciseSet>(

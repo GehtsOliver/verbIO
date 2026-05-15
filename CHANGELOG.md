@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-05-15 — Close Cross-Language Grammar Gaps (11 new topics, 330 items)
+
+### Added
+- **Spanish**: 3 new B1 lessons — Passive voice (pasiva.ts, 30 items), Relative pronouns (relativos.ts, 30 items), Modal verbs (modales.ts, 30 items)
+- **French**: 4 new lessons — Passive voice B1 (passif.ts, 30 items), Modal verbs B1 (modaux.ts, 30 items), Conditional types B2 (conditionnels.ts, 30 items), Discourse connectors B2 (connecteurs.ts, 30 items)
+- **German**: 3 new lessons — Modal verbs A2 (modalverben.ts, 30 items), Infinitive constructions B1 (infinitivkonstruktionen.ts, 30 items), Conditional types B2 (konditional-typen.ts, 30 items)
+- **English**: 1 new B2 lesson — Discourse connectors (connectors.ts, 30 items)
+- Grammar explanations added for all 11 new lessons
+- Curriculum entries added for all 11 new lessons
+- 11 new GrammarTopicType values in curriculum.ts
+
+### Changed
+- Spanish: 43 → 46 lessons, 395 → 485 choice items (21 → 24 sets)
+- French: 43 → 47 lessons, ~588 → ~708 choice items (28 → 32 sets)
+- German: 43 → 46 lessons, ~690 → ~780 choice items (28 → 31 sets)
+- English: 43 → 44 lessons, ~1095 → ~1125 choice items (34 → 35 sets)
+
 ## 2026-04-18 — Expand English Choice Exercises (6 files, 12 sets)
 
 ### Changed
