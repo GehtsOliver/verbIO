@@ -895,7 +895,7 @@ export const germanGrammarExplanations: Record<string, GrammarExplanation> = {
     ],
   },
 
-  de_b1_10: {
+  de_b1_11: {
     rule: {
       en: 'German infinitive constructions: modal verbs, perception verbs (sehen, hören), lassen, gehen take bare infinitive. Most other verbs require zu-infinitive. Separable verbs insert zu between prefix and stem (aufzustehen). Purpose clauses use um...zu, ohne...zu (without), statt...zu (instead of).',
       es: 'Construcciones de infinitivo alemanas: verbos modales, de percepción (sehen, hören), lassen, gehen usan infinitivo sin zu. La mayoría requiere zu-infinitivo. Verbos separables insertan zu entre prefijo y raíz (aufzustehen). Propósito: um...zu, ohne...zu (sin), statt...zu (en vez de).',

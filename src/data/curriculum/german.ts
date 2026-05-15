@@ -629,9 +629,9 @@ export const germanCurriculum: LevelDefinition[] = [
         exerciseCount: 12,
       },
       {
-        id: 'de_b1_10',
+        id: 'de_b1_11',
         level: 'B1',
-        order: 10,
+        order: 11,
         topicType: 'infinitivkonstruktionen',
         title: {
           en: 'Infinitive Constructions',
