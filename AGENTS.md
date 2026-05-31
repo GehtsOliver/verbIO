@@ -2,14 +2,14 @@
 
 ## Vision: "Master every verb. Every form. Every context."
 
-VerbIO is a verb mastery tool for B1+ adults learning Spanish, French, German, or English. Its core question is simple: *Can you produce the right verb form in any context — any tense, mood, person, register?* Everything in the app serves that goal: 2,000+ conjugable verbs per language, contextual grammar drills (subjunctive triggers, mood choice, tense sequencing, modal usage), an adaptive diagnostic test that pinpoints which verb situations break down, and SM-2 spaced repetition that brings weak forms back at the right intervals. No XP, no streaks, no accounts. All content offline. CEFR levels are labels for orientation, not gates.
+VerbIO is a verb mastery tool for B1+ adults learning Spanish, French, German, or English. Its core question is simple: *Can you produce the right verb form in any context — any tense, mood, person, register?* Everything in the app serves that goal: 2,000+ conjugable verbs per language, contextual grammar drills (subjunctive triggers, mood choice, tense sequencing, modal usage), an adaptive diagnostic test that pinpoints which verb situations break down, and SM-2 spaced repetition that brings weak forms back at the right intervals. No XP, no streaks. All content available offline. CEFR levels are labels for orientation, not gates.
 
 **Key principles:**
 - **Verbs at the center, grammar around them:** Articles, prepositions, pronouns, and connectors exist to set up the right verb form — they are scaffolding, not endpoints.
 - **Production over recognition:** Real keyboard input. No multiple choice except where mood/auxiliary selection is the actual learning target.
 - **Diagnostics, not course:** The diagnostic test maps weaknesses across tenses, moods, and structural triggers; the app suggests targeted drills.
 - **CEFR as filter, not gate:** All topics immediately accessible. No sequential unlocking.
-- **Privacy as feature:** All local, no account, export stats as CSV.
+- **Login is optional, sync is the only reason for it:** The app works fully without an account. Logging in (Apple / Google / email magic link) only enables cross-device sync of progress and vocabulary — no marketing, no profile, no social. Export to CSV always available.
 
 ## Tech Stack
 - **React Native + Expo** (SDK 52, expo-router with file-based routing)

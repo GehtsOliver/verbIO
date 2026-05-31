@@ -2,14 +2,14 @@
 
 ## Vision: "Master every verb. Every form. Every context."
 
-VerbIO is a verb mastery tool for B1+ adults learning Spanish, French, German, or English. Its core question is simple: *Can you produce the right verb form in any context — any tense, mood, person, register?* Everything in the app serves that goal: 2,000+ conjugable verbs per language, contextual grammar drills (subjunctive triggers, mood choice, tense sequencing, modal usage), an adaptive diagnostic test that pinpoints which verb situations break down, and SM-2 spaced repetition that brings weak forms back at the right intervals. No XP, no streaks, no accounts. All content offline. CEFR levels are labels for orientation, not gates.
+VerbIO is a verb mastery tool for B1+ adults learning Spanish, French, German, or English. Its core question is simple: *Can you produce the right verb form in any context — any tense, mood, person, register?* Everything in the app serves that goal: 2,000+ conjugable verbs per language, contextual grammar drills (subjunctive triggers, mood choice, tense sequencing, modal usage), an adaptive diagnostic test that pinpoints which verb situations break down, and SM-2 spaced repetition that brings weak forms back at the right intervals. No XP, no streaks. All content available offline. CEFR levels are labels for orientation, not gates.
 
 **Key principles:**
 - **Verbs at the center, grammar around them:** Articles, prepositions, pronouns, and connectors exist to set up the right verb form — they are scaffolding, not endpoints.
 - **Production over recognition:** Real keyboard input. No multiple choice except where mood/auxiliary selection is the actual learning target.
 - **Diagnostics, not course:** The diagnostic test maps weaknesses across tenses, moods, and structural triggers; the app suggests targeted drills.
 - **CEFR as filter, not gate:** All topics immediately accessible. No sequential unlocking.
-- **Privacy as feature:** All local, no account, export stats as CSV.
+- **Login is optional, sync is the only reason for it:** The app works fully without an account. Logging in (Apple / Google / email magic link) only enables cross-device sync of progress and vocabulary — no marketing, no profile, no social. Export to CSV always available.
 
 ## Tech Stack
 - **React Native + Expo** (SDK 52, expo-router with file-based routing)
@@ -168,6 +168,7 @@ VerbIO is a verb mastery tool for B1+ adults learning Spanish, French, German, o
 
 ### Before Publishing
 - **LLM Proxy** — API key currently in client (.env). Must move behind backend proxy before app store release.
+- **Auth + Backend Sync** — Cross-device sync via login. Supabase recommended (Auth + Postgres + Row Level Security, free tier covers thousands of users, native Expo support). Providers: **Sign in with Apple** (mandatory on iOS if any other OAuth is offered, per App Store guideline 4.8), **Google Sign-in**, and **Email magic link** as low-friction default. Sync targets: all Zustand stores (sm2, sm2-topic, vocab, diagnostic-history, settings, error-log, lesson-progress, session-history, seen-exercises). AsyncStorage stays as offline cache; on login + connectivity, push/pull from Supabase. Conflict resolution: last-write-wins per-record with updated_at timestamps. Position the auth as **optional but encouraged**: full local mode keeps working, login unlocks sync. Aufwand 25-40h app + 3-5h Backend-Setup.
 - ~~**Diagnostic item pools**~~ — All 4 languages complete (200 items each)
 
 ### Grammatik-Diagnosetest (Hauptfeature fuer Conversion + Nutzerbindung)
@@ -279,6 +280,7 @@ Geschaetzter Drill-Bedarf: ~4 Stunden fuer spuerbaren Fortschritt
 ### Nice-to-Have
 - **Eigene Saetze** — User inputs sentence, app generates variants (needs LLM or templates)
 - **Widget/Lock-Screen** — Needs native modules or expo-widgets (experimental)
+- **On-device translation model for tap-to-translate** — Insert a local model as Tier 3 in the 3-tier translation pipeline (between persistent cache and remote LLM API). Scoped to translation only — other LLM features (explainer, exercise gen, diagnostic gen, answer validation) stay on the remote LLM because small on-device models hallucinate grammar rules and miss difficulty calibration. Benefits: cuts ~70% of API calls (translation is the most frequent), restores fully-offline operation for the most-used LLM feature, eliminates per-user translation cost. Decision deferred: pick model + runtime when the right tradeoff between bundle size (target < 500 MB) and quality emerges. Candidates include OS-provided foundation-model APIs (when stable Expo bindings appear), distilled translation models via `react-native-executorch` or similar runtimes, or per-language-pair distilled OPUS-MT-style models. Trigger to revisit: API translation costs become material, or a clear bundle-friendly option ships.
 
 ## Running
 ```bash

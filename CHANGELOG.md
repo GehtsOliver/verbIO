@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-05-31 — Roadmap: On-device translation model (nice-to-have)
+
+### Planning
+- Added "On-device translation model for tap-to-translate" as nice-to-have in CLAUDE.md roadmap. Scoped to translation only (Tier 3 between persistent cache and remote LLM API). Other LLM features (explainer, exercise gen, diagnostic gen, answer validation) intentionally stay on remote LLM because small on-device models hallucinate grammar rules and miss difficulty calibration. Decision on model + runtime deferred until bundle/quality tradeoff is right; kept vendor-agnostic.
+
+## 2026-05-31 — Implementation Plan: Auth + LLM-Proxy + Sync
+
+### Planning
+- **PLAN-auth-sync.md** added: 6-phase implementation plan covering Supabase backend setup, app auth (Apple / Google / Magic Link), LLM-proxy migration, sync engine, DSGVO/settings, and testing. Estimated 32–49h total.
+- Bundles LLM-proxy (current release blocker) with auth + sync into one Supabase project. Saves backend setup work compared to building separately.
+- 5 open decisions flagged (D1–D5) to confirm before Phase 1 starts: anonymous LLM access, first-login merge UX, anonymous cloud accounts, free-tier LLM rate, sync frequency.
+- Recommended rollout: Phase 1 (backend) → Phase 3 (LLM-proxy alone fixes release blocker) → Phase 2+4 (auth UI + sync) → Phase 5 (DSGVO) → Phase 6 (testing).
+
+## 2026-05-31 — Roadmap: Auth + Backend Sync (Supabase)
+
+### Planning
+- **Cross-device sync via login** added to roadmap. Providers planned: Sign in with Apple (mandatory on iOS when other OAuth is offered), Google Sign-in, and Email magic link. Backend: Supabase (Auth + Postgres + Row Level Security, free tier).
+- Sync targets all Zustand stores: sm2, sm2-topic, vocab, diagnostic-history, settings, error-log, lesson-progress, session-history, seen-exercises. AsyncStorage becomes offline cache; cloud is source of truth when online + signed in.
+- Conflict resolution: last-write-wins per-record with updated_at timestamps.
+- Vision adjusted: "No accounts" → "Login is optional, sync is the only reason for it." The app stays fully functional offline without an account; signing in only enables cross-device sync — no marketing, profile, or social.
+- Updated in CLAUDE.md, AGENTS.md, README.md.
+
 ## 2026-05-31 — Rebrand: Loro Grammar → VerbIO + vision reframed around verbs
 
 ### Changed

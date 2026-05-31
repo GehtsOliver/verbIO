@@ -6,7 +6,7 @@ A verb conjugation mastery app for B1+ adult learners of Spanish, French, German
 
 Everything in the app serves that goal. Articles, prepositions, pronouns, and connectors exist as scaffolding around verbs, not as standalone endpoints. The diagnostic test maps where your verb production breaks down. The drill engine brings the weak forms back at the right intervals.
 
-No XP, no streaks, no accounts. All content offline.
+No XP, no streaks. All content available offline. Login is optional and only enables cross-device sync.
 
 ## Why this app exists
 
@@ -17,7 +17,7 @@ VerbIO inverts the premise:
 - **Production over recognition** — real keyboard input. No multiple choice except where mood or auxiliary selection is itself the learning target.
 - **Diagnostics over course** — an adaptive CAT test (15-25 items, ~6-8 min) finds your actual weaknesses across tenses, moods, and structural triggers. The app then suggests targeted drills.
 - **CEFR as filter, not gate** — all topics immediately accessible. No sequential unlocking.
-- **Privacy as feature** — fully local. No account. Export your stats as CSV anytime.
+- **Login is optional, sync is the only reason for it** — the app works fully without an account. Login (Apple / Google / email magic link) enables cross-device sync only; no marketing, no profile, no social. Export your stats as CSV anytime.
 
 ## Scope
 
@@ -98,6 +98,7 @@ Note: this key is bundled into the app. For any distribution beyond personal tes
 - [x] Tap-to-translate with auto-vocab collection
 - [x] Transformation engine (negation, question form, mood/tense/person/voice change)
 - [ ] LLM proxy (release blocker for public distribution)
+- [ ] Auth + cross-device sync (Supabase: Apple / Google / email magic link)
 - [ ] Home-screen radar dashboard (per-area mastery visualization)
 - [ ] Push notifications for review reminders
 - [ ] Freemium paywall (free: ES A1-A2 + diagnostic; premium: B1+ across all languages)
