@@ -12,7 +12,8 @@ export function generateSpeedDrillChallenges(
   practiceLang: PracticeLanguage,
   uiLang: UILanguage,
   selectedTenses: Tense[],
-  count: number = 50
+  count: number = 50,
+  pronounFilter?: string[],
 ): SpeedDrillChallenge[] {
   const verbs = getVerbsForLanguage(practiceLang);
   const tenseDefinitions = tensesByLanguage[practiceLang];
@@ -27,7 +28,11 @@ export function generateSpeedDrillChallenges(
     const conjugation = verb.conjugations[tense];
     if (!conjugation) continue;
 
-    const pronouns = Object.keys(conjugation);
+    const allPronouns = Object.keys(conjugation);
+    const pronouns = pronounFilter && pronounFilter.length > 0
+      ? allPronouns.filter((p) => pronounFilter.includes(p))
+      : allPronouns;
+    if (pronouns.length === 0) continue;
     const pronoun = pronouns[Math.floor(Math.random() * pronouns.length)];
     const form = conjugation[pronoun];
     if (!form) continue;

@@ -1,6 +1,5 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, BackHandler } from 'react-native';
-import Animated, { useSharedValue, useAnimatedStyle, withTiming } from 'react-native-reanimated';
+import { View, Text, StyleSheet, SafeAreaView, BackHandler, KeyboardAvoidingView, Platform, Animated } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../src/theme';
@@ -47,10 +46,10 @@ export default function VocabReviewScreen() {
   const [shakeTrigger, setShakeTrigger] = useState(false);
   const [pendingGrades, setPendingGrades] = useState<{ key: string; grade: number }[]>([]);
 
-  const progressAnim = useSharedValue(0);
-  const progressStyle = useAnimatedStyle(() => ({
-    width: `${progressAnim.value * 100}%`,
-  }));
+  const progressAnim = useRef(new Animated.Value(0)).current;
+  const progressStyle = {
+    width: progressAnim.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }),
+  };
 
   const isComplete = isActive && currentIndex >= exercises.length;
 
@@ -81,7 +80,11 @@ export default function VocabReviewScreen() {
 
   useEffect(() => {
     if (exercises.length > 0) {
-      progressAnim.value = withTiming(currentIndex / exercises.length, { duration: 300 });
+      Animated.timing(progressAnim, {
+        toValue: currentIndex / exercises.length,
+        duration: 300,
+        useNativeDriver: false,
+      }).start();
     }
   }, [currentIndex, exercises.length]);
 
@@ -205,6 +208,10 @@ export default function VocabReviewScreen() {
       </View>
 
       <CorrectFlash trigger={correctFlashTrigger} />
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
       <ShakeView trigger={shakeTrigger}>
         <View style={styles.exerciseArea}>
           {currentExercise.type === 'vocab_flashcard' ? (
@@ -231,6 +238,7 @@ export default function VocabReviewScreen() {
           )}
         </View>
       </ShakeView>
+      </KeyboardAvoidingView>
 
       {showFeedback && feedbackResult && currentExercise.type === 'vocab_type_translation' && (
         <FeedbackOverlay

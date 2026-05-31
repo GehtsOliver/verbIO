@@ -17,12 +17,12 @@ const CATEGORIES_ES: TopicCategory[] = [
   {
     id: 'es_structure',
     label: { en: 'Grammar', es: 'Gramática', fr: 'Grammaire', de: 'Grammatik' },
-    topics: ['ser_estar', 'por_para', 'articulos', 'pronombres', 'preposiciones', 'comparaciones', 'gustar_verbos', 'conectores_es', 'subjuntivo_triggers', 'subjuntivo_indicativo'],
+    topics: ['ser_estar', 'por_para', 'articulos', 'pronombres', 'preposiciones', 'comparaciones', 'gustar_verbos', 'conectores_es', 'subjuntivo_triggers', 'subjuntivo_indicativo', 'cohortativo_es', 'hay_existencial_es', 'hace_tiempo_es', 'llevar_desde_es', 'participio_concordancia_es'],
   },
   {
     id: 'es_advanced',
     label: { en: 'Advanced', es: 'Avanzado', fr: 'Avancé', de: 'Fortgeschritten' },
-    topics: ['gerundio_infinitivo', 'indefinido_imperfecto', 'perifrasis', 'usos_de_se', 'condicionales_mixtas', 'estilo_indirecto', 'registro'],
+    topics: ['gerundio_infinitivo', 'indefinido_imperfecto', 'perifrasis', 'usos_de_se', 'condicionales_mixtas', 'estilo_indirecto', 'registro', 'cambios_estado_es', 'causativo_es'],
   },
 ];
 
@@ -35,12 +35,12 @@ const CATEGORIES_FR: TopicCategory[] = [
   {
     id: 'fr_structure',
     label: { en: 'Grammar', es: 'Gramática', fr: 'Grammaire', de: 'Grammatik' },
-    topics: ['etre_avoir', 'articles_fr', 'pronoms_cod_coi', 'pronoms_y_en', 'comparaisons', 'prepositions_fr', 'partitifs', 'pronoms_relatifs_fr', 'subjonctif_declencheurs', 'subjonctif_indicatif_fr'],
+    topics: ['etre_avoir', 'articles_fr', 'pronoms_cod_coi', 'pronoms_y_en', 'comparaisons', 'prepositions_fr', 'partitifs', 'pronoms_relatifs_fr', 'subjonctif_declencheurs', 'subjonctif_indicatif_fr', 'il_y_a_fr', 'negation_fr', 'depuis_fr', 'manquer_fr', 'imperatif_nous_fr', 'accord_participe_fr'],
   },
   {
     id: 'fr_advanced',
     label: { en: 'Advanced', es: 'Avanzado', fr: 'Avancé', de: 'Fortgeschritten' },
-    topics: ['passe_compose_imparfait', 'gerondif_infinitif', 'concordance_temps', 'discours_indirect', 'registre_formel'],
+    topics: ['passe_compose_imparfait', 'gerondif_infinitif', 'concordance_temps', 'discours_indirect', 'registre_formel', 'causatif_fr'],
   },
 ];
 
@@ -71,7 +71,7 @@ const CATEGORIES_EN: TopicCategory[] = [
   {
     id: 'en_structure',
     label: { en: 'Grammar', es: 'Gramática', fr: 'Grammaire', de: 'Grammatik' },
-    topics: ['present_simple_continuous', 'past_simple_continuous', 'present_perfect_past', 'going_to_will', 'used_to_en', 'articles_en', 'countable_uncountable', 'comparatives_en', 'prepositions_en', 'word_order_en'],
+    topics: ['present_simple_continuous', 'past_simple_continuous', 'present_perfect_past', 'going_to_will', 'used_to_en', 'articles_en', 'countable_uncountable', 'comparatives_en', 'prepositions_en', 'word_order_en', 'there_is_en', 'ago_for_since_en', 'present_perfect_duration_en'],
   },
   {
     id: 'en_advanced',

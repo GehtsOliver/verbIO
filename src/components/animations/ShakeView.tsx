@@ -1,11 +1,5 @@
-import React, { useEffect } from 'react';
-import { ViewStyle } from 'react-native';
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withSequence,
-  withTiming,
-} from 'react-native-reanimated';
+import React, { useEffect, useRef } from 'react';
+import { Animated, ViewStyle } from 'react-native';
 
 interface Props {
   trigger: boolean;
@@ -14,28 +8,24 @@ interface Props {
 }
 
 export function ShakeView({ trigger, children, style }: Props) {
-  const translateX = useSharedValue(0);
+  const translateX = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     if (trigger) {
-      translateX.value = withSequence(
-        withTiming(-10, { duration: 60 }),
-        withTiming(10, { duration: 60 }),
-        withTiming(-8, { duration: 60 }),
-        withTiming(8, { duration: 60 }),
-        withTiming(-4, { duration: 50 }),
-        withTiming(4, { duration: 50 }),
-        withTiming(0, { duration: 50 })
-      );
+      Animated.sequence([
+        Animated.timing(translateX, { toValue: -10, duration: 60, useNativeDriver: true }),
+        Animated.timing(translateX, { toValue: 10, duration: 60, useNativeDriver: true }),
+        Animated.timing(translateX, { toValue: -8, duration: 60, useNativeDriver: true }),
+        Animated.timing(translateX, { toValue: 8, duration: 60, useNativeDriver: true }),
+        Animated.timing(translateX, { toValue: -4, duration: 50, useNativeDriver: true }),
+        Animated.timing(translateX, { toValue: 4, duration: 50, useNativeDriver: true }),
+        Animated.timing(translateX, { toValue: 0, duration: 50, useNativeDriver: true }),
+      ]).start();
     }
   }, [trigger]);
 
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ translateX: translateX.value }],
-  }));
-
   return (
-    <Animated.View style={[style, animatedStyle]}>
+    <Animated.View style={[style, { transform: [{ translateX }] }]}>
       {children}
     </Animated.View>
   );

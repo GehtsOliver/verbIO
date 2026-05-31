@@ -1,5 +1,58 @@
 # Changelog
 
+## 2026-05-31 — Rebrand: Loro Grammar → VerbIO + vision reframed around verbs
+
+### Changed
+- **App name** "Loro Grammar" → **"VerbIO"** (display) / `verbio` (technical identifiers) across app.json, package.json, and all i18n welcome/title strings (de/en/es/fr)
+- **Bundle identifier** `com.lorogrammar.app` → `com.verbio.app` (ios) + Android package
+- **Slug + scheme** `loro-grammar` → `verbio`
+- **Vision reframed** from "grammar drill tool" to "verb mastery tool" across CLAUDE.md, AGENTS.md, ARCHITECTURE.md, CONTENT.md. New claim: *"Master every verb. Every form. Every context."* Grammar topics now framed as scaffolding around verbs, not as standalone endpoints. Reflects what the app actually does: every exercise type ultimately tests whether you can produce the right verb form in context.
+- **i18n subtitles** updated to the new brand claim across de/en/es/fr (parallel three-clause structure: Every verb. Every form. Every context.)
+- **README.md added** with project overview, scope tables, tech stack, getting-started, and roadmap
+- **"Serious" removed** from CLAUDE.md and AGENTS.md vision text (kept historical mention in old CHANGELOG entry for accuracy)
+- Loro mascot code already absent from active codebase (lives only in archived worktrees); no UI component removals needed
+
+## 2026-05-31 — Fix: Vocab tab swipe-to-delete not refreshing list
+
+### Fixed
+- **Vocab tab delete button** — `app/(tabs)/vocab.tsx` subscribed to `getAllVocab`/`getDueVocabCount` (function references — stable across renders), so deleting a word updated the store but never re-rendered the FlatList. Now subscribes to `items[practiceLanguage]` directly and derives `vocab` + `due` via `useMemo`.
+- **Diagnostic result "Drill" button stuck on Loading** — `app/diagnostic/result.tsx` passed the `topicType` (e.g. `subjuntivo_triggers`) as `lessonIds` query param, but the drill screen expects actual curriculum lesson IDs (e.g. `es_b1_05`). Lookup found no lessons → `startSession` never fired → permanent "Loading...". Fix: convert weakness topicTypes to matching lesson IDs via the curriculum, with fallback to `AREA_TOPIC_MAP` when `weakTopicTypes` is empty. `AREA_TOPIC_MAP` now exported from `recommended-topics.ts`.
+
+## 2026-05-16 — Grammar Info Modal, Literary Tense Tags, Dynamic Negation & Question Generators
+
+### Added
+- **Grammar info icon in Grammar Tree** — Each topic with a grammar explanation shows a document icon; tapping opens a bottom-sheet modal with rule text (markdown-rendered) + example sentences
+- **Literary tense `[Lit.]` tag** — French literary tenses marked with `[Lit.]` in verb drill tense selection, conjugation tables, and progress tense mastery
+- **Dynamic negation generator** — Template-based negation exercises: ES (no + verb), FR (ne...pas with elision), DE (nicht), EN (do-support: don't/doesn't/didn't + auxiliary negation haven't/won't/wouldn't)
+- **Dynamic question_form generator** — Template-based yes/no question exercises: ES (¿verb...?), FR (Est-ce que with qu' elision), DE (verb-first Entscheidungsfrage with Satzklammer), EN (do-support + auxiliary inversion)
+- `literary?: boolean` field on `TenseDefinition` in `src/types/verb.ts`
+- `generateNegationExercises()` and `generateQuestionFormExercises()` in transformation-template-engine
+
+### Fixed
+- `german.ts` curriculum: missing object separator between `de_b1_10` and `de_b1_11` (9 TS errors)
+- `spanish.ts` transformations: 5× wrong `topicType: 'passiv'` → `'pasiva_es'`
+- `french.ts` transformations: 4× wrong `topicType: 'passiv'` → `'passif_fr'`
+- FR elision now applied in template engine explanation strings (not just sentences)
+- EN question generator: "I" stays capitalized in questions ("Do I...", not "Do i...")
+
+## 2026-05-15 — SM-2 Spaced Repetition for Grammar Topics
+
+### Added
+- **Topic-level SM-2 tracking** — Grammar topics (ser/estar, Relativsätze, conditionals, etc.) now tracked as SM-2 items alongside verb+tense items
+- `SM2Item.topicType` optional field for grammar topic items
+- `createSM2TopicItem()` in `src/engine/sm2.ts`
+- `recordTopicAnswer()`, `getDueTopicItems()`, `getDueTopicCount()`, `getWeakTopics()` in sm2-store
+- `getChoiceSetsByTopicType()` in choices index for topic-based exercise lookup
+- Topic review exercises: due topic items generate choice exercises from static choice data in review sessions
+- Review screen records topic-level SM-2 grades for topic-sourced exercises
+
+### Changed
+- `app/lesson/[lessonId].tsx` — Records topic SM-2 answer for non-conjugation exercises
+- `app/drill/[topicId].tsx` — Records topic SM-2 answer for all non-conjugation topic types in drill
+- `app/review.tsx` — Records topic SM-2 answer when reviewing topic-sourced exercises
+- `review-exercise-generator.ts` — Handles topic SM-2 items by generating choice exercises
+- Review due count on home screen now includes both tense and topic due items
+
 ## 2026-05-15 — Close All Cross-Language Grammar Gaps (12 new lessons)
 
 ### Added

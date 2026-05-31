@@ -174,7 +174,8 @@ export function generateLessonExercises(
   practiceLang: PracticeLanguage,
   uiLang: UILanguage,
   exerciseCount?: number,
-  repeatVerbs?: string[]
+  repeatVerbs?: string[],
+  pronounFilter?: string[],
 ): Exercise[] {
   const count = exerciseCount ?? lesson.exerciseCount;
   const exercises: Exercise[] = [];
@@ -188,7 +189,8 @@ export function generateLessonExercises(
       lesson.tenses,
       conjugationCount,
       lesson.verbFilter,
-      repeatVerbs
+      repeatVerbs,
+      pronounFilter,
     );
     exercises.push(...conjugationExercises);
     const transformations = generateTransformationExercises(practiceLang, uiLang, transformCount, lesson.tenses);
@@ -212,7 +214,8 @@ export function generateLessonExercises(
         lesson.tenses,
         count,
         lesson.verbFilter,
-        repeatVerbs
+        repeatVerbs,
+        pronounFilter,
       );
       exercises.push(...fallback);
     }

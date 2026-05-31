@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, BackHandler } from 'react-native';
+import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, BackHandler, KeyboardAvoidingView, Platform } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../src/theme';
@@ -39,6 +39,7 @@ export default function SprintScreen() {
   const practiceLanguage = useSettingsStore((s) => s.practiceLanguage);
   const uiLanguage = useSettingsStore((s) => s.uiLanguage);
   const accentMode = useSettingsStore((s) => s.accentMode);
+  const pronounFilter = useSettingsStore((s) => s.pronounFilter)[practiceLanguage];
   const recordSM2Answer = useSM2Store((s) => s.recordAnswer);
   const logError = useErrorLogStore((s) => s.logError);
 
@@ -82,7 +83,7 @@ export default function SprintScreen() {
     const uniqueTenses = [...new Set(tenses)] as Tense[];
 
     if (uniqueTenses.length > 0) {
-      const generated = generateSpeedDrillChallenges(practiceLanguage, uiLanguage, uniqueTenses, 50);
+      const generated = generateSpeedDrillChallenges(practiceLanguage, uiLanguage, uniqueTenses, 50, pronounFilter);
       setChallenges(generated);
       setIsActive(true);
     }
@@ -236,6 +237,10 @@ export default function SprintScreen() {
         </View>
       </View>
 
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
       <ShakeView trigger={shakeTrigger} style={styles.exerciseContainer}>
         <SpeedDrillView
           key={currentChallenge.id}
@@ -243,6 +248,7 @@ export default function SprintScreen() {
           onSubmit={handleSubmit}
         />
       </ShakeView>
+      </KeyboardAvoidingView>
 
       <ExitSessionModal
         visible={showExitModal}

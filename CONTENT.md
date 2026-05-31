@@ -1,6 +1,6 @@
-# LingoDrill — Content Guide
+# VerbIO — Content Guide
 
-> Content is indexed by `GrammarTopicType` for the grammar tree. All exercise types (conjugation, choice, fill-blank, translation, tense recognition, transformation) are implemented across 4 languages.
+> Content is indexed by `GrammarTopicType` for the grammar tree, with verbs as the core data layer. All exercise types (conjugation, choice, fill-blank, translation, tense recognition, transformation) are implemented across 4 languages and ultimately serve the same goal: producing the right verb form in context.
 
 ## CEFR Curriculum
 

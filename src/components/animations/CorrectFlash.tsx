@@ -1,11 +1,5 @@
-import React, { useEffect } from 'react';
-import { StyleSheet } from 'react-native';
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withTiming,
-  withSequence,
-} from 'react-native-reanimated';
+import React, { useEffect, useRef } from 'react';
+import { Animated, StyleSheet } from 'react-native';
 
 interface Props {
   trigger: boolean;
@@ -13,24 +7,20 @@ interface Props {
 }
 
 export function CorrectFlash({ trigger, color = '#34C75940' }: Props) {
-  const opacity = useSharedValue(0);
+  const opacity = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     if (trigger) {
-      opacity.value = withSequence(
-        withTiming(1, { duration: 150 }),
-        withTiming(0, { duration: 350 })
-      );
+      Animated.sequence([
+        Animated.timing(opacity, { toValue: 1, duration: 150, useNativeDriver: true }),
+        Animated.timing(opacity, { toValue: 0, duration: 350, useNativeDriver: true }),
+      ]).start();
     }
   }, [trigger]);
 
-  const animatedStyle = useAnimatedStyle(() => ({
-    opacity: opacity.value,
-  }));
-
   return (
     <Animated.View
-      style={[styles.overlay, { backgroundColor: color }, animatedStyle]}
+      style={[styles.overlay, { backgroundColor: color, opacity }]}
       pointerEvents="none"
     />
   );

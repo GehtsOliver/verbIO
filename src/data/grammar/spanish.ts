@@ -392,6 +392,52 @@ export const spanishGrammarExplanations: Record<string, GrammarExplanation> = {
     ],
   },
 
+  es_a2_09: {
+    rule: {
+      en: '**"Hay"** is the impersonal form of "haber" meaning "there is/there are." It NEVER changes for singular/plural: "Hay un gato" / "Hay tres gatos."\n**Key rule:** "Hay" is for EXISTENCE (introduces new/unknown things), "está/están" is for LOCATION of known things. "Hay un banco cerca" (There\'s a bank nearby) vs. "El banco está cerca" (The bank is nearby).\n**Never use hay + definite article:** *"Hay el libro" is WRONG.\n**Tenses:** hay (present), había (imperfect), hubo (preterite), habrá (future), haya (subjunctive). All impersonal — always singular.\n**Hay que + infinitive** = impersonal obligation: "Hay que estudiar" (One must study).',
+      es: '**"Hay"** es la forma impersonal de "haber" para existencia. NUNCA cambia para singular/plural: "Hay un gato" / "Hay tres gatos."\n**Regla clave:** "Hay" = existencia (introduce cosas nuevas/desconocidas), "está/están" = ubicación de cosas conocidas. "Hay un banco cerca" vs. "El banco está cerca."\n**Nunca hay + artículo definido:** *"Hay el libro" es INCORRECTO.\n**Tiempos:** hay, había, hubo, habrá, haya. Todos impersonales — siempre singular.\n**Hay que + infinitivo** = obligación impersonal: "Hay que estudiar."',
+      fr: '**"Hay"** est la forme impersonnelle de "haber" signifiant « il y a ». Il ne change JAMAIS pour singulier/pluriel : "Hay un gato" / "Hay tres gatos."\n**Règle clé :** "Hay" = existence (introduit des choses nouvelles), "está/están" = localisation de choses connues.\n**Jamais hay + article défini :** *"Hay el libro" est FAUX.\n**Temps :** hay, había, hubo, habrá, haya. Tous impersonnels — toujours singulier.\n**Hay que + infinitif** = obligation impersonnelle.',
+      de: '**„Hay"** ist die unpersönliche Form von „haber" für „es gibt." Sie ändert sich NIE für Singular/Plural: „Hay un gato" / „Hay tres gatos."\n**Kernregel:** „Hay" = Existenz (führt Neues/Unbekanntes ein), „está/están" = Ort bekannter Dinge. „Hay un banco cerca" (Es gibt eine Bank in der Nähe) vs. „El banco está cerca" (Die Bank ist in der Nähe).\n**Nie hay + bestimmter Artikel:** *„Hay el libro" ist FALSCH.\n**Zeiten:** hay (Präsens), había (Imperfekt), hubo (Indefinido), habrá (Futur), haya (Subjuntivo). Alle unpersönlich — immer Singular.\n**Hay que + Infinitiv** = unpersönliche Pflicht: „Hay que estudiar" (Man muss lernen).',
+    },
+    examples: [
+      {
+        sentence: 'Hay muchos estudiantes en la clase.',
+        translation: { en: 'There are many students in the class.', es: 'Hay muchos estudiantes en la clase.', fr: 'Il y a beaucoup d\'étudiants dans la classe.', de: 'Es gibt viele Schüler in der Klasse.' },
+      },
+      {
+        sentence: 'Hay que llegar temprano mañana.',
+        translation: { en: 'One must arrive early tomorrow.', es: 'Hay que llegar temprano mañana.', fr: 'Il faut arriver tôt demain.', de: 'Man muss morgen früh ankommen.' },
+      },
+      {
+        sentence: 'Antes había un parque aquí, pero ahora hay un edificio.',
+        translation: { en: 'There used to be a park here, but now there\'s a building.', es: 'Antes había un parque aquí, pero ahora hay un edificio.', fr: 'Avant il y avait un parc ici, mais maintenant il y a un immeuble.', de: 'Früher gab es hier einen Park, aber jetzt gibt es ein Gebäude.' },
+      },
+    ],
+  },
+
+  es_a2_10: {
+    rule: {
+      en: '**"Hace"** is used for time expressions meaning "ago" or "for (duration)." Three key structures:\n• (1) **Hace + time + que + PRESENT:** "Hace tres años que vivo aquí" = I\'ve been living here for 3 years. (The verb is in PRESENT, not past!)\n• (2) **Hace + time (after past tense):** "Lo vi hace tres días" = I saw him 3 days ago.\n• (3) **Desde hace + time:** "Vivo aquí desde hace cinco años" = I\'ve been living here for 5 years (= since 5 years ago).\n**Question:** ¿Cuánto (tiempo) hace que…? = How long…?\n**Past:** Hacía tres horas que esperaba = I had been waiting for 3 hours.\n**Do NOT confuse** "hace" (time) with "hay" (existence) — both come from "haber/hacer" but serve different purposes.',
+      es: '**"Hace"** se usa para expresiones de tiempo. Tres estructuras clave:\n• (1) **Hace + tiempo + que + PRESENTE:** "Hace tres años que vivo aquí" = Llevo 3 años viviendo aquí. (¡El verbo va en PRESENTE!)\n• (2) **Hace + tiempo (con pasado):** "Lo vi hace tres días" = Lo vi 3 días atrás.\n• (3) **Desde hace + tiempo:** "Vivo aquí desde hace cinco años" = desde hace 5 años.\n**Pregunta:** ¿Cuánto (tiempo) hace que…?\n**Pasado:** Hacía tres horas que esperaba.\n**No confundir** "hace" (tiempo) con "hay" (existencia).',
+      fr: '**"Hace"** sert aux expressions de temps (= « il y a » temporel en français). Trois structures clés :\n• (1) **Hace + temps + que + PRÉSENT :** "Hace tres años que vivo aquí" = J\'habite ici depuis 3 ans. (Le verbe est au PRÉSENT !)\n• (2) **Hace + temps (après un passé) :** "Lo vi hace tres días" = Je l\'ai vu il y a 3 jours.\n• (3) **Desde hace + temps :** "Vivo aquí desde hace cinco años."\n**Question :** ¿Cuánto hace que…? = Depuis combien de temps… ?\n**Passé :** Hacía tres horas que esperaba.',
+      de: '**„Hace"** wird für Zeitausdrücke verwendet — „vor (Zeitraum)" oder „seit (Dauer)." Drei Hauptstrukturen:\n• (1) **Hace + Zeit + que + PRÄSENS:** „Hace tres años que vivo aquí" = Ich lebe seit 3 Jahren hier. (Das Verb steht im PRÄSENS, nicht Vergangenheit!)\n• (2) **Hace + Zeit (nach Vergangenheit):** „Lo vi hace tres días" = Ich habe ihn vor 3 Tagen gesehen.\n• (3) **Desde hace + Zeit:** „Vivo aquí desde hace cinco años" = Ich lebe hier seit 5 Jahren.\n**Frage:** ¿Cuánto (tiempo) hace que…? = Wie lange…?\n**Vergangenheit:** Hacía tres horas que esperaba = Ich wartete seit 3 Stunden.\n**Nicht verwechseln:** „hace" (Zeit) vs. „hay" (Existenz).',
+    },
+    examples: [
+      {
+        sentence: 'Hace dos años que estudio español.',
+        translation: { en: 'I\'ve been studying Spanish for two years.', es: 'Hace dos años que estudio español.', fr: 'J\'étudie l\'espagnol depuis deux ans.', de: 'Ich lerne seit zwei Jahren Spanisch.' },
+      },
+      {
+        sentence: 'Llegamos a Madrid hace una semana.',
+        translation: { en: 'We arrived in Madrid a week ago.', es: 'Llegamos a Madrid hace una semana.', fr: 'Nous sommes arrivés à Madrid il y a une semaine.', de: 'Wir sind vor einer Woche in Madrid angekommen.' },
+      },
+      {
+        sentence: '¿Cuánto hace que no ves a tu hermano?',
+        translation: { en: 'How long has it been since you last saw your brother?', es: '¿Cuánto hace que no ves a tu hermano?', fr: 'Depuis combien de temps n\'as-tu pas vu ton frère ?', de: 'Wie lange ist es her, dass du deinen Bruder gesehen hast?' },
+      },
+    ],
+  },
+
   // ─── B1 ───────────────────────────────────────────────────────────────
 
   es_b1_01: {
@@ -578,6 +624,52 @@ export const spanishGrammarExplanations: Record<string, GrammarExplanation> = {
     ],
   },
 
+  es_b1_12: {
+    rule: {
+      en: '"Let\'s…" in Spanish uses TWO structures:\n• (1) **Vamos a + infinitive** — everyday/informal: ¡Vamos a comer! ¡Vamos a bailar! This is the default in speech.\n• (2) **Nosotros subjunctive** — formal/emphatic: ¡Comamos! ¡Bailemos! Used in literature, speeches, or for urgency.\n**Negative "Let\'s not…" ALWAYS requires subjunctive:** ¡No comamos eso! ¡No vayamos allí! You CANNOT say *"No vamos a comer" as a cohortative.\n**Reflexive:** drop the -s before -nos and add an accent: sentemos + nos → ¡Sentémonos! (not *sentemosnos).\n**"Vamos" vs. "Vayamos":** For "ir" specifically, "vamos" is standard ("¡Vamos al cine!"), while "vayamos" sounds overly formal. But in the negative: "¡No vayamos!" (never *"No vamos").',
+      es: '"Lass uns…" en español usa DOS estructuras:\n• (1) **Vamos a + infinitivo** — cotidiano/informal: ¡Vamos a comer! Es la forma por defecto en el habla.\n• (2) **Subjuntivo nosotros** — formal/enfático: ¡Comamos! ¡Bailemos! Se usa en literatura, discursos o con urgencia.\n**Negativo "No hagamos…" SIEMPRE requiere subjuntivo:** ¡No comamos eso! ¡No vayamos allí! NO se puede decir *"No vamos a comer" con sentido cohortativo.\n**Reflexivo:** se quita la -s antes de -nos y se añade tilde: sentemos + nos → ¡Sentémonos! (no *sentemosnos).\n**"Vamos" vs. "Vayamos":** Para "ir", "vamos" es estándar ("¡Vamos al cine!"), "vayamos" suena formal. Pero en negativo: "¡No vayamos!" (nunca *"No vamos").',
+      fr: '« Let\'s… » en espagnol utilise DEUX structures :\n• (1) **Vamos a + infinitif** — quotidien/informel : ¡Vamos a comer! C\'est la forme par défaut à l\'oral.\n• (2) **Subjonctif nosotros** — formel/emphatique : ¡Comamos! ¡Bailemos! Utilisé en littérature ou pour l\'urgence.\n**Négatif « Ne…pas » EXIGE TOUJOURS le subjonctif :** ¡No comamos eso! On NE PEUT PAS dire *"No vamos a comer" en sens cohortatif.\n**Réfléchi :** on supprime le -s devant -nos et on ajoute un accent : sentemos + nos → ¡Sentémonos!\n**"Vamos" vs. "Vayamos" :** Pour « ir », « vamos » est standard, « vayamos » trop formel. Mais au négatif : « ¡No vayamos! ».',
+      de: '„Lass uns…" wird im Spanischen mit ZWEI Strukturen ausgedrückt:\n• (1) **Vamos a + Infinitiv** — Alltag/informell: ¡Vamos a comer! ¡Vamos a bailar! Das ist die Standardform in der gesprochenen Sprache.\n• (2) **Subjuntivo nosotros** — formell/betont: ¡Comamos! ¡Bailemos! Wird in Literatur, Reden oder bei Dringlichkeit verwendet.\n**Negativ „Lass uns nicht…" verlangt IMMER den Subjuntivo:** ¡No comamos eso! ¡No vayamos allí! Man kann NICHT *„No vamos a comer" als Aufforderung verwenden.\n**Reflexiv:** Das -s fällt vor -nos weg, Akzent wird hinzugefügt: sentemos + nos → ¡Sentémonos! (nicht *sentemosnos).\n**„Vamos" vs. „Vayamos":** Bei „ir" ist „vamos" Standard („¡Vamos al cine!"), „vayamos" klingt überformell. Aber im Negativen: „¡No vayamos!" (nie *„No vamos").',
+    },
+    examples: [
+      {
+        sentence: '¡Vamos a comer algo! / ¡Comamos algo!',
+        translation: { en: 'Let\'s eat something! (informal / formal)', es: '¡Vamos a comer algo! / ¡Comamos algo!', fr: 'Mangeons quelque chose ! (informel / formel)', de: 'Lass uns etwas essen! (informell / formell)' },
+      },
+      {
+        sentence: '¡No perdamos más tiempo!',
+        translation: { en: 'Let\'s not waste any more time!', es: '¡No perdamos más tiempo!', fr: 'Ne perdons plus de temps !', de: 'Lass uns keine Zeit mehr verlieren!' },
+      },
+      {
+        sentence: '¡Sentémonos aquí!',
+        translation: { en: 'Let\'s sit down here!', es: '¡Sentémonos aquí!', fr: 'Asseyons-nous ici !', de: 'Setzen wir uns hier hin!' },
+      },
+    ],
+  },
+
+  es_b1_13: {
+    rule: {
+      en: '**"Llevar + time + gerundio"** expresses ongoing duration — the Spanish equivalent of "I\'ve been doing X for Y time."\n• **Llevar + time + gerundio:** "Llevo tres años viviendo aquí" = I\'ve been living here for 3 years.\n• **Llevar + time + sin + infinitivo:** "Llevo dos días sin dormir" = I haven\'t slept for 2 days.\n• **Past:** "Llevaba una hora esperando" = I had been waiting for an hour.\n• **Desde hace + present:** "Estudio español desde hace tres años" = same as "Llevo tres años estudiando."\n• **Desde que + verb:** "Desde que llegué, no he parado" = Since I arrived, I haven\'t stopped.\n**Key for German speakers:** German uses "seit + Präsens" (Ich lerne seit 3 Jahren). Spanish uses "llevar + gerundio" — a completely different structure for the same meaning.',
+      es: '**"Llevar + tiempo + gerundio"** expresa duración continua.\n• **Llevar + tiempo + gerundio:** "Llevo tres años viviendo aquí."\n• **Llevar + tiempo + sin + infinitivo:** "Llevo dos días sin dormir."\n• **Pasado:** "Llevaba una hora esperando."\n• **Desde hace + presente:** "Estudio español desde hace tres años" = igual que "Llevo tres años estudiando."\n• **Desde que + verbo:** "Desde que llegué, no he parado."',
+      fr: '**"Llevar + temps + gérondif"** exprime la durée en cours — l\'équivalent espagnol de « je fais X depuis Y temps ».\n• **Llevar + temps + gérondif :** "Llevo tres años viviendo aquí" = J\'habite ici depuis 3 ans.\n• **Llevar + temps + sin + infinitif :** "Llevo dos días sin dormir" = Je n\'ai pas dormi depuis 2 jours.\n• **Passé :** "Llevaba una hora esperando" = J\'attendais depuis une heure.\n• **Desde hace + présent :** "Estudio español desde hace tres años."\n• **Desde que + verbe :** "Desde que llegué, no he parado."',
+      de: '**„Llevar + Zeit + Gerundio"** drückt eine andauernde Dauer aus — das spanische Äquivalent zu „Ich mache X seit Y."\n• **Llevar + Zeit + Gerundio:** „Llevo tres años viviendo aquí" = Ich lebe seit 3 Jahren hier.\n• **Llevar + Zeit + sin + Infinitiv:** „Llevo dos días sin dormir" = Ich habe seit 2 Tagen nicht geschlafen.\n• **Vergangenheit:** „Llevaba una hora esperando" = Ich wartete seit einer Stunde.\n• **Desde hace + Präsens:** „Estudio español desde hace tres años" = dasselbe wie „Llevo tres años estudiando."\n• **Desde que + Verb:** „Desde que llegué, no he parado" = Seit ich ankam, habe ich nicht aufgehört.\n**Wichtig für Deutsche:** Deutsch nutzt „seit + Präsens" (Ich lerne seit 3 Jahren). Spanisch nutzt „llevar + Gerundio" — komplett andere Struktur für dieselbe Bedeutung.',
+    },
+    examples: [
+      {
+        sentence: 'Llevo cinco años trabajando en esta empresa.',
+        translation: { en: 'I\'ve been working at this company for five years.', es: 'Llevo cinco años trabajando en esta empresa.', fr: 'Je travaille dans cette entreprise depuis cinq ans.', de: 'Ich arbeite seit fünf Jahren in dieser Firma.' },
+      },
+      {
+        sentence: 'Llevaba dos horas esperando cuando llegaste.',
+        translation: { en: 'I had been waiting for two hours when you arrived.', es: 'Llevaba dos horas esperando cuando llegaste.', fr: 'J\'attendais depuis deux heures quand tu es arrivé.', de: 'Ich wartete seit zwei Stunden, als du kamst.' },
+      },
+      {
+        sentence: 'Llevo una semana sin hablar con ella.',
+        translation: { en: 'I haven\'t spoken to her for a week.', es: 'Llevo una semana sin hablar con ella.', fr: 'Je n\'ai pas parlé avec elle depuis une semaine.', de: 'Ich habe seit einer Woche nicht mit ihr gesprochen.' },
+      },
+    ],
+  },
+
   // ─── B2 ───────────────────────────────────────────────────────────────
 
   es_b2_01: {
@@ -733,6 +825,75 @@ export const spanishGrammarExplanations: Record<string, GrammarExplanation> = {
       {
         sentence: 'Me enamoré de ella en el primer momento.',
         translation: { en: 'I fell in love with her at first sight.', es: 'Me enamoré de ella en el primer momento.', fr: 'Je suis tombé amoureux d\'elle au premier regard.', de: 'Ich habe mich auf den ersten Blick in sie verliebt.' },
+      },
+    ],
+  },
+
+  es_b2_08: {
+    rule: {
+      en: 'Spanish has FIVE verbs for "to become" — each for a different type of change:\n• **Hacerse** — career, religion, ideology, social status (voluntary/gradual): "Se hizo abogado."\n• **Ponerse** — temporary emotion or physical state (sudden): "Se puso rojo." "Se puso nervioso."\n• **Volverse** — permanent character/personality change (often involuntary/negative): "Se volvió egoísta." "Se volvió loco."\n• **Convertirse en** — fundamental transformation (+ noun, always with "en"): "Se convirtió en un experto." "El agua se convirtió en hielo."\n• **Llegar a ser** — achievement through effort/time: "Llegó a ser presidente."\n**Common errors:** *"Se hizo enfermo" (WRONG — use ponerse for illness). *"Se puso inteligente" (WRONG — intelligence is permanent → volverse).',
+      es: 'Cinco verbos para "convertirse/llegar a ser":\n• **Hacerse** — profesión, religión, ideología (voluntario/gradual): "Se hizo abogado."\n• **Ponerse** — emoción o estado físico temporal (repentino): "Se puso rojo/nervioso."\n• **Volverse** — cambio permanente de carácter (a menudo involuntario/negativo): "Se volvió egoísta/loco."\n• **Convertirse en** — transformación fundamental (+ sustantivo, siempre con "en"): "Se convirtió en experto."\n• **Llegar a ser** — logro por esfuerzo/tiempo: "Llegó a ser presidente."\n**Errores comunes:** *"Se hizo enfermo" (MAL → ponerse). *"Se puso inteligente" (MAL → volverse).',
+      fr: 'L\'espagnol a CINQ verbes pour « devenir » :\n• **Hacerse** — carrière, religion, idéologie (volontaire/graduel) : « Se hizo abogado. »\n• **Ponerse** — émotion ou état physique temporaire (soudain) : « Se puso rojo/nervioso. »\n• **Volverse** — changement permanent de caractère (souvent involontaire/négatif) : « Se volvió egoísta/loco. »\n• **Convertirse en** — transformation fondamentale (+ nom, toujours avec « en ») : « Se convirtió en experto. »\n• **Llegar a ser** — réussite par l\'effort : « Llegó a ser presidente. »\n**Erreurs courantes :** *"Se hizo enfermo" (FAUX → ponerse). *"Se puso inteligente" (FAUX → volverse).',
+      de: 'Spanisch hat FÜNF Verben für „werden" — jedes für eine andere Art von Veränderung:\n• **Hacerse** — Beruf, Religion, Ideologie (freiwillig/allmählich): „Se hizo abogado" (Er wurde Anwalt).\n• **Ponerse** — vorübergehende Emotion oder körperlicher Zustand (plötzlich): „Se puso rojo" (Er wurde rot). „Se puso nervioso."\n• **Volverse** — dauerhafte Charakter-/Persönlichkeitsveränderung (oft unfreiwillig/negativ): „Se volvió egoísta" (Er wurde egoistisch).\n• **Convertirse en** — grundlegende Transformation (+ Nomen, immer mit „en"): „Se convirtió en un experto." „El agua se convirtió en hielo."\n• **Llegar a ser** — Errungenschaft durch Anstrengung/Zeit: „Llegó a ser presidente" (Er wurde Präsident).\n**Häufige Fehler:** *„Se hizo enfermo" (FALSCH — ponerse für Krankheit). *„Se puso inteligente" (FALSCH — Intelligenz ist permanent → volverse).',
+    },
+    examples: [
+      {
+        sentence: 'Se hizo famoso después de su primer libro.',
+        translation: { en: 'He became famous after his first book.', es: 'Se hizo famoso después de su primer libro.', fr: 'Il est devenu célèbre après son premier livre.', de: 'Er wurde nach seinem ersten Buch berühmt.' },
+      },
+      {
+        sentence: 'Se puso muy contenta al recibir la noticia.',
+        translation: { en: 'She became very happy when she received the news.', es: 'Se puso muy contenta al recibir la noticia.', fr: 'Elle est devenue très heureuse en recevant la nouvelle.', de: 'Sie wurde sehr froh, als sie die Nachricht bekam.' },
+      },
+      {
+        sentence: 'Con los años, se volvió cada vez más desconfiado.',
+        translation: { en: 'Over the years, he became more and more distrustful.', es: 'Con los años, se volvió cada vez más desconfiado.', fr: 'Au fil des ans, il est devenu de plus en plus méfiant.', de: 'Im Laufe der Jahre wurde er immer misstrauischer.' },
+      },
+    ],
+  },
+
+  es_b2_09: {
+    rule: {
+      en: 'The **causative construction** expresses making/letting someone do something:\n• **Hacer + infinitive** (make/cause): "Hizo llorar al niño" = He made the child cry. "Me hizo esperar" = He made me wait.\n• **Mandar + infinitive** (order/have done): "Mandó construir una casa" = He had a house built.\n• **Dejar + infinitive** (allow): "No me deja salir" = She doesn\'t let me go out.\n• **Permitir + infinitive** (formal allow): "No nos permiten entrar" = They don\'t allow us to enter.\n• **Hacerse + infinitive** (have sth done to oneself): "Se hizo cortar el pelo" = She had her hair cut.\n**Pronoun placement:** Pronouns go BEFORE the conjugated verb: "Lo hizo reparar" (He had it repaired), not *"Hizo repararlo."',
+      es: 'La **construcción causativa** expresa hacer/dejar que alguien haga algo:\n• **Hacer + infinitivo** (causar/obligar): "Hizo llorar al niño." "Me hizo esperar."\n• **Mandar + infinitivo** (ordenar): "Mandó construir una casa."\n• **Dejar + infinitivo** (permitir): "No me deja salir."\n• **Permitir + infinitivo** (formal): "No nos permiten entrar."\n• **Hacerse + infinitivo** (hacerse hacer algo): "Se hizo cortar el pelo."\n**Pronombres:** van ANTES del verbo conjugado: "Lo hizo reparar" (no *"Hizo repararlo").',
+      fr: 'La **construction causative** exprime faire/laisser quelqu\'un faire quelque chose :\n• **Hacer + infinitif** (faire) : « Hizo llorar al niño » = Il a fait pleurer l\'enfant.\n• **Mandar + infinitif** (ordonner) : « Mandó construir una casa. »\n• **Dejar + infinitif** (laisser) : « No me deja salir. »\n• **Permitir + infinitif** (permettre, formel) : « No nos permiten entrar. »\n• **Hacerse + infinitif** (se faire) : « Se hizo cortar el pelo » = Elle s\'est fait couper les cheveux.\n**Pronoms :** avant le verbe conjugué : « Lo hizo reparar » (pas *"Hizo repararlo").',
+      de: 'Die **Kausativkonstruktion** drückt aus, jemanden etwas tun zu lassen/zu veranlassen:\n• **Hacer + Infinitiv** (veranlassen/zwingen): „Hizo llorar al niño" = Er brachte das Kind zum Weinen. „Me hizo esperar" = Er ließ mich warten.\n• **Mandar + Infinitiv** (beauftragen): „Mandó construir una casa" = Er ließ ein Haus bauen.\n• **Dejar + Infinitiv** (erlauben): „No me deja salir" = Sie lässt mich nicht raus.\n• **Permitir + Infinitiv** (formell erlauben): „No nos permiten entrar."\n• **Hacerse + Infinitiv** (sich etwas machen lassen): „Se hizo cortar el pelo" = Sie ließ sich die Haare schneiden.\n**Pronomen:** stehen VOR dem konjugierten Verb: „Lo hizo reparar" (nicht *„Hizo repararlo").',
+    },
+    examples: [
+      {
+        sentence: 'El profesor nos hizo repetir la frase tres veces.',
+        translation: { en: 'The teacher made us repeat the sentence three times.', es: 'El profesor nos hizo repetir la frase tres veces.', fr: 'Le professeur nous a fait répéter la phrase trois fois.', de: 'Der Lehrer ließ uns den Satz dreimal wiederholen.' },
+      },
+      {
+        sentence: 'Se hizo cortar el pelo ayer.',
+        translation: { en: 'She had her hair cut yesterday.', es: 'Se hizo cortar el pelo ayer.', fr: 'Elle s\'est fait couper les cheveux hier.', de: 'Sie hat sich gestern die Haare schneiden lassen.' },
+      },
+      {
+        sentence: 'No me dejan entrar sin invitación.',
+        translation: { en: 'They don\'t let me enter without an invitation.', es: 'No me dejan entrar sin invitación.', fr: 'Ils ne me laissent pas entrer sans invitation.', de: 'Sie lassen mich nicht ohne Einladung rein.' },
+      },
+    ],
+  },
+
+  es_b2_10: {
+    rule: {
+      en: 'Participle agreement depends on the auxiliary verb:\n• **Haber + participle** (compound tenses): the participle is ALWAYS invariable — "Ella ha hecho", "Ellas han escrito", never *hecha/*escritas.\n• **Estar + participle** (states/results): the participle agrees in gender and number with the subject — "La puerta está abierta", "Los platos están lavados".\n• **Ser + participle** (passive voice): the participle agrees with the subject — "La carta fue escrita por María", "Los libros fueron publicados".\nKey rule: if you see "haber", don\'t change the ending. If you see "estar" or "ser", match gender and number.',
+      es: 'La concordancia del participio depende del verbo auxiliar:\n• **Haber + participio** (tiempos compuestos): el participio es SIEMPRE invariable — "Ella ha hecho", "Ellas han escrito", nunca *hecha/*escritas.\n• **Estar + participio** (estados/resultados): el participio concuerda en género y número con el sujeto — "La puerta está abierta", "Los platos están lavados".\n• **Ser + participio** (voz pasiva): el participio concuerda con el sujeto — "La carta fue escrita por María", "Los libros fueron publicados".\nRegla clave: si ves "haber", no cambies la terminación. Si ves "estar" o "ser", ajusta género y número.',
+      fr: 'L\'accord du participe dépend de l\'auxiliaire :\n• **Haber + participe** (temps composés) : le participe est TOUJOURS invariable — "Ella ha hecho", "Ellas han escrito", jamais *hecha/*escritas.\n• **Estar + participe** (états/résultats) : le participe s\'accorde en genre et nombre avec le sujet — "La puerta está abierta", "Los platos están lavados".\n• **Ser + participe** (voix passive) : le participe s\'accorde avec le sujet — "La carta fue escrita", "Los libros fueron publicados".\nRègle clé : avec "haber", pas de changement. Avec "estar" ou "ser", accorder en genre et nombre.',
+      de: 'Die Partizip-Kongruenz hängt vom Hilfsverb ab:\n• **Haber + Partizip** (zusammengesetzte Zeiten): das Partizip ist IMMER unveränderlich — "Ella ha hecho", "Ellas han escrito", nie *hecha/*escritas.\n• **Estar + Partizip** (Zustände/Ergebnisse): das Partizip stimmt in Genus und Numerus mit dem Subjekt überein — "La puerta está abierta", "Los platos están lavados".\n• **Ser + Partizip** (Passiv): das Partizip stimmt mit dem Subjekt überein — "La carta fue escrita", "Los libros fueron publicados".\nHauptregel: Bei "haber" nie ändern. Bei "estar" oder "ser" in Genus und Numerus anpassen.',
+    },
+    examples: [
+      {
+        sentence: 'Ella ha escrito tres cartas. / Las cartas están escritas.',
+        translation: { en: 'She has written three letters. / The letters are written.', es: 'Ella ha escrito tres cartas. / Las cartas están escritas.', fr: 'Elle a écrit trois lettres. / Les lettres sont écrites.', de: 'Sie hat drei Briefe geschrieben. / Die Briefe sind geschrieben.' },
+      },
+      {
+        sentence: 'Hemos hecho la tarea. / La tarea está hecha.',
+        translation: { en: 'We have done the homework. / The homework is done.', es: 'Hemos hecho la tarea. / La tarea está hecha.', fr: 'Nous avons fait les devoirs. / Les devoirs sont faits.', de: 'Wir haben die Aufgabe gemacht. / Die Aufgabe ist gemacht.' },
+      },
+      {
+        sentence: 'La casa fue construida en 1950.',
+        translation: { en: 'The house was built in 1950.', es: 'La casa fue construida en 1950.', fr: 'La maison a été construite en 1950.', de: 'Das Haus wurde 1950 gebaut.' },
       },
     ],
   },

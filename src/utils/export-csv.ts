@@ -1,4 +1,4 @@
-import * as FileSystem from 'expo-file-system';
+import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 import { useErrorLogStore } from '../stores/error-log-store';
 import { useSM2Store } from '../stores/sm2-store';

@@ -19,6 +19,9 @@ import { formalRegisterEnSets } from './formal-register-en';
 import { usedToSets } from './used-to';
 import { causativeSets } from './causative';
 import { connectorsSets } from './connectors';
+import { thereIsSets } from './there-is';
+import { agoForSinceSets } from './ago-for-since';
+import { presentPerfectDurationSets } from './present-perfect-duration';
 
 export {
   articlesEnSets,
@@ -41,6 +44,9 @@ export {
   usedToSets,
   causativeSets,
   connectorsSets,
+  thereIsSets,
+  agoForSinceSets,
+  presentPerfectDurationSets,
 };
 
 const allSets: ChoiceExerciseSet[] = [
@@ -64,6 +70,9 @@ const allSets: ChoiceExerciseSet[] = [
   ...usedToSets,
   ...causativeSets,
   ...connectorsSets,
+  ...thereIsSets,
+  ...agoForSinceSets,
+  ...presentPerfectDurationSets,
 ];
 
 const choiceExerciseMap = new Map<string, ChoiceExerciseSet>(

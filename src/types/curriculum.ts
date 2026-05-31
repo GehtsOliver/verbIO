@@ -25,6 +25,13 @@ export type GrammarTopicType =
   | 'pasiva_es'
   | 'relativos_es'
   | 'modales_es'
+  | 'cohortativo_es'
+  | 'hay_existencial_es'
+  | 'hace_tiempo_es'
+  | 'llevar_desde_es'
+  | 'cambios_estado_es'
+  | 'causativo_es'
+  | 'participio_concordancia_es'
   // French
   | 'etre_avoir'
   | 'articles_fr'
@@ -45,6 +52,13 @@ export type GrammarTopicType =
   | 'conditionnels_fr'
   | 'modaux_fr'
   | 'connecteurs_fr'
+  | 'il_y_a_fr'
+  | 'negation_fr'
+  | 'depuis_fr'
+  | 'manquer_fr'
+  | 'imperatif_nous_fr'
+  | 'causatif_fr'
+  | 'accord_participe_fr'
   // German
   | 'sein_haben'
   | 'artikel_de'
@@ -84,7 +98,10 @@ export type GrammarTopicType =
   | 'formal_register_en'
   | 'used_to_en'
   | 'causative_en'
-  | 'connectors_en';
+  | 'connectors_en'
+  | 'there_is_en'
+  | 'ago_for_since_en'
+  | 'present_perfect_duration_en';
 
 export type LessonExerciseType =
   | 'conjugation'

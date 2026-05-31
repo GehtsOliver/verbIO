@@ -1,6 +1,5 @@
-import React from 'react';
-import { View, Text, Image, StyleSheet, Pressable, SafeAreaView } from 'react-native';
-import Animated, { useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
+import React, { useRef } from 'react';
+import { View, Text, Image, StyleSheet, Pressable, SafeAreaView, Animated } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTheme, typography } from '../../src/theme';
 import { useSettingsStore } from '../../src/stores/settings-store';
@@ -41,32 +40,32 @@ function FlagCard({
   colors: any;
   onPress: () => void;
 }) {
-  const scale = useSharedValue(1);
-  const elevation = useSharedValue(3);
+  const scale = useRef(new Animated.Value(1)).current;
+  const elevation = useRef(new Animated.Value(3)).current;
 
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-    shadowOpacity: elevation.value * 0.027,
-    elevation: elevation.value,
-  }));
+  const animatedStyle = {
+    transform: [{ scale }],
+    shadowOpacity: elevation.interpolate({ inputRange: [0, 10], outputRange: [0, 0.27] }),
+    elevation,
+  };
 
   const handleHoverIn = () => {
-    scale.value = withSpring(1.06, { damping: 12, stiffness: 180 });
-    elevation.value = withSpring(8, { damping: 12, stiffness: 180 });
+    Animated.spring(scale, { toValue: 1.06, damping: 12, stiffness: 180, useNativeDriver: true }).start();
+    Animated.spring(elevation, { toValue: 8, damping: 12, stiffness: 180, useNativeDriver: false }).start();
   };
 
   const handleHoverOut = () => {
-    scale.value = withSpring(1, { damping: 12, stiffness: 180 });
-    elevation.value = withSpring(3, { damping: 12, stiffness: 180 });
+    Animated.spring(scale, { toValue: 1, damping: 12, stiffness: 180, useNativeDriver: true }).start();
+    Animated.spring(elevation, { toValue: 3, damping: 12, stiffness: 180, useNativeDriver: false }).start();
   };
 
   const handlePressIn = () => {
-    scale.value = withSpring(0.95, { damping: 15, stiffness: 200 });
+    Animated.spring(scale, { toValue: 0.95, damping: 15, stiffness: 200, useNativeDriver: true }).start();
   };
 
   const handlePressOut = () => {
-    scale.value = withSpring(1, { damping: 12, stiffness: 180 });
-    elevation.value = withSpring(3, { damping: 12, stiffness: 180 });
+    Animated.spring(scale, { toValue: 1, damping: 12, stiffness: 180, useNativeDriver: true }).start();
+    Animated.spring(elevation, { toValue: 3, damping: 12, stiffness: 180, useNativeDriver: false }).start();
   };
 
   return (

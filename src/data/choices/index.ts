@@ -39,3 +39,47 @@ export function getChoiceExerciseSetForLanguage(
       return undefined;
   }
 }
+
+let getAllSpanish: (() => ChoiceExerciseSet[]) | null = null;
+let getAllFrench: (() => ChoiceExerciseSet[]) | null = null;
+let getAllGerman: (() => ChoiceExerciseSet[]) | null = null;
+let getAllEnglish: (() => ChoiceExerciseSet[]) | null = null;
+
+try {
+  const m = require('./spanish');
+  getAllSpanish = m.getAllChoiceExerciseSets;
+} catch {}
+try {
+  const m = require('./french');
+  getAllFrench = m.getAllChoiceExerciseSets;
+} catch {}
+try {
+  const m = require('./german');
+  getAllGerman = m.getAllChoiceExerciseSets;
+} catch {}
+try {
+  const m = require('./english');
+  getAllEnglish = m.getAllChoiceExerciseSets;
+} catch {}
+
+export function getChoiceSetsByTopicType(
+  lang: PracticeLanguage,
+  topicType: string
+): ChoiceExerciseSet[] {
+  let allSets: ChoiceExerciseSet[] = [];
+  switch (lang) {
+    case 'es':
+      allSets = getAllSpanish?.() ?? [];
+      break;
+    case 'fr':
+      allSets = getAllFrench?.() ?? [];
+      break;
+    case 'de':
+      allSets = getAllGerman?.() ?? [];
+      break;
+    case 'en':
+      allSets = getAllEnglish?.() ?? [];
+      break;
+  }
+  return allSets.filter((s) => s.topicType === topicType);
+}

@@ -12,6 +12,7 @@ import { useSM2Store } from '../../src/stores/sm2-store';
 import { useErrorLogStore } from '../../src/stores/error-log-store';
 import { Ionicons } from '@expo/vector-icons';
 import { UILanguage, PracticeLanguage } from '../../src/types';
+import { spanishPronouns, frenchPronouns, germanPronouns, englishPronouns } from '../../src/data/tenses';
 import { exportDataAsCsv } from '../../src/utils/export-csv';
 import { useDiagnosticStore } from '../../src/stores/diagnostic-store';
 import { useProblemVerbsStore } from '../../src/stores/problem-verbs-store';
@@ -57,6 +58,15 @@ export default function SettingsScreen() {
   const setSoundEnabled = useSettingsStore((s) => s.setSoundEnabled);
   const accentMode = useSettingsStore((s) => s.accentMode);
   const setAccentMode = useSettingsStore((s) => s.setAccentMode);
+  const pronounFilter = useSettingsStore((s) => s.pronounFilter)[practiceLanguage];
+  const setPronounFilter = useSettingsStore((s) => s.setPronounFilter);
+  const pronounsForLang: Record<PracticeLanguage, string[]> = {
+    es: spanishPronouns,
+    fr: frenchPronouns,
+    de: germanPronouns,
+    en: englishPronouns,
+  };
+  const allPronouns = pronounsForLang[practiceLanguage];
   const selectedLang = UI_LANGUAGES.find((l) => l.id === uiLanguage);
 
   const handleSelect = (id: UILanguage) => {
@@ -260,6 +270,72 @@ export default function SettingsScreen() {
             {accentMode === 'strict'
               ? t('settings.accentStrictDesc', { defaultValue: 'Accents must be correct' })
               : t('settings.accentLooseDesc', { defaultValue: 'Accepts answers without accents (with warning)' })
+            }
+          </Text>
+        </View>
+
+        {/* Pronoun Filter */}
+        <View style={styles.section}>
+          <Text style={[typography.captionBold, { color: colors.textMuted, marginBottom: 8, textTransform: 'uppercase', letterSpacing: 1 }]}>
+            {t('verb.filterPersons', { defaultValue: 'Filter Persons' })}
+          </Text>
+          <View style={styles.toggleRow}>
+            <TouchableOpacity
+              style={[
+                styles.toggleOption,
+                {
+                  backgroundColor: pronounFilter.length === 0 ? colors.primary : colors.card,
+                  borderColor: pronounFilter.length === 0 ? colors.primary : colors.border,
+                },
+              ]}
+              onPress={() => setPronounFilter(practiceLanguage, [])}
+              activeOpacity={0.7}
+            >
+              <Text
+                style={[
+                  typography.bodyBold,
+                  { color: pronounFilter.length === 0 ? '#fff' : colors.textSecondary },
+                ]}
+              >
+                {t('verb.allPersons', { defaultValue: 'All' })}
+              </Text>
+            </TouchableOpacity>
+            {allPronouns.map((p) => {
+              const active = pronounFilter.includes(p);
+              return (
+                <TouchableOpacity
+                  key={p}
+                  style={[
+                    styles.toggleOption,
+                    {
+                      backgroundColor: active ? colors.primary : colors.card,
+                      borderColor: active ? colors.primary : colors.border,
+                    },
+                  ]}
+                  onPress={() => {
+                    const next = active
+                      ? pronounFilter.filter((x) => x !== p)
+                      : [...pronounFilter, p];
+                    setPronounFilter(practiceLanguage, next);
+                  }}
+                  activeOpacity={0.7}
+                >
+                  <Text
+                    style={[
+                      typography.bodyBold,
+                      { color: active ? '#fff' : colors.text },
+                    ]}
+                  >
+                    {p}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+          <Text style={[typography.caption, { color: colors.textSecondary, marginTop: 6 }]}>
+            {pronounFilter.length === 0
+              ? t('settings.pronounFilterAllDesc', { defaultValue: 'All persons included in exercises' })
+              : t('settings.pronounFilterActiveDesc', { defaultValue: 'Only selected persons appear in conjugation exercises' })
             }
           </Text>
         </View>

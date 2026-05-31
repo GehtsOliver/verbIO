@@ -31,7 +31,7 @@ export function ConjugationTable({ verb, tenseDefinition, expanded, onToggle }: 
         activeOpacity={0.7}
       >
         <Text style={[styles.tenseName, { color: colors.text }]}>
-          {tenseDefinition.label.en}
+          {tenseDefinition.label.en}{tenseDefinition.literary ? ' [Lit.]' : ''}
         </Text>
         <Ionicons
           name={expanded ? 'chevron-up' : 'chevron-down'}

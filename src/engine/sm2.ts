@@ -65,6 +65,24 @@ export function createSM2Item(
   };
 }
 
+export function createSM2TopicItem(
+  key: string,
+  lang: SM2Item['lang'],
+  topicType: string,
+): SM2Item {
+  return {
+    key,
+    lang,
+    tense: '' as any,
+    topicType: topicType as any,
+    easeFactor: 2.5,
+    interval: 0,
+    repetitions: 0,
+    nextReviewDate: getToday(),
+    lastReviewDate: '',
+  };
+}
+
 export function isDue(item: SM2Item): boolean {
   return item.nextReviewDate <= getToday();
 }

@@ -1,6 +1,6 @@
-# LingoDrill — Architecture
+# VerbIO — Architecture
 
-> Serious grammar drill tool for B1+ adults. No gamification. Next: monetization (freemium).
+> Verb mastery tool for B1+ adults: produce the right verb form in any context. No gamification. Next: TestFlight beta.
 
 ## Screen Flow (Post Pivot)
 
@@ -423,7 +423,7 @@ Grammar Tree (tap flash icon on conjugation topic)
 | level-store | AsyncStorage | CEFR level, placement test results |
 | lesson-progress-store | AsyncStorage | Per-lesson progress (accuracy, completion, viewed explanations) |
 | progress-store | AsyncStorage | Legacy per-language stats (retained for backward compatibility) |
-| sm2-store | AsyncStorage | SM-2 spaced repetition (ease factor, interval, repetitions, next review date per item) |
+| sm2-store | AsyncStorage | SM-2 spaced repetition (ease factor, interval, repetitions, next review date per item). Tracks both verb+tense items and grammar topic items (topic::topicType keys). |
 | error-log-store | AsyncStorage | Wrong answers with full context (topicType, tense, verb, exerciseType). Max 500/language. |
 | exercise-store | Ephemeral | Active exercise session state (lessonId, current exercises) |
 | seen-exercises-store | AsyncStorage | Tracks completed choice/fill-blank item IDs per lang:topicType. Prevents repeats until pool exhausted, then mixes 1 seen + LLM items. |
@@ -435,7 +435,7 @@ Grammar Tree (tap flash icon on conjugation topic)
 - `lingodrill-level` — CEFR level, placement test results
 - `lingodrill-lesson-progress` — per-lesson accuracy, completion, and viewed grammar explanations
 - `lingodrill-progress` — legacy per-language stats
-- `lingodrill-sm2` — SM-2 items per language (ease factor, interval, repetitions, next review date)
+- `lingodrill-sm2` — SM-2 items per language (verb+tense items keyed as `verb::tense` or `tense::tense`, grammar topic items keyed as `topic::topicType`)
 - `lingodrill-error-log` — wrong answers with full context for pattern detection
 - `seen-exercises-store` — completed exercise item IDs per lang:topicType for no-repeat tracking
 - `lingodrill-vocab` — auto-collected vocabulary items with embedded SM-2 fields per language

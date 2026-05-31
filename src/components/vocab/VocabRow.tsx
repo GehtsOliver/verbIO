@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { Swipeable } from 'react-native-gesture-handler';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../theme';
 import { typography } from '../../theme/typography';
@@ -12,12 +13,26 @@ interface Props {
 
 export function VocabRow({ item, onDelete }: Props) {
   const { colors } = useTheme();
+  const swipeRef = useRef<Swipeable>(null);
 
   const easeColor = item.easeFactor < 2.0 ? colors.error
     : item.easeFactor < 2.5 ? '#F59E0B'
     : colors.success;
 
-  return (
+  const renderRightActions = () => (
+    <TouchableOpacity
+      style={styles.deleteButton}
+      activeOpacity={0.7}
+      onPress={() => {
+        swipeRef.current?.close();
+        onDelete?.(item.key);
+      }}
+    >
+      <Ionicons name="trash-outline" size={22} color="#fff" />
+    </TouchableOpacity>
+  );
+
+  const row = (
     <View style={[styles.row, { backgroundColor: colors.card, borderColor: colors.border }]}>
       <View style={[styles.easeDot, { backgroundColor: easeColor }]} />
       <View style={styles.content}>
@@ -32,14 +47,21 @@ export function VocabRow({ item, onDelete }: Props) {
         name={item.source === 'lookup' ? 'eye-outline' : 'close-circle-outline'}
         size={16}
         color={colors.textMuted}
-        style={styles.sourceIcon}
       />
-      {onDelete && (
-        <TouchableOpacity onPress={() => onDelete(item.key)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-          <Ionicons name="trash-outline" size={18} color={colors.textMuted} />
-        </TouchableOpacity>
-      )}
     </View>
+  );
+
+  if (!onDelete) return row;
+
+  return (
+    <Swipeable
+      ref={swipeRef}
+      renderRightActions={renderRightActions}
+      rightThreshold={40}
+      overshootRight={false}
+    >
+      {row}
+    </Swipeable>
   );
 }
 
@@ -61,8 +83,15 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
+    marginRight: 8,
   },
-  sourceIcon: {
-    marginRight: 12,
+  deleteButton: {
+    width: 72,
+    backgroundColor: '#EF4444',
+    borderRadius: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginLeft: 8,
+    marginBottom: 8,
   },
 });

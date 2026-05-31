@@ -10,7 +10,9 @@ import { useDiagnosticStore } from '../../src/stores/diagnostic-store';
 import { useLevelStore } from '../../src/stores/level-store';
 import { Button } from '../../src/components/ui/Button';
 import { DiagnosticArea, DIAGNOSTIC_AREAS, AreaResult } from '../../src/types/diagnostic';
-import { CEFRLevel } from '../../src/types';
+import { CEFRLevel, GrammarTopicType } from '../../src/types';
+import { getCurriculumForLanguage } from '../../src/data/curriculum';
+import { AREA_TOPIC_MAP } from '../../src/engine/recommended-topics';
 
 const AREA_LABELS: Record<DiagnosticArea, Record<string, string>> = {
   indicative_tenses: { en: 'Indicative Tenses', es: 'Tiempos Indicativos', fr: 'Temps Indicatifs', de: 'Indikativ-Zeiten' },
@@ -68,17 +70,31 @@ export default function DiagnosticResultScreen() {
 
   const handleDrill = (area: DiagnosticArea) => {
     const areaResult = latestResult.areaResults[area];
-    if (areaResult.weakTopicTypes.length > 0) {
-      const topicType = areaResult.weakTopicTypes[0];
-      router.push({
-        pathname: '/drill/[topicId]',
-        params: {
-          topicId: topicType,
-          lessonIds: topicType,
-          label: AREA_LABELS[area][uiLanguage],
-        },
-      } as any);
-    }
+    const candidateTopics: GrammarTopicType[] =
+      areaResult.weakTopicTypes.length > 0
+        ? areaResult.weakTopicTypes
+        : AREA_TOPIC_MAP[practiceLanguage]?.[area] ?? [];
+
+    if (candidateTopics.length === 0) return;
+
+    const curriculum = getCurriculumForLanguage(practiceLanguage);
+    const allLessons = curriculum.flatMap((lv) => lv.lessons);
+    const topicSet = new Set<string>(candidateTopics);
+    const matchedLessonIds = allLessons
+      .filter((l) => topicSet.has(l.topicType) && l.topicType !== 'conjugation')
+      .map((l) => l.id);
+
+    if (matchedLessonIds.length === 0) return;
+
+    const primaryTopic = candidateTopics[0];
+    router.push({
+      pathname: '/drill/[topicId]',
+      params: {
+        topicId: primaryTopic,
+        lessonIds: matchedLessonIds.join(','),
+        label: AREA_LABELS[area][uiLanguage],
+      },
+    } as any);
   };
 
   const totalAccuracy = latestResult.totalItems > 0

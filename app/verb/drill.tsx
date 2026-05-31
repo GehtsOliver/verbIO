@@ -1,6 +1,5 @@
-import React, { useState, useCallback, useEffect, useMemo } from 'react';
-import { View, Text, ScrollView, StyleSheet, SafeAreaView, TouchableOpacity } from 'react-native';
-import Animated, { useSharedValue, useAnimatedStyle, withTiming } from 'react-native-reanimated';
+import React, { useState, useCallback, useEffect, useMemo, useRef } from 'react';
+import { View, Text, ScrollView, StyleSheet, SafeAreaView, TouchableOpacity, Animated } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
@@ -41,6 +40,8 @@ export default function VerbDrillScreen() {
   const uiLanguage = useSettingsStore((s) => s.uiLanguage);
   const accentMode = useSettingsStore((s) => s.accentMode);
   const verbExerciseCount = useSettingsStore((s) => s.verbExerciseCount);
+  const pronounFilter = useSettingsStore((s) => s.pronounFilter)[practiceLanguage] ?? [];
+  const setPronounFilter = useSettingsStore((s) => s.setPronounFilter);
 
   const {
     exercises,
@@ -78,6 +79,26 @@ export default function VerbDrillScreen() {
     );
   }, [verbs, tenseDefinitions]);
 
+  const allPronouns = useMemo(() => {
+    const allTenseDefs = tensesByLanguage[practiceLanguage];
+    const pronounSet = new Set<string>();
+    for (const td of allTenseDefs) {
+      for (const p of td.pronouns) pronounSet.add(p);
+    }
+    return [...pronounSet];
+  }, [practiceLanguage]);
+
+  const togglePronoun = (pronoun: string) => {
+    const current = new Set(pronounFilter);
+    if (current.has(pronoun)) current.delete(pronoun);
+    else current.add(pronoun);
+    setPronounFilter(practiceLanguage, [...current]);
+  };
+
+  const clearPronounFilter = () => {
+    setPronounFilter(practiceLanguage, []);
+  };
+
   const [phase, setPhase] = useState<Phase>(mode === 'problem' ? 'select' : 'select');
   const [selectedTenses, setSelectedTenses] = useState<Set<string>>(new Set());
   const [feedbackResult, setFeedbackResult] = useState<AnswerResult | null>(null);
@@ -85,15 +106,19 @@ export default function VerbDrillScreen() {
   const [correctFlashTrigger, setCorrectFlashTrigger] = useState(false);
   const [shakeTrigger, setShakeTrigger] = useState(false);
 
-  const progressWidth = useSharedValue(0);
+  const progressWidth = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     if (exercises.length > 0) {
-      progressWidth.value = withTiming((currentIndex / exercises.length) * 100, { duration: 400 });
+      Animated.timing(progressWidth, {
+        toValue: (currentIndex / exercises.length) * 100,
+        duration: 400,
+        useNativeDriver: false,
+      }).start();
     }
   }, [currentIndex, exercises.length]);
-  const progressAnimatedStyle = useAnimatedStyle(() => ({
-    width: `${progressWidth.value}%` as any,
-  }));
+  const progressAnimatedStyle = {
+    width: progressWidth.interpolate({ inputRange: [0, 100], outputRange: ['0%', '100%'] }),
+  };
 
   const toggleTense = (tenseId: string) => {
     setSelectedTenses((prev) => {
@@ -121,7 +146,9 @@ export default function VerbDrillScreen() {
       uiLanguage,
       tenses,
       verbExerciseCount,
-      { infinitives }
+      { infinitives },
+      undefined,
+      pronounFilter.length > 0 ? pronounFilter : undefined,
     );
     if (generated.length > 0) {
       startSession(generated, tenses);
@@ -235,10 +262,62 @@ export default function VerbDrillScreen() {
                     color={selectedTenses.has(td.id) ? colors.primary : colors.textMuted}
                   />
                   <Text style={[styles.tenseLabel, { color: colors.text }]}>
-                    {td.label[uiLanguage]}
+                    {td.label[uiLanguage]}{td.literary ? ' [Lit.]' : ''}
                   </Text>
                 </TouchableOpacity>
               ))}
+            </View>
+
+            <Text style={[styles.sectionLabel, { color: colors.textSecondary }]}>
+              {t('verb.filterPersons')}
+            </Text>
+            <View style={styles.pronounRow}>
+              <TouchableOpacity
+                style={[
+                  styles.pronounChip,
+                  {
+                    backgroundColor: pronounFilter.length === 0 ? colors.primary : colors.card,
+                    borderColor: pronounFilter.length === 0 ? colors.primary : colors.border,
+                  },
+                ]}
+                onPress={clearPronounFilter}
+                activeOpacity={0.7}
+              >
+                <Text
+                  style={[
+                    styles.pronounChipText,
+                    { color: pronounFilter.length === 0 ? '#fff' : colors.textSecondary },
+                  ]}
+                >
+                  {t('verb.allPersons')}
+                </Text>
+              </TouchableOpacity>
+              {allPronouns.map((p) => {
+                const active = pronounFilter.includes(p);
+                return (
+                  <TouchableOpacity
+                    key={p}
+                    style={[
+                      styles.pronounChip,
+                      {
+                        backgroundColor: active ? colors.primary : colors.card,
+                        borderColor: active ? colors.primary : colors.border,
+                      },
+                    ]}
+                    onPress={() => togglePronoun(p)}
+                    activeOpacity={0.7}
+                  >
+                    <Text
+                      style={[
+                        styles.pronounChipText,
+                        { color: active ? '#fff' : colors.text },
+                      ]}
+                    >
+                      {p}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
             </View>
 
             <View style={styles.bottomPadding} />
@@ -441,6 +520,29 @@ const styles = StyleSheet.create({
   tenseLabel: {
     fontSize: 15,
     fontWeight: '500',
+  },
+  sectionLabel: {
+    fontSize: 13,
+    fontWeight: '600',
+    marginBottom: 10,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
+  pronounRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginBottom: 20,
+  },
+  pronounChip: {
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 16,
+    borderWidth: 1,
+  },
+  pronounChipText: {
+    fontSize: 14,
+    fontWeight: '600',
   },
   bottomPadding: {
     height: 100,

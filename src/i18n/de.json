@@ -21,6 +21,7 @@
     "exercises": "Übungen",
     "tensesForms": "Zeitformen",
     "all": "Alle Niveaus",
+    "yourLevel": "Dein Niveau",
     "retry": "Nochmal",
     "verbs": "Verben",
     "verb": "Verb",
@@ -28,7 +29,7 @@
     "exportFailed": "Export fehlgeschlagen. Bitte erneut versuchen."
   },
   "onboarding": {
-    "welcome": "Willkommen bei Loro Grammar!",
+    "welcome": "Willkommen bei VerbIO!",
     "selectUILanguage": "Wähle deine Sprache",
     "selectPracticeLanguage": "Welche Sprache möchtest du üben?",
     "spanish": "Spanisch",
@@ -38,8 +39,8 @@
     "letsGo": "Los geht's!"
   },
   "home": {
-    "title": "Loro Grammar",
-    "subtitle": "Verbkonjugation üben",
+    "title": "VerbIO",
+    "subtitle": "Jedes Verb. Jede Form. Jeder Kontext.",
     "modeA": "Zeitformen-Übung",
     "modeADescription": "Wähle Zeitformen und übe die Konjugation mit gezielten Aufgaben",
     "startPractice": "Übung starten",
@@ -76,7 +77,9 @@
     "daysAgo": "vor {{count}}T",
     "noTestYet": "Mach einen Diagnosetest, um dein Level zu sehen",
     "drillWeaknesses": "Schwächen üben",
-    "weakAreas": "{{count}} Bereiche unter 60%"
+    "weakAreas": "{{count}} Bereiche unter 60%",
+    "verbOfDay": "Verb des Tages",
+    "drill": "Üben"
   },
   "review": {
     "title": "Wiederholung"
@@ -228,6 +231,8 @@
     "accentStrict": "Streng",
     "accentLooseDesc": "Akzeptiert Antworten ohne Akzente (mit Warnung)",
     "accentStrictDesc": "Akzente müssen korrekt sein",
+    "pronounFilterAllDesc": "Alle Personen in Übungen enthalten",
+    "pronounFilterActiveDesc": "Nur ausgewählte Personen erscheinen in Konjugationsübungen",
     "exportData": "Daten exportieren (CSV)"
   },
   "explanation": {
@@ -281,7 +286,13 @@
     "items": "Aufgaben",
     "noVerbs": "Keine Verben gefunden",
     "tenseCount": "{{count}} Zeitformen ausgewählt",
-    "verbPairs": "Verbpaare"
+    "verbPairs": "Verbpaare",
+    "filterPersons": "Personen filtern",
+    "allPersons": "Alle",
+    "searchFavorites": "Favoriten suchen...",
+    "noFavorites": "Noch keine Lieblingsverben",
+    "noFavoritesHint": "Markiere Verben auf der Verb-Detailseite",
+    "notPracticed": "Noch nicht geübt"
   },
   "vocab": {
     "title": "Vokabeln",

@@ -1,6 +1,5 @@
-import React from 'react';
-import { View, Text, StyleSheet, Pressable, SafeAreaView } from 'react-native';
-import Animated, { useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
+import React, { useRef } from 'react';
+import { View, Text, StyleSheet, Pressable, SafeAreaView, Animated } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTheme, typography } from '../../src/theme';
 import { useSettingsStore } from '../../src/stores/settings-store';
@@ -75,33 +74,33 @@ function OptionCard({
   colors: any;
   onPress: () => void;
 }) {
-  const scale = useSharedValue(1);
-  const elev = useSharedValue(3);
+  const scale = useRef(new Animated.Value(1)).current;
+  const elev = useRef(new Animated.Value(3)).current;
 
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-    shadowOpacity: elev.value * 0.027,
-    elevation: elev.value,
-  }));
+  const animatedStyle = {
+    transform: [{ scale }],
+    shadowOpacity: elev.interpolate({ inputRange: [0, 10], outputRange: [0, 0.27] }),
+    elevation: elev,
+  };
 
   return (
     <AnimatedPressable
       style={[styles.optionCard, { backgroundColor: colors.card, borderColor: colors.border }, animatedStyle]}
       onPress={onPress}
       onHoverIn={() => {
-        scale.value = withSpring(1.03, { damping: 12, stiffness: 180 });
-        elev.value = withSpring(8, { damping: 12, stiffness: 180 });
+        Animated.spring(scale, { toValue: 1.03, damping: 12, stiffness: 180, useNativeDriver: true }).start();
+        Animated.spring(elev, { toValue: 8, damping: 12, stiffness: 180, useNativeDriver: false }).start();
       }}
       onHoverOut={() => {
-        scale.value = withSpring(1, { damping: 12, stiffness: 180 });
-        elev.value = withSpring(3, { damping: 12, stiffness: 180 });
+        Animated.spring(scale, { toValue: 1, damping: 12, stiffness: 180, useNativeDriver: true }).start();
+        Animated.spring(elev, { toValue: 3, damping: 12, stiffness: 180, useNativeDriver: false }).start();
       }}
       onPressIn={() => {
-        scale.value = withSpring(0.97, { damping: 15, stiffness: 200 });
+        Animated.spring(scale, { toValue: 0.97, damping: 15, stiffness: 200, useNativeDriver: true }).start();
       }}
       onPressOut={() => {
-        scale.value = withSpring(1, { damping: 12, stiffness: 180 });
-        elev.value = withSpring(3, { damping: 12, stiffness: 180 });
+        Animated.spring(scale, { toValue: 1, damping: 12, stiffness: 180, useNativeDriver: true }).start();
+        Animated.spring(elev, { toValue: 3, damping: 12, stiffness: 180, useNativeDriver: false }).start();
       }}
     >
       <View style={[styles.iconCircle, { backgroundColor: iconBg }]}>

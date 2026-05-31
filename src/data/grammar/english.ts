@@ -396,6 +396,29 @@ export const englishGrammarExplanations: Record<string, GrammarExplanation> = {
     ],
   },
 
+  en_a2_10: {
+    rule: {
+      en: '**"There is/are"** introduces the existence of something:\n• **There is + singular:** "There is a cat on the table."\n• **There are + plural:** "There are many people here."\n• **Negative:** "There isn\'t any milk." / "There aren\'t any chairs."\n• **Question:** "Is there a bank nearby?" / "Are there any shops?"\n• **Past:** "There was a party." / "There were many guests."\n• **Future:** "There will be a meeting tomorrow."\n• **Present perfect:** "There has been an accident." / "There have been many changes."\n**There is vs. It is:** "There is a problem" (existence) vs. "It is cold" (description). NEVER *"It has a problem."\n**Agreement:** First noun determines verb: "There is a book and two pens" (book = singular → is).\n**For German speakers:** "Es gibt" literally translates as "it gives" — NEVER say *"It gives a cat on the table." Use "there is/are."',
+      es: '**"There is/are"** introduce la existencia de algo:\n• **There is + singular:** "There is a cat on the table."\n• **There are + plural:** "There are many people here."\n• **Negativo:** "There isn\'t any milk."\n• **Pregunta:** "Is there a bank nearby?"\n• **Pasado:** "There was/were."\n• **Futuro:** "There will be."\n**There is vs. It is:** "There is a problem" (existencia) vs. "It is cold" (descripción).\n**Para hispanohablantes:** "Hay" = "There is/are" pero en inglés hay concordancia de número.',
+      fr: '**« There is/are »** introduit l\'existence de quelque chose :\n• **There is + singulier :** « There is a cat on the table. »\n• **There are + pluriel :** « There are many people here. »\n• **Négatif :** « There isn\'t any milk. »\n• **Question :** « Is there a bank nearby? »\n• **Passé :** « There was/were. »\n**There is vs. It is :** « There is a problem » (existence) vs. « It is cold » (description).\n**Pour francophones :** « il y a » ne change pas pour singulier/pluriel, mais « there is/are » OUI.',
+      de: '**„There is/are"** führt die Existenz von etwas ein:\n• **There is + Singular:** „There is a cat on the table."\n• **There are + Plural:** „There are many people here."\n• **Negativ:** „There isn\'t any milk." / „There aren\'t any chairs."\n• **Frage:** „Is there a bank nearby?" / „Are there any shops?"\n• **Vergangenheit:** „There was a party." / „There were many guests."\n• **Futur:** „There will be a meeting tomorrow."\n• **Present Perfect:** „There has been an accident." / „There have been many changes."\n**There is vs. It is:** „There is a problem" (Existenz) vs. „It is cold" (Beschreibung). NIE *„It has a problem."\n**Übereinstimmung:** Erstes Nomen bestimmt das Verb: „There is a book and two pens" (book = Singular → is).\n**Für Deutsche:** „Es gibt" heißt wörtlich „it gives" — sage NIE *„It gives a cat on the table." Verwende „there is/are."',
+    },
+    examples: [
+      {
+        sentence: 'There are three parks in our neighbourhood.',
+        translation: { en: 'There are three parks in our neighbourhood.', es: 'Hay tres parques en nuestro barrio.', fr: 'Il y a trois parcs dans notre quartier.', de: 'Es gibt drei Parks in unserer Nachbarschaft.' },
+      },
+      {
+        sentence: 'Is there a pharmacy near here?',
+        translation: { en: 'Is there a pharmacy near here?', es: '¿Hay una farmacia cerca de aquí?', fr: 'Est-ce qu\'il y a une pharmacie près d\'ici ?', de: 'Gibt es hier in der Nähe eine Apotheke?' },
+      },
+      {
+        sentence: 'There will be a lot of people at the concert.',
+        translation: { en: 'There will be a lot of people at the concert.', es: 'Habrá mucha gente en el concierto.', fr: 'Il y aura beaucoup de monde au concert.', de: 'Es wird viele Leute beim Konzert geben.' },
+      },
+    ],
+  },
+
   // ─── B1 ───────────────────────────────────────────────────────────────
 
   en_b1_01: {
@@ -578,6 +601,52 @@ export const englishGrammarExplanations: Record<string, GrammarExplanation> = {
       {
         sentence: 'She has been studying English for three years.',
         translation: { en: 'She has been studying English for three years.', es: 'Lleva estudiando inglés tres años.', fr: 'Elle étudie l\'anglais depuis trois ans.', de: 'Sie lernt seit drei Jahren Englisch.' },
+      },
+    ],
+  },
+
+  en_b1_09: {
+    rule: {
+      en: '**Ago, for, since** — three time words, three different uses:\n• **Ago** = past simple, counts BACK from now: "I moved here three years ago." Always AFTER the time expression.\n• **For** = duration (how long): "I have lived here for five years." Works with present perfect (ongoing) or past simple (completed).\n• **Since** = starting point (when it began): "I have been here since 2020." / "since Monday" / "since I was a child." Always present perfect.\n**Key rules:**\n→ ago + past simple: "I saw her two days ago." (NOT *"I have seen her two days ago.")\n→ for + present perfect: "I have known him for ten years." (ongoing)\n→ since + point in time: "She has worked here since January." (NOT *"since three months")\n**During vs. for:** "during" = within a period: "I fell asleep during the movie." "for" = length: "I slept for two hours."\n**For German speakers:** *"Since three years" is WRONG — "since" needs a point, not a duration. Use "for three years."',
+      es: '**Ago, for, since** — tres palabras de tiempo, tres usos:\n• **Ago** = pasado simple, cuenta HACIA ATRÁS: "I moved here three years ago."\n• **For** = duración (cuánto tiempo): "I have lived here for five years."\n• **Since** = punto de inicio: "I have been here since 2020."\n**Reglas clave:**\n→ ago + past simple: "I saw her two days ago."\n→ for + present perfect: "I have known him for ten years."\n→ since + punto en el tiempo: "She has worked here since January."',
+      fr: '**Ago, for, since** — trois mots temporels, trois emplois :\n• **Ago** = passé simple, compte EN ARRIÈRE : « I moved here three years ago. »\n• **For** = durée (combien de temps) : « I have lived here for five years. »\n• **Since** = point de départ : « I have been here since 2020. »\n**Règles clés :**\n→ ago + past simple : « I saw her two days ago. »\n→ for + present perfect : « I have known him for ten years. »\n→ since + moment précis : « She has worked here since January. »',
+      de: '**Ago, for, since** — drei Zeitwörter, drei verschiedene Verwendungen:\n• **Ago** = Past Simple, zählt ZURÜCK von jetzt: „I moved here three years ago." (= vor drei Jahren). Steht immer NACH der Zeitangabe.\n• **For** = Dauer (wie lange): „I have lived here for five years." (= seit fünf Jahren). Funktioniert mit Present Perfect (andauernd) oder Past Simple (abgeschlossen).\n• **Since** = Startpunkt (wann es begann): „I have been here since 2020." / „since Monday" / „since I was a child." Immer Present Perfect.\n**Wichtige Regeln:**\n→ ago + Past Simple: „I saw her two days ago." (NICHT *„I have seen her two days ago.")\n→ for + Present Perfect: „I have known him for ten years." (andauernd)\n→ since + Zeitpunkt: „She has worked here since January." (NICHT *„since three months")\n**During vs. for:** „during" = innerhalb einer Zeitspanne: „I fell asleep during the movie." „for" = Länge: „I slept for two hours."\n**Für Deutsche:** *„Since three years" ist FALSCH — „since" braucht einen Zeitpunkt, keine Dauer. Verwende „for three years."',
+    },
+    examples: [
+      {
+        sentence: 'I graduated from university five years ago.',
+        translation: { en: 'I graduated from university five years ago.', es: 'Me gradué de la universidad hace cinco años.', fr: 'J\'ai obtenu mon diplôme il y a cinq ans.', de: 'Ich habe vor fünf Jahren mein Studium abgeschlossen.' },
+      },
+      {
+        sentence: 'We have been friends for over twenty years.',
+        translation: { en: 'We have been friends for over twenty years.', es: 'Somos amigos desde hace más de veinte años.', fr: 'Nous sommes amis depuis plus de vingt ans.', de: 'Wir sind seit über zwanzig Jahren befreundet.' },
+      },
+      {
+        sentence: 'She has lived in London since 2018.',
+        translation: { en: 'She has lived in London since 2018.', es: 'Vive en Londres desde 2018.', fr: 'Elle habite à Londres depuis 2018.', de: 'Sie lebt seit 2018 in London.' },
+      },
+    ],
+  },
+
+  en_b1_10: {
+    rule: {
+      en: '**Present Perfect Continuous** (have/has been + -ing) expresses an action that started in the past and is STILL ongoing or has just stopped:\n• "I have been waiting for two hours." (still waiting)\n• "She has been crying." (just stopped — evidence visible)\n• "How long have you been learning English?" (ongoing)\n**Simple vs. Continuous for duration:**\n→ **Stative verbs** (know, love, have, see, hear, believe) use SIMPLE: "I have known him for 10 years." (NOT *"I have been knowing.")\n→ **Dynamic verbs** use CONTINUOUS: "I have been running for an hour."\n**Result vs. Duration:**\n→ Result (how many) = simple: "I have read three books this week."\n→ Duration (how long) = continuous: "I have been reading all day."\n**For German speakers:** German uses PRESENT tense for ongoing duration: "Ich lerne seit 3 Jahren Englisch." English requires Present Perfect Continuous: "I have been learning English for 3 years." Using present tense (*"I learn English since 3 years") is a very common error.',
+      es: '**Present Perfect Continuous** (have/has been + -ing) expresa una acción que empezó en el pasado y SIGUE en curso:\n• "I have been waiting for two hours." (sigo esperando)\n• "How long have you been learning English?" (en curso)\n**Simple vs. Continuous:**\n→ **Verbos de estado** (know, love, have) usan SIMPLE: "I have known him for 10 years."\n→ **Verbos dinámicos** usan CONTINUOUS: "I have been running for an hour."\n**Para hispanohablantes:** "Llevo 3 años aprendiendo inglés" = "I have been learning English for 3 years."',
+      fr: '**Present Perfect Continuous** (have/has been + -ing) exprime une action commencée dans le passé et TOUJOURS en cours :\n• « I have been waiting for two hours. » (j\'attends toujours)\n• « How long have you been learning English? » (en cours)\n**Simple vs. Continuous :**\n→ **Verbes d\'état** (know, love, have) utilisent SIMPLE : « I have known him for 10 years. »\n→ **Verbes d\'action** utilisent CONTINUOUS : « I have been running for an hour. »\n**Pour francophones :** « J\'apprends le français depuis 3 ans » = « I have been learning French for 3 years. » Le présent ne marche PAS en anglais.',
+      de: '**Present Perfect Continuous** (have/has been + -ing) drückt eine Handlung aus, die in der Vergangenheit begann und NOCH andauert oder gerade aufgehört hat:\n• „I have been waiting for two hours." (warte immer noch)\n• „She has been crying." (hat gerade aufgehört — Spuren sichtbar)\n• „How long have you been learning English?" (andauernd)\n**Simple vs. Continuous für Dauer:**\n→ **Zustandsverben** (know, love, have, see, hear, believe) nutzen SIMPLE: „I have known him for 10 years." (NICHT *„I have been knowing.")\n→ **Dynamische Verben** nutzen CONTINUOUS: „I have been running for an hour."\n**Ergebnis vs. Dauer:**\n→ Ergebnis (wie viele) = Simple: „I have read three books this week."\n→ Dauer (wie lange) = Continuous: „I have been reading all day."\n**Kritisch für Deutsche:** Deutsch nutzt PRÄSENS für andauernde Dauer: „Ich lerne seit 3 Jahren Englisch." Englisch ERFORDERT Present Perfect Continuous: „I have been learning English for 3 years." Präsens verwenden (*„I learn English since 3 years") ist ein sehr häufiger Fehler.',
+    },
+    examples: [
+      {
+        sentence: 'I have been living in Berlin for three years.',
+        translation: { en: 'I have been living in Berlin for three years.', es: 'Llevo tres años viviendo en Berlín.', fr: 'J\'habite à Berlin depuis trois ans.', de: 'Ich lebe seit drei Jahren in Berlin.' },
+      },
+      {
+        sentence: 'How long have you been waiting?',
+        translation: { en: 'How long have you been waiting?', es: '¿Cuánto tiempo llevas esperando?', fr: 'Depuis combien de temps attends-tu ?', de: 'Wie lange wartest du schon?' },
+      },
+      {
+        sentence: 'She has been working here since January.',
+        translation: { en: 'She has been working here since January.', es: 'Trabaja aquí desde enero.', fr: 'Elle travaille ici depuis janvier.', de: 'Sie arbeitet seit Januar hier.' },
       },
     ],
   },

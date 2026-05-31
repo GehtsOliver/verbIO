@@ -21,6 +21,7 @@
     "exercises": "Exercises",
     "tensesForms": "Tenses",
     "all": "All levels",
+    "yourLevel": "Your level",
     "retry": "Try Again",
     "verbs": "verbs",
     "verb": "verb",
@@ -28,7 +29,7 @@
     "exportFailed": "Export failed. Please try again."
   },
   "onboarding": {
-    "welcome": "Welcome to Loro Grammar!",
+    "welcome": "Welcome to VerbIO!",
     "selectUILanguage": "Select your language",
     "selectPracticeLanguage": "Which language do you want to practice?",
     "spanish": "Spanish",
@@ -38,8 +39,8 @@
     "letsGo": "Let's Go!"
   },
   "home": {
-    "title": "Loro Grammar",
-    "subtitle": "Practice verb conjugation",
+    "title": "VerbIO",
+    "subtitle": "Master every verb. Every form. Every context.",
     "modeA": "Tense Drill",
     "modeADescription": "Select tenses and practice conjugation with focused exercises",
     "startPractice": "Start Practice",
@@ -76,7 +77,9 @@
     "daysAgo": "{{count}}d ago",
     "noTestYet": "Take a diagnostic test to see your level",
     "drillWeaknesses": "Drill Weaknesses",
-    "weakAreas": "{{count}} areas below 60%"
+    "weakAreas": "{{count}} areas below 60%",
+    "verbOfDay": "Verb of the Day",
+    "drill": "Drill"
   },
   "review": {
     "title": "Review"
@@ -228,6 +231,8 @@
     "accentStrict": "Strict",
     "accentLooseDesc": "Accepts answers without accents (with warning)",
     "accentStrictDesc": "Accents must be correct",
+    "pronounFilterAllDesc": "All persons included in exercises",
+    "pronounFilterActiveDesc": "Only selected persons appear in conjugation exercises",
     "exportData": "Export Data (CSV)"
   },
   "explanation": {
@@ -281,7 +286,13 @@
     "items": "Items",
     "noVerbs": "No verbs found",
     "tenseCount": "{{count}} tenses selected",
-    "verbPairs": "Verb Pairs"
+    "verbPairs": "Verb Pairs",
+    "filterPersons": "Filter Persons",
+    "allPersons": "All",
+    "searchFavorites": "Search favorites...",
+    "noFavorites": "No favorite verbs yet",
+    "noFavoritesHint": "Bookmark verbs from the verb detail page",
+    "notPracticed": "Not practiced yet"
   },
   "vocab": {
     "title": "Vocabulary",

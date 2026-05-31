@@ -1,12 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, StyleSheet, Modal, ActivityIndicator, ScrollView } from 'react-native';
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withSpring,
-  withDelay,
-  withTiming,
-} from 'react-native-reanimated';
+import { View, Text, StyleSheet, Modal, ActivityIndicator, ScrollView, Animated } from 'react-native';
 import { hapticSuccess, hapticError } from '../../utils/haptics';
 import { playSound } from '../../utils/sounds';
 import { AnswerResult, Exercise } from '../../types';
@@ -51,8 +44,8 @@ export function FeedbackOverlay({
   const [finalVerdict, setFinalVerdict] = useState<'correct' | 'incorrect' | null>(null);
   const [validationReason, setValidationReason] = useState<string | null>(null);
 
-  const iconScale = useSharedValue(0);
-  const contentOpacity = useSharedValue(0);
+  const iconScale = useRef(new Animated.Value(0)).current;
+  const contentOpacity = useRef(new Animated.Value(0)).current;
 
   const emitFinalResult = (correct: boolean) => {
     if (!finalResultCalledRef.current) {
@@ -63,15 +56,22 @@ export function FeedbackOverlay({
 
   useEffect(() => {
     if (visible && result) {
-      iconScale.value = 0;
-      contentOpacity.value = 0;
+      iconScale.setValue(0);
+      contentOpacity.setValue(0);
       finalResultCalledRef.current = false;
+
+      const animateIn = () => {
+        Animated.spring(iconScale, { toValue: 1, damping: 8, stiffness: 200, useNativeDriver: true }).start();
+        Animated.sequence([
+          Animated.delay(200),
+          Animated.timing(contentOpacity, { toValue: 1, duration: 300, useNativeDriver: true }),
+        ]).start();
+      };
 
       if (result.correct) {
         setFinalVerdict('correct');
         setPendingValidation(false);
-        iconScale.value = withSpring(1, { damping: 8, stiffness: 200 });
-        contentOpacity.value = withDelay(200, withTiming(1, { duration: 300 }));
+        animateIn();
         hapticSuccess();
         playSound('correct');
         emitFinalResult(true);
@@ -81,14 +81,12 @@ export function FeedbackOverlay({
       } else if (exercise && practiceLanguage && shouldValidateWithLLM(exercise.type)) {
         setPendingValidation(true);
         setFinalVerdict(null);
-        iconScale.value = withSpring(1, { damping: 8, stiffness: 200 });
-        contentOpacity.value = withDelay(200, withTiming(1, { duration: 300 }));
+        animateIn();
         runValidation();
       } else {
         setFinalVerdict('incorrect');
         setPendingValidation(false);
-        iconScale.value = withSpring(1, { damping: 8, stiffness: 200 });
-        contentOpacity.value = withDelay(200, withTiming(1, { duration: 300 }));
+        animateIn();
         hapticError();
         playSound('wrong');
         emitFinalResult(false);
@@ -204,14 +202,6 @@ export function FeedbackOverlay({
     }
   };
 
-  const iconAnimatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: iconScale.value }],
-  }));
-
-  const contentAnimatedStyle = useAnimatedStyle(() => ({
-    opacity: contentOpacity.value,
-  }));
-
   if (!result) return null;
 
   const isCorrect = finalVerdict === 'correct';
@@ -238,7 +228,7 @@ export function FeedbackOverlay({
             {isPending ? (
               <ActivityIndicator size="small" color={colors.primary} />
             ) : (
-              <Animated.View style={iconAnimatedStyle}>
+              <Animated.View style={{ transform: [{ scale: iconScale }] }}>
                 <Text style={styles.icon}>{isCorrect ? '✓' : '✗'}</Text>
               </Animated.View>
             )}
@@ -256,7 +246,7 @@ export function FeedbackOverlay({
             </Text>
           </View>
 
-          <Animated.View style={[styles.body, contentAnimatedStyle]}>
+          <Animated.View style={[styles.body, { opacity: contentOpacity }]}>
             <ScrollView style={styles.scrollBody} showsVerticalScrollIndicator={false}>
               {result.accentWarning && isCorrect && (
                 <View style={[styles.warningBanner, { backgroundColor: colors.warningLight }]}>

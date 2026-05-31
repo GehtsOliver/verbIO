@@ -18,6 +18,13 @@ import { passifSets } from './passif';
 import { conditionnelsSets } from './conditionnels';
 import { modauxSets } from './modaux';
 import { connecteursSets } from './connecteurs';
+import { ilYaSets } from './il-y-a';
+import { negationSets } from './negation';
+import { depuisSets } from './depuis';
+import { manquerSets } from './manquer';
+import { imperatifNousSets } from './imperatif-nous';
+import { causatifSets } from './causatif';
+import { accordParticipeSets } from './accord-participe';
 
 const allSets: ChoiceExerciseSet[] = [
   ...etreAvoirSets,
@@ -39,6 +46,13 @@ const allSets: ChoiceExerciseSet[] = [
   ...conditionnelsSets,
   ...modauxSets,
   ...connecteursSets,
+  ...ilYaSets,
+  ...negationSets,
+  ...depuisSets,
+  ...manquerSets,
+  ...imperatifNousSets,
+  ...causatifSets,
+  ...accordParticipeSets,
 ];
 
 const choiceExerciseMap = new Map<string, ChoiceExerciseSet>(

@@ -45,7 +45,7 @@ export function TextInput({
         ref={inputRef}
         style={[
           styles.input,
-          typography.body,
+          { fontFamily: typography.body.fontFamily },
           {
             backgroundColor: colors.surface,
             color: colors.text,
@@ -70,7 +70,8 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderRadius: 12,
     paddingHorizontal: 16,
-    paddingVertical: 14,
+    paddingVertical: 16,
     fontSize: 18,
+    minHeight: 54,
   },
 });

@@ -3,7 +3,7 @@ import { DiagnosticArea, DiagnosticResult, DIAGNOSTIC_AREAS } from '../types/dia
 
 const WEAKNESS_THRESHOLD = 60;
 
-const AREA_TOPIC_MAP: Record<PracticeLanguage, Record<DiagnosticArea, GrammarTopicType[]>> = {
+export const AREA_TOPIC_MAP: Record<PracticeLanguage, Record<DiagnosticArea, GrammarTopicType[]>> = {
   es: {
     indicative_tenses: ['conjugation', 'indefinido_imperfecto'],
     subjuntivo: ['subjuntivo_triggers', 'subjuntivo_indicativo', 'conjugation'],

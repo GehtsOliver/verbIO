@@ -5,6 +5,8 @@ import { Platform, NativeModules } from 'react-native';
 import { UILanguage, PracticeLanguage, CEFRLevel } from '../types';
 import i18n from '../i18n';
 
+export type SpecialFilter = 'recommended' | 'favorites' | null;
+
 type OnboardingStep = 'language' | 'self-assessment' | 'placement-test' | 'result' | 'done';
 
 function getDeviceLanguage(): UILanguage {
@@ -41,7 +43,9 @@ interface SettingsState {
   verbExerciseCount: VerbExerciseCount;
   soundEnabled: boolean;
   accentMode: AccentMode;
-  cefrFilter: CEFRLevel | 'recommended' | null;
+  cefrFilter: CEFRLevel | null;
+  specialFilter: SpecialFilter;
+  pronounFilter: Record<PracticeLanguage, string[]>;
   setOnboarded: (value: boolean) => void;
   setOnboardingStep: (step: OnboardingStep) => void;
   setUILanguage: (lang: UILanguage) => void;
@@ -50,7 +54,9 @@ interface SettingsState {
   setVerbExerciseCount: (count: VerbExerciseCount) => void;
   setSoundEnabled: (enabled: boolean) => void;
   setAccentMode: (mode: AccentMode) => void;
-  setCefrFilter: (level: CEFRLevel | 'recommended' | null) => void;
+  setCefrFilter: (level: CEFRLevel | null) => void;
+  setSpecialFilter: (filter: SpecialFilter) => void;
+  setPronounFilter: (lang: PracticeLanguage, pronouns: string[]) => void;
 }
 
 const detectedLang = getDeviceLanguage();
@@ -67,6 +73,8 @@ export const useSettingsStore = create<SettingsState>()(
       soundEnabled: true,
       accentMode: 'loose',
       cefrFilter: null,
+      specialFilter: null,
+      pronounFilter: { es: [], fr: [], de: [], en: [] },
       setOnboarded: (value) => set({ onboarded: value }),
       setOnboardingStep: (step) => set({ onboardingStep: step }),
       setUILanguage: (lang) => {
@@ -79,6 +87,11 @@ export const useSettingsStore = create<SettingsState>()(
       setSoundEnabled: (enabled) => set({ soundEnabled: enabled }),
       setAccentMode: (mode) => set({ accentMode: mode }),
       setCefrFilter: (level) => set({ cefrFilter: level }),
+      setSpecialFilter: (filter) => set({ specialFilter: filter }),
+      setPronounFilter: (lang, pronouns) =>
+        set((state) => ({
+          pronounFilter: { ...state.pronounFilter, [lang]: pronouns },
+        })),
     }),
     {
       name: 'lingodrill-settings',

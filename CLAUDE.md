@@ -1,14 +1,15 @@
-# LingoDrill
+# VerbIO
 
-## Vision: "Ein Werkzeug, kein Spiel."
+## Vision: "Master every verb. Every form. Every context."
 
-LingoDrill is a serious grammar drill tool for B1+ adults learning Spanish, French, German, or English. It replaces gamification with targeted practice: hierarchical grammar tree, SM-2 spaced repetition, error pattern diagnostics, and 6 exercise types. No XP, no streaks, no accounts. All content offline. CEFR levels are labels for orientation, not gates.
+VerbIO is a verb mastery tool for B1+ adults learning Spanish, French, German, or English. Its core question is simple: *Can you produce the right verb form in any context — any tense, mood, person, register?* Everything in the app serves that goal: 2,000+ conjugable verbs per language, contextual grammar drills (subjunctive triggers, mood choice, tense sequencing, modal usage), an adaptive diagnostic test that pinpoints which verb situations break down, and SM-2 spaced repetition that brings weak forms back at the right intervals. No XP, no streaks, no accounts. All content offline. CEFR levels are labels for orientation, not gates.
 
 **Key principles:**
+- **Verbs at the center, grammar around them:** Articles, prepositions, pronouns, and connectors exist to set up the right verb form — they are scaffolding, not endpoints.
+- **Production over recognition:** Real keyboard input. No multiple choice except where mood/auxiliary selection is the actual learning target.
+- **Diagnostics, not course:** The diagnostic test maps weaknesses across tenses, moods, and structural triggers; the app suggests targeted drills.
 - **CEFR as filter, not gate:** All topics immediately accessible. No sequential unlocking.
-- **Typing over multiple choice:** Real keyboard input = production, not recognition
-- **Diagnostics, not course:** Placement test identifies weaknesses, app suggests targeted drills
-- **Privacy as feature:** All local, no account, export stats as CSV
+- **Privacy as feature:** All local, no account, export stats as CSV.
 
 ## Tech Stack
 - **React Native + Expo** (SDK 52, expo-router with file-based routing)
@@ -46,7 +47,7 @@ LingoDrill is a serious grammar drill tool for B1+ adults learning Spanish, Fren
 - `src/data/grammar-tree/` — Auto-generated hierarchical grammar tree from curriculum (categories, topic labels, CEFR tags)
 - `src/data/diagnostic/` — Adaptive diagnostic test item pools (300 items per language, 60/area, 6/difficulty band)
 - `src/data/dictionary/` — Static word dictionaries for tap-to-translate (ES: 606, FR: 596, DE: 567, EN: 676 entries). Each entry has translations to all other languages + same-language definition.
-- `src/data/transformations/` — Transformation exercise templates per language
+- `src/data/transformations/` — Static transformation exercises per language (mood_change, voice_change, negation, question_form only — tense_change/person_change generated dynamically)
 - `src/data/tenses.ts` — Tense definitions and grouping per language
 - `src/engine/` — Pure function business logic
   - `conjugation/` — Rule-based conjugation engine with irregular override support (spanish.ts, french.ts, german.ts, english.ts)
@@ -56,10 +57,11 @@ LingoDrill is a serious grammar drill tool for B1+ adults learning Spanish, Fren
   - `lesson-exercise-generator.ts` — Bridge between lesson definitions and exercise generation (template engine → LLM cache → static fallback)
   - `placement-engine.ts` — Adaptive placement test algorithm
   - `levelup-test-generator.ts` — Generates level-up test (20 questions, 80% to pass)
-  - `sm2.ts` — Pure SM-2 algorithm (calculateSM2, createSM2Item, isDue, gradeFromAnswer)
-  - `review-exercise-generator.ts` — Generates exercises from SM-2 due items
+  - `sm2.ts` — Pure SM-2 algorithm (calculateSM2, createSM2Item, createSM2TopicItem, isDue, gradeFromAnswer)
+  - `review-exercise-generator.ts` — Generates exercises from SM-2 due items (verb+tense → conjugation/fill-blank/translation; topic → choice from static data)
   - `error-pattern-engine.ts` — Analyzes error logs: frequent topics/tenses, confusion pairs, weekly trends
-  - `transformation-generator.ts` — Generates transformation exercises from template data
+  - `transformation-generator.ts` — Combines template-generated + static (mood/voice) transformation exercises
+  - `transformation-template-engine.ts` — Generates tense_change, person_change, negation, and question_form exercises dynamically from verb conjugation data × sentence tails (thousands of combinations per language). Handles FR elision, DE Satzklammer, EN do-support.
   - `answer-checker.ts` — Validates answers with accent tolerance and strictness; supports multiple valid answers
   - `diagnostic-engine.ts` — Adaptive CAT algorithm: per-area difficulty branching, convergence detection, CEFR profile. Seen-item exclusion + pool exhaustion helpers.
   - `llm-diagnostic-generator.ts` — Generates diagnostic items via Claude Haiku when static pool exhausted (4 items/area, all 4 item types, difficulty-aware prompts)
@@ -72,7 +74,7 @@ LingoDrill is a serious grammar drill tool for B1+ adults learning Spanish, Fren
   - `level-store.ts` — CEFR level, placement test results
   - `lesson-progress-store.ts` — Per-lesson progress tracking
   - `progress-store.ts` — Legacy per-mode progress (retained for backward compatibility)
-  - `sm2-store.ts` — SM-2 spaced repetition. Tracks per-item ease factor, interval, repetitions, next review date
+  - `sm2-store.ts` — SM-2 spaced repetition. Tracks per-item ease factor, interval, repetitions, next review date. Supports both verb+tense items and grammar topic items (recordTopicAnswer, getDueTopicItems, getWeakTopics)
   - `error-log-store.ts` — Logs wrong answers with full context (topicType, tense, verb, exerciseType). Max 500/language.
   - `problem-verbs-store.ts` — Marked problem verbs per language (persisted)
   - `vocab-store.ts` — Auto-collected vocabulary with embedded SM-2. Sources: TappableText lookups + wrong answers. Max 1000/language.
@@ -106,14 +108,14 @@ LingoDrill is a serious grammar drill tool for B1+ adults learning Spanish, Fren
 
 
 ## Current Scope
-- **CEFR Level System** — 6 levels (A1-C2), 46-49 lessons per language
+- **CEFR Level System** — 6 levels (A1-C2), 48-55 lessons per language
 - **Languages** — Spanish, French, German, and English (full curriculum, choice exercises, placement tests, grammar explanations)
 - **Onboarding** — Language selection → experience check → (if experienced: self-assessment → adaptive placement test → level result) with ProgressDots + Lingo mascot
 - **Lesson System** — Sequential lessons per level with conjugation + choice exercises
-- **Grammar Topics (Spanish)** — Conjugation, SER/ESTAR, POR/PARA, articles, pronouns, subjuntivo triggers, comparisons, prepositions, gerundio/infinitivo, verbal periphrases, uses of SE, mixed conditionals, reported speech, formal register, gustar-type verbs, conectores, passive voice, relative pronouns, modal verbs
-- **Grammar Topics (French)** — Conjugation, ETRE/AVOIR, articles, passe compose/imparfait, pronouns COD/COI, Y/EN, comparisons, subjunctive triggers, prepositions, subjunctive/indicative, gerondif/infinitif, concordance des temps, discours indirect, registre formel, partitifs, pronoms relatifs, passive voice, modal verbs, conditional types, discourse connectors
+- **Grammar Topics (Spanish)** — Conjugation, SER/ESTAR, POR/PARA, articles, pronouns, subjuntivo triggers, comparisons, prepositions, gerundio/infinitivo, verbal periphrases, uses of SE, mixed conditionals, reported speech, formal register, gustar-type verbs, conectores, passive voice, relative pronouns, modal verbs, cohortative (vamos a/subjuntivo nosotros), hay (existential), hace+tiempo, llevar+gerundio (duration), cambios de estado (hacerse/ponerse/volverse), causative (hacer+infinitivo)
+- **Grammar Topics (French)** — Conjugation, ETRE/AVOIR, articles, passe compose/imparfait, pronouns COD/COI, Y/EN, comparisons, subjunctive triggers, prepositions, subjunctive/indicative, gerondif/infinitif, concordance des temps, discours indirect, registre formel, partitifs, pronoms relatifs, passive voice, modal verbs, conditional types, discourse connectors, il y a (existence+time), negation (ne...pas/rien/jamais), depuis+present (duration), manquer (reversed subject), imperatif nous (let's), causative (faire+infinitif)
 - **Grammar Topics (German)** — Conjugation, SEIN/HABEN, Artikel, Dativ/Akkusativ, trennbare Verben, Prateritum/Perfekt, Konjunktiv triggers, Relativsatze, Passiv, Prapositionen, indirekte Rede, Nominalisierung, Konjunktionen, nicht/kein, Adjektivdeklination, Komparativ/Superlativ, Modalverben, Infinitivkonstruktionen, Konditionaltypen
-- **Grammar Topics (English)** — Conjugation, articles, present simple/continuous, past simple/continuous, present perfect/past, countable/uncountable, comparatives, prepositions, going to/will, conditionals, modal verbs, passive, relative clauses, gerund/infinitive, reported speech, phrasal verbs, word order/inversion, formal register, used to, causative have/get, discourse connectors
+- **Grammar Topics (English)** — Conjugation, articles, present simple/continuous, past simple/continuous, present perfect/past, countable/uncountable, comparatives, prepositions, going to/will, conditionals, modal verbs, passive, relative clauses, gerund/infinitive, reported speech, phrasal verbs, word order/inversion, formal register, used to, causative have/get, discourse connectors, there is/are (existential), ago/for/since, present perfect continuous (duration)
 - **Exercise Types** — Conjugation, fill-blank, translation, tense recognition, multiple choice
 - **Gamification** — XP system, combos, daily challenge, review mode, achievements (19 badges), streak freezes
 - **UX Polish** — Loro mascot (8 emotions), animations (XP popup, combo counter, correct flash, shake, score count-up), sound system, SessionComplete with medals
@@ -131,17 +133,17 @@ LingoDrill is a serious grammar drill tool for B1+ adults learning Spanish, Fren
 ### LingoDrill Coverage
 - **Verbs**: Spanish 2,043 (1,524 extended + 420 irregular + 100 overrides), French ~2,033 (1,810 extended + 323 irregular + 100 overrides), German 2,000 (1,726 extended + 197 irregular + 100 overrides), English ~2,077 (1,828 extended + 248 irregular + 100 overrides) — all deduplicated
 - **Irregular coverage**: ES ~100%, DE ~98%, FR ~87% (323/370), EN ~89% (248/280)
-- **Choice exercises**: Spanish ~1,790, German ~1,010, French ~1,618, English ~1,930 items (100 per set, static)
+- **Choice exercises**: Spanish ~1,970, German ~1,010, French ~1,798, English ~2,020 items (30 per set for transfer topics, 100 per set for others, static)
 - **Grammar templates**: German 1,080 combos (5 topics: artikel, sein-haben, nicht-kein, dativ-akkusativ, praeteritum-perfekt), Spanish 850 combos (5 topics: ser-estar, por-para, articulos, indefinido-imperfecto, gustar-verbos), French 774 combos (5 topics: etre-avoir, articles-fr, passe-compose-imparfait, partitifs, pronoms-y-en), English 842 combos (5 topics: articles, present-tenses, going-to-will, countable-uncountable, comparatives)
 - **Context sentences**: 150 per language (30 per category)
 - **Placement tests**: 54 questions per language (9 per CEFR level)
-- **Grammar explanations**: 46-50 per language (one per lesson)
-- **Transformation exercises**: Spanish 30, French 20, German 20, English 20
+- **Grammar explanations**: 48-56 per language (one per lesson)
+- **Transformation exercises**: ES 33, FR 31, DE 35, EN 30 static (mood_change/voice_change only) + unlimited dynamic via template engine: tense_change, person_change, negation (ES no/FR ne...pas/DE nicht/EN do-support), question_form (ES ¿verb?/FR Est-ce que/DE verb-first/EN do-support inversion)
 - **Diagnostic items**: 300 per language (60/area, 6/difficulty band) — all 4 languages complete. Seen-tracking prevents repeat items across tests.
 - **Dictionary entries**: ES 606, FR 596, DE 567, EN 676 — static word dictionaries for tap-to-translate (3-tier: dictionary → persistent cache → API)
 
 ## Features
-- **Grammar Tree** — Hierarchical topic browser (Category -> Lesson, 2-level flat), CEFR filter chips, search, drill-on-tap, sprint icon for conjugation topics, random exercises per CEFR level
+- **Grammar Tree** — Hierarchical topic browser (Category -> Lesson, 2-level flat), CEFR filter chips, search, drill-on-tap, sprint icon for conjugation topics, grammar info icon (shows rule + examples in modal), random exercises per CEFR level
 - **SM-2 Spaced Repetition** — Real SM-2 algorithm with due-item review
 - **Exercise Types** — Conjugation, fill-blank, tense recognition, multiple choice (options shuffled), transformation
 - **Grammar Reference** — "?" button during exercises opens bottom sheet with rule + examples
@@ -254,14 +256,14 @@ Geschaetzter Drill-Bedarf: ~4 Stunden fuer spuerbaren Fortschritt
 - ~~**Re-Diagnose Prompt**~~ — Done: Card on home screen after 28+ days since last diagnostic
 
 ### Content-Erweiterungen
-- **Transformation-Übungen ausbauen** — Aktuell nur 20-30 pro Sprache. Auf 80-100 erweitern (wie Choice-Items).
-- **SM-2 auf Topic-Ebene** — SM-2 trackt nur Zeitformen+Verben, nicht Grammatik-Topics. Wenn jemand bei "Relativsätze" ständig scheitert, kommt das nicht gezielt als Review wieder.
+- ~~**Transformation-Übungen ausbauen**~~ — Done: 80 pro Sprache (ES 80, FR 80, DE 80, EN 80). Abdeckung: alle Zeitformen, Passiv, Konjunktiv/Conditional, Imperativ, indirekte Rede, Negation, Frageform, Personenwechsel
+- ~~**SM-2 auf Topic-Ebene**~~ — Done: recordTopicAnswer + getDueTopicItems + getWeakTopics in sm2-store
 
 ### Verb-Erweiterungen
 - ~~FR irregular expansion to 90%+~~ — Done: 323/370 (~87%)
 - ~~EN irregular expansion to 90%+~~ — Done: 248/280 (~89%)
-- **Person-Filter** — Nur bestimmte Personen drillen (z.B. nur 1. Sg.)
-- **Verb des Tages** — Tägliche Micro-Session aus Problem-Verb-Liste, kein Gamification
+- ~~**Person-Filter**~~ — Done: Pronoun filter chips in Settings + durchgereicht an alle Drill-Modi (verb drill, grammar tree, lesson, sprint, review)
+- ~~**Verb des Tages**~~ — Done: verb-of-the-day.ts engine + Homescreen-Karte mit Drill-Link aus Problem-Verb-Liste
 
 ### Push-Notifications
 - **Review-Reminder** — "Du hast 12 fällige Reviews" als tägliche Notification

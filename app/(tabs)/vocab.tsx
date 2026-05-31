@@ -9,6 +9,7 @@ import { useSettingsStore } from '../../src/stores/settings-store';
 import { useVocabStore } from '../../src/stores/vocab-store';
 import { VocabRow } from '../../src/components/vocab/VocabRow';
 import { Button } from '../../src/components/ui/Button';
+import { isVocabDue } from '../../src/engine/vocab-sm2';
 import type { VocabItem } from '../../src/types/vocab';
 
 type SortMode = 'alpha' | 'newest' | 'weakest';
@@ -18,15 +19,14 @@ export default function VocabTab() {
   const { t } = useTranslation();
   const router = useRouter();
   const practiceLanguage = useSettingsStore((s) => s.practiceLanguage);
-  const allVocab = useVocabStore((s) => s.getAllVocab);
-  const dueCount = useVocabStore((s) => s.getDueVocabCount);
+  const langItems = useVocabStore((s) => s.items[practiceLanguage]);
   const deleteWord = useVocabStore((s) => s.deleteWord);
 
   const [search, setSearch] = useState('');
   const [sortMode, setSortMode] = useState<SortMode>('newest');
 
-  const vocab = allVocab(practiceLanguage);
-  const due = dueCount(practiceLanguage);
+  const vocab = useMemo(() => Object.values(langItems), [langItems]);
+  const due = useMemo(() => vocab.filter(isVocabDue).length, [vocab]);
 
   const filtered = useMemo(() => {
     let items = [...vocab];
@@ -174,7 +174,9 @@ const styles = StyleSheet.create({
   },
   searchInput: {
     flex: 1,
-    padding: 0,
+    fontSize: 16,
+    paddingVertical: 4,
+    paddingHorizontal: 0,
   },
   sortRow: {
     flexDirection: 'row',

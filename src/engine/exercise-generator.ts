@@ -25,10 +25,14 @@ function getExerciseTypes(selectedTenseCount: number): ExerciseType[] {
   return types;
 }
 
-function getRandomPronoun(verb: Verb, tense: Tense): { pronoun: string; form: string } | null {
+function getRandomPronoun(verb: Verb, tense: Tense, pronounFilter?: string[]): { pronoun: string; form: string } | null {
   const conjugation = verb.conjugations[tense];
   if (!conjugation) return null;
-  const pronouns = Object.keys(conjugation);
+  let pronouns = Object.keys(conjugation);
+  if (pronounFilter && pronounFilter.length > 0) {
+    const filtered = pronouns.filter((p) => pronounFilter.includes(p));
+    if (filtered.length > 0) pronouns = filtered;
+  }
   const pronoun = pronouns[Math.floor(Math.random() * pronouns.length)];
   return { pronoun, form: conjugation[pronoun] };
 }
@@ -37,9 +41,10 @@ function buildConjugationExercise(
   verb: Verb,
   tense: Tense,
   uiLang: UILanguage,
-  tenseName: string
+  tenseName: string,
+  pronounFilter?: string[]
 ): ConjugationExercise | null {
-  const result = getRandomPronoun(verb, tense);
+  const result = getRandomPronoun(verb, tense, pronounFilter);
   if (!result) return null;
   return {
     id: nextId(),
@@ -66,9 +71,10 @@ function buildTenseRecognitionExercise(
   tense: Tense,
   practiceLang: PracticeLanguage,
   tenseName: string,
-  uiLang: UILanguage
+  uiLang: UILanguage,
+  pronounFilter?: string[]
 ): TenseRecognitionExercise | null {
-  const result = getRandomPronoun(verb, tense);
+  const result = getRandomPronoun(verb, tense, pronounFilter);
   if (!result) return null;
 
   const allTenses = tensesByLanguage[practiceLang].map((t) => t.id);
@@ -97,6 +103,7 @@ export function generateExercises(
   count: number = 10,
   verbFilter?: { infinitives?: string[]; irregularOnly?: boolean },
   repeatVerbs?: string[],
+  pronounFilter?: string[],
 ): Exercise[] {
   let verbs = getVerbsForLanguage(practiceLang);
   if (verbFilter?.infinitives) {
@@ -140,10 +147,10 @@ export function generateExercises(
 
     switch (type) {
       case 'conjugation':
-        exercise = buildConjugationExercise(verb, tense, uiLang, tenseName);
+        exercise = buildConjugationExercise(verb, tense, uiLang, tenseName, pronounFilter);
         break;
       case 'tense_recognition':
-        exercise = buildTenseRecognitionExercise(verb, tense, practiceLang, tenseName, uiLang);
+        exercise = buildTenseRecognitionExercise(verb, tense, practiceLang, tenseName, uiLang, pronounFilter);
         break;
     }
 

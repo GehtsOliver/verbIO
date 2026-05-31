@@ -392,6 +392,52 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
     ],
   },
 
+  fr_a2_09: {
+    rule: {
+      en: '**"Il y a"** has TWO distinct uses in French — existence AND time ago:\n• (1) **Existence:** "Il y a un chat dans le jardin" = There is a cat in the garden. Always with indefinite article (un, des, du).\n• (2) **Time ago:** "Il y a trois ans, j\'habitais à Paris" = Three years ago, I lived in Paris.\n**Negative:** "Il n\'y a pas de..." (de replaces un/du/des in negation): "Il n\'y a pas de lait."\n**Tenses:** il y avait (imperfect), il y a eu (passé composé), il y aura (future), qu\'il y ait (subjunctive).\n**il y a vs c\'est:** "Il y a un problème" (existence) vs. "C\'est un problème" (identification).\n**Question:** "Est-ce qu\'il y a…?" / "Y a-t-il…?" (formal).\n**For German speakers:** Unlike "es gibt" (one meaning), "il y a" covers BOTH "es gibt" and "vor X Jahren."',
+      es: '**"Il y a"** tiene DOS usos en francés — existencia Y tiempo pasado:\n• (1) **Existencia:** "Il y a un chat dans le jardin" = Hay un gato en el jardín.\n• (2) **Tiempo pasado:** "Il y a trois ans" = Hace tres años.\n**Negativo:** "Il n\'y a pas de..." (de reemplaza un/du/des).\n**Tiempos:** il y avait, il y a eu, il y aura, qu\'il y ait.\n**Para hispanohablantes:** "Il y a" = "hay" (existencia) + "hace" (tiempo) en una sola expresión.',
+      fr: '**« Il y a »** a DEUX emplois — existence ET temps écoulé :\n• (1) **Existence :** « Il y a un chat dans le jardin. » Toujours avec article indéfini.\n• (2) **Temps écoulé :** « Il y a trois ans, j\'habitais à Paris. »\n**Négatif :** « Il n\'y a pas de... » (« de » remplace un/du/des).\n**Temps :** il y avait, il y a eu, il y aura, qu\'il y ait.\n**Question :** « Est-ce qu\'il y a… ? » / « Y a-t-il… ? » (soutenu).',
+      de: '**„Il y a"** hat ZWEI verschiedene Bedeutungen im Französischen — Existenz UND Zeitangabe:\n• (1) **Existenz:** „Il y a un chat dans le jardin" = Es gibt eine Katze im Garten. Immer mit unbestimmtem Artikel.\n• (2) **Zeitangabe (vor…):** „Il y a trois ans, j\'habitais à Paris" = Vor drei Jahren wohnte ich in Paris.\n**Negativ:** „Il n\'y a pas de..." (de ersetzt un/du/des in der Verneinung).\n**Zeiten:** il y avait (Imperfekt), il y a eu (Passé composé), il y aura (Futur), qu\'il y ait (Subjonctif).\n**Für Deutsche:** Anders als „es gibt" (eine Bedeutung) deckt „il y a" SOWOHL „es gibt" ALS AUCH „vor X Jahren" ab.',
+    },
+    examples: [
+      {
+        sentence: 'Il y a beaucoup de monde dans la rue.',
+        translation: { en: 'There are many people in the street.', es: 'Hay mucha gente en la calle.', fr: 'Il y a beaucoup de monde dans la rue.', de: 'Es gibt viele Leute auf der Straße.' },
+      },
+      {
+        sentence: 'Il y a deux ans, j\'ai déménagé à Lyon.',
+        translation: { en: 'Two years ago, I moved to Lyon.', es: 'Hace dos años, me mudé a Lyon.', fr: 'Il y a deux ans, j\'ai déménagé à Lyon.', de: 'Vor zwei Jahren bin ich nach Lyon gezogen.' },
+      },
+      {
+        sentence: 'Il n\'y a plus de pain. Il faut en acheter.',
+        translation: { en: 'There\'s no more bread. We need to buy some.', es: 'Ya no hay pan. Hay que comprar.', fr: 'Il n\'y a plus de pain. Il faut en acheter.', de: 'Es gibt kein Brot mehr. Man muss welches kaufen.' },
+      },
+    ],
+  },
+
+  fr_a2_10: {
+    rule: {
+      en: 'French negation uses a **two-part structure** wrapping the verb:\n• **ne…pas** (not): "Je ne comprends pas."\n• **ne…rien** (nothing): "Il ne fait rien."\n• **ne…jamais** (never): "Elle ne mange jamais de viande."\n• **ne…plus** (no longer): "Nous ne vivons plus ici."\n• **ne…personne** (nobody): "Je ne vois personne."\n• **ne…aucun(e)** (none/not any): "Il n\'a aucune idée."\n• **ne…ni…ni** (neither…nor): "Il ne boit ni café ni thé."\n**Passé composé:** Negation wraps the auxiliary: "Je n\'ai pas mangé." "Je n\'ai rien vu."\n**Subject position:** personne/rien can be subjects: "Personne ne m\'a répondu." "Rien ne fonctionne."\n**Spoken French:** "ne" is often dropped: "Je sais pas" = "Je ne sais pas." But in writing, always keep "ne."\n**For German speakers:** German has single negation (nicht/kein). French ALWAYS uses the two-part ne…X structure.',
+      es: 'La negación francesa usa una **estructura de dos partes** envolviendo el verbo:\n• **ne…pas** (no): "Je ne comprends pas."\n• **ne…rien** (nada): "Il ne fait rien."\n• **ne…jamais** (nunca): "Elle ne mange jamais."\n• **ne…plus** (ya no): "Nous ne vivons plus ici."\n• **ne…personne** (nadie): "Je ne vois personne."\n• **ne…aucun(e)** (ningún): "Il n\'a aucune idée."\n**Passé composé:** La negación envuelve el auxiliar: "Je n\'ai pas mangé."\n**Posición de sujeto:** personne/rien pueden ser sujetos: "Personne ne m\'a répondu."',
+      fr: 'La négation française utilise une **structure en deux parties** autour du verbe :\n• **ne…pas** : « Je ne comprends pas. »\n• **ne…rien** : « Il ne fait rien. »\n• **ne…jamais** : « Elle ne mange jamais de viande. »\n• **ne…plus** : « Nous ne vivons plus ici. »\n• **ne…personne** : « Je ne vois personne. »\n• **ne…aucun(e)** : « Il n\'a aucune idée. »\n• **ne…ni…ni** : « Il ne boit ni café ni thé. »\n**Passé composé :** la négation entoure l\'auxiliaire : « Je n\'ai pas mangé. »\n**Position sujet :** personne/rien peuvent être sujets : « Personne ne m\'a répondu. »\n**Oral :** « ne » est souvent omis : « Je sais pas. » Mais à l\'écrit, toujours garder « ne ».',
+      de: 'Französische Verneinung nutzt eine **zweiteilige Struktur** um das Verb:\n• **ne…pas** (nicht): „Je ne comprends pas."\n• **ne…rien** (nichts): „Il ne fait rien."\n• **ne…jamais** (nie): „Elle ne mange jamais de viande."\n• **ne…plus** (nicht mehr): „Nous ne vivons plus ici."\n• **ne…personne** (niemand): „Je ne vois personne."\n• **ne…aucun(e)** (kein/keine): „Il n\'a aucune idée."\n• **ne…ni…ni** (weder…noch): „Il ne boit ni café ni thé."\n**Passé composé:** Verneinung umschließt das Hilfsverb: „Je n\'ai pas mangé." „Je n\'ai rien vu."\n**Subjekt-Position:** personne/rien können Subjekte sein: „Personne ne m\'a répondu." „Rien ne fonctionne."\n**Gesprochenes Französisch:** „ne" wird oft weggelassen: „Je sais pas." Aber schriftlich immer „ne" behalten.\n**Für Deutsche:** Deutsch hat einfache Verneinung (nicht/kein). Französisch braucht IMMER die zweiteilige ne…X-Struktur.',
+    },
+    examples: [
+      {
+        sentence: 'Je ne vois personne dans la salle.',
+        translation: { en: 'I don\'t see anyone in the room.', es: 'No veo a nadie en la sala.', fr: 'Je ne vois personne dans la salle.', de: 'Ich sehe niemanden im Raum.' },
+      },
+      {
+        sentence: 'Il n\'a jamais visité le Japon.',
+        translation: { en: 'He has never visited Japan.', es: 'Nunca ha visitado Japón.', fr: 'Il n\'a jamais visité le Japon.', de: 'Er hat Japan nie besucht.' },
+      },
+      {
+        sentence: 'Rien ne fonctionne aujourd\'hui !',
+        translation: { en: 'Nothing works today!', es: '¡Nada funciona hoy!', fr: 'Rien ne fonctionne aujourd\'hui !', de: 'Heute funktioniert gar nichts!' },
+      },
+    ],
+  },
+
   // ─── B1 ───────────────────────────────────────────────────────────────
 
   fr_b1_01: {
@@ -577,6 +623,75 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
     ],
   },
 
+  fr_b1_12: {
+    rule: {
+      en: '**"Depuis"** expresses ongoing duration — and French uses the **PRESENT tense** (not past!):\n• **Depuis + present:** "J\'habite ici depuis cinq ans" = I\'ve been living here for 5 years. (PRESENT in French!)\n• **Depuis + point in time:** "Je travaille ici depuis 2020" = I\'ve been working here since 2020.\n• **Depuis que + present:** "Depuis qu\'il vit ici, il est heureux." = Since he\'s been living here, he\'s happy.\n• **Il y a…que / Ça fait…que + present:** "Il y a trois ans que j\'étudie le français" = same as "depuis."\n• **Pendant** (completed duration): "J\'ai étudié pendant deux heures" = I studied for 2 hours (finished).\n**Key contrast:** "depuis" (ongoing, present tense) vs. "pendant" (completed, past tense) vs. "il y a" (ago, past tense).\n**For German speakers:** German uses "seit + Präsens" — French also uses present tense with "depuis." But "pendant" = "X lang" (completed).',
+      es: '**"Depuis"** expresa duración continua — y el francés usa el **PRESENTE** (¡no el pasado!):\n• **Depuis + presente:** "J\'habite ici depuis cinq ans" = Vivo aquí desde hace 5 años.\n• **Depuis + punto en el tiempo:** "Je travaille ici depuis 2020."\n• **Depuis que + presente:** "Depuis qu\'il vit ici, il est heureux."\n• **Pendant** (duración completada): "J\'ai étudié pendant deux heures" = Estudié durante 2 horas.\n**Contraste clave:** depuis (continuo, presente) vs. pendant (completado, pasado) vs. il y a (hace, pasado).',
+      fr: '**« Depuis »** exprime la durée en cours — avec le **PRÉSENT** (pas le passé !) :\n• **Depuis + présent :** « J\'habite ici depuis cinq ans. »\n• **Depuis + moment précis :** « Je travaille ici depuis 2020. »\n• **Depuis que + présent :** « Depuis qu\'il vit ici, il est heureux. »\n• **Il y a…que / Ça fait…que + présent :** « Il y a trois ans que j\'étudie le français. »\n• **Pendant** (durée achevée) : « J\'ai étudié pendant deux heures » (terminé).\n**Contraste clé :** depuis (en cours, présent) vs. pendant (achevé, passé) vs. il y a (passé révolu).',
+      de: '**„Depuis"** drückt eine andauernde Dauer aus — und Französisch nutzt das **PRÄSENS** (nicht die Vergangenheit!):\n• **Depuis + Präsens:** „J\'habite ici depuis cinq ans" = Ich wohne seit 5 Jahren hier. (PRÄSENS im Französischen!)\n• **Depuis + Zeitpunkt:** „Je travaille ici depuis 2020" = Ich arbeite seit 2020 hier.\n• **Depuis que + Präsens:** „Depuis qu\'il vit ici, il est heureux" = Seit er hier lebt, ist er glücklich.\n• **Il y a…que / Ça fait…que + Präsens:** „Il y a trois ans que j\'étudie le français" = dasselbe wie „depuis."\n• **Pendant** (abgeschlossene Dauer): „J\'ai étudié pendant deux heures" = Ich habe 2 Stunden lang gelernt (fertig).\n**Wichtig für Deutsche:** Deutsch nutzt „seit + Präsens" — Französisch AUCH Präsens mit „depuis." Aber „pendant" = „X lang" (abgeschlossen).',
+    },
+    examples: [
+      {
+        sentence: 'J\'apprends le français depuis trois ans.',
+        translation: { en: 'I\'ve been learning French for three years.', es: 'Estudio francés desde hace tres años.', fr: 'J\'apprends le français depuis trois ans.', de: 'Ich lerne seit drei Jahren Französisch.' },
+      },
+      {
+        sentence: 'Depuis qu\'elle est partie, il ne mange plus.',
+        translation: { en: 'Since she left, he no longer eats.', es: 'Desde que ella se fue, él ya no come.', fr: 'Depuis qu\'elle est partie, il ne mange plus.', de: 'Seit sie weggegangen ist, isst er nicht mehr.' },
+      },
+      {
+        sentence: 'J\'ai travaillé pendant huit heures hier.',
+        translation: { en: 'I worked for eight hours yesterday.', es: 'Trabajé durante ocho horas ayer.', fr: 'J\'ai travaillé pendant huit heures hier.', de: 'Ich habe gestern acht Stunden gearbeitet.' },
+      },
+    ],
+  },
+
+  fr_b1_13: {
+    rule: {
+      en: '**"Manquer"** has THREE distinct meanings — and the most confusing one REVERSES the subject:\n• (1) **Manquer à** (miss someone) — **REVERSED SUBJECT:** "Tu me manques" = I miss you (literally: "You are missing to me"). The MISSED person is the subject!\n→ "Mes parents me manquent" = I miss my parents (parents = subject, plural!)\n→ "La France lui manque" = He misses France (France = subject!)\n• (2) **Manquer de** (lack): "Il manque de courage" = He lacks courage.\n• (3) **Manquer** (miss/fail to catch): "J\'ai manqué le train" = I missed the train.\n• (4) **Il manque** (impersonal — sth is missing): "Il manque deux chaises" = Two chairs are missing.\n**Critical for German/English speakers:** "Je te manque" does NOT mean "I miss you" — it means "You miss ME." To say "I miss you" → "Tu me manques."',
+      es: '**"Manquer"** tiene TRES significados — y el más confuso INVIERTE el sujeto:\n• (1) **Manquer à** (echar de menos) — **SUJETO INVERTIDO:** "Tu me manques" = Te echo de menos (literal: "Tú me faltas"). ¡La persona extrañada es el sujeto!\n→ "Mes parents me manquent" = Echo de menos a mis padres.\n→ "La France lui manque" = Echa de menos Francia.\n• (2) **Manquer de** (carecer): "Il manque de courage."\n• (3) **Manquer** (perder): "J\'ai manqué le train."\n• (4) **Il manque** (impersonal): "Il manque deux chaises."',
+      fr: '**« Manquer »** a TROIS sens distincts — le plus déroutant INVERSE le sujet :\n• (1) **Manquer à** (avoir la nostalgie de) — **SUJET INVERSÉ :** « Tu me manques » = Je t\'ai manqué ? NON ! = Je ressens ton absence. C\'est TOI qui es le sujet grammatical !\n→ « Mes parents me manquent » = Je ressens l\'absence de mes parents.\n→ « La France lui manque » = Il ressent l\'absence de la France.\n• (2) **Manquer de** (ne pas avoir assez) : « Il manque de courage. »\n• (3) **Manquer** (rater) : « J\'ai manqué le train. »\n• (4) **Il manque** (impersonnel) : « Il manque deux chaises. »',
+      de: '**„Manquer"** hat DREI verschiedene Bedeutungen — und die verwirrendste KEHRT das Subjekt um:\n• (1) **Manquer à** (vermissen) — **UMGEKEHRTES SUBJEKT:** „Tu me manques" = Ich vermisse dich (wörtlich: „Du fehlst mir"). Die VERMISSTE Person ist das Subjekt!\n→ „Mes parents me manquent" = Ich vermisse meine Eltern (Eltern = Subjekt, Plural!)\n→ „La France lui manque" = Er vermisst Frankreich (Frankreich = Subjekt!)\n• (2) **Manquer de** (mangeln an): „Il manque de courage" = Es mangelt ihm an Mut.\n• (3) **Manquer** (verpassen): „J\'ai manqué le train" = Ich habe den Zug verpasst.\n• (4) **Il manque** (unpersönlich — fehlen): „Il manque deux chaises" = Es fehlen zwei Stühle.\n**Kritisch für Deutsche:** „Je te manque" heißt NICHT „Ich vermisse dich" — es heißt „Du vermisst MICH." Um „Ich vermisse dich" zu sagen → „Tu me manques."',
+    },
+    examples: [
+      {
+        sentence: 'Tu me manques beaucoup.',
+        translation: { en: 'I miss you a lot.', es: 'Te echo mucho de menos.', fr: 'Tu me manques beaucoup.', de: 'Ich vermisse dich sehr.' },
+      },
+      {
+        sentence: 'Mes amis me manquent depuis que j\'ai déménagé.',
+        translation: { en: 'I\'ve been missing my friends since I moved.', es: 'Echo de menos a mis amigos desde que me mudé.', fr: 'Mes amis me manquent depuis que j\'ai déménagé.', de: 'Ich vermisse meine Freunde, seit ich umgezogen bin.' },
+      },
+      {
+        sentence: 'J\'ai manqué le bus ce matin.',
+        translation: { en: 'I missed the bus this morning.', es: 'Perdí el autobús esta mañana.', fr: 'J\'ai manqué le bus ce matin.', de: 'Ich habe heute Morgen den Bus verpasst.' },
+      },
+    ],
+  },
+
+  fr_b1_14: {
+    rule: {
+      en: 'The **impératif nous** (1st person plural imperative) = "Let\'s…" in French:\n• **Regular -er:** Mangeons ! (Let\'s eat!) — same as present nous form without "nous."\n• **Regular -ir:** Finissons ! (Let\'s finish!)\n• **Regular -re:** Attendons ! (Let\'s wait!)\n• **Irregular:** Allons ! Soyons ! Ayons ! Sachons ! Faisons !\n• **With y/en:** Allons-y ! (Let\'s go!) — hyphen required.\n• **Negative:** N\'en parlons pas ! (Let\'s not talk about it!) — ne…pas wraps the verb.\n• **Reflexive:** Levons-nous ! (Let\'s get up!) — pronoun after with hyphen.\n• **Negative reflexive:** Ne nous disputons pas ! — "nous" goes before the verb in negative.\n**For German speakers:** German uses "Lass uns + Infinitiv." French uses a VERB FORM (1st person plural imperative) — no "laisser" needed. "Mangeons !" NOT *"Laissons-nous manger !"',
+      es: 'El **imperativo nosotros** (1.ª persona plural) = "Vamos a…" en francés:\n• **Regular -er:** Mangeons ! = ¡Comamos!\n• **Regular -ir:** Finissons ! = ¡Terminemos!\n• **Regular -re:** Attendons ! = ¡Esperemos!\n• **Irregular:** Allons ! Soyons ! Ayons ! Sachons ! Faisons !\n• **Con y/en:** Allons-y ! — guión obligatorio.\n• **Negativo:** N\'en parlons pas ! — ne…pas envuelve el verbo.\n• **Reflexivo:** Levons-nous ! — pronombre después con guión.\n• **Negativo reflexivo:** Ne nous disputons pas ! — "nous" va antes del verbo.',
+      fr: 'L\'**impératif nous** (1re personne du pluriel) = « Allons… / Faisons… » :\n• **Régulier -er :** Mangeons !\n• **Régulier -ir :** Finissons !\n• **Régulier -re :** Attendons !\n• **Irrégulier :** Allons ! Soyons ! Ayons ! Sachons ! Faisons !\n• **Avec y/en :** Allons-y ! — trait d\'union obligatoire.\n• **Négatif :** N\'en parlons pas ! — ne…pas entoure le verbe.\n• **Réfléchi :** Levons-nous ! — pronom après avec trait d\'union.\n• **Négatif réfléchi :** Ne nous disputons pas ! — « nous » devant le verbe au négatif.',
+      de: 'Der **Impératif nous** (1. Person Plural Imperativ) = „Lass uns…" im Französischen:\n• **Regelmäßig -er:** Mangeons ! (Essen wir!) — gleiche Form wie Présent nous ohne „nous."\n• **Regelmäßig -ir:** Finissons ! (Beenden wir!)\n• **Regelmäßig -re:** Attendons ! (Warten wir!)\n• **Unregelmäßig:** Allons ! Soyons ! Ayons ! Sachons ! Faisons !\n• **Mit y/en:** Allons-y ! (Gehen wir!) — Bindestrich erforderlich.\n• **Negativ:** N\'en parlons pas ! (Sprechen wir nicht darüber!) — ne…pas umschließt das Verb.\n• **Reflexiv:** Levons-nous ! (Stehen wir auf!) — Pronomen nach dem Verb mit Bindestrich.\n• **Negativ reflexiv:** Ne nous disputons pas ! — „nous" steht VOR dem Verb im Negativen.\n**Für Deutsche:** Deutsch nutzt „Lass uns + Infinitiv." Französisch nutzt eine VERBFORM (1. Person Plural Imperativ) — kein „laisser" nötig. „Mangeons !" NICHT *„Laissons-nous manger !"',
+    },
+    examples: [
+      {
+        sentence: 'Allons-y ! C\'est l\'heure.',
+        translation: { en: 'Let\'s go! It\'s time.', es: '¡Vámonos! Es la hora.', fr: 'Allons-y ! C\'est l\'heure.', de: 'Los geht\'s! Es ist soweit.' },
+      },
+      {
+        sentence: 'Mangeons ensemble ce soir.',
+        translation: { en: 'Let\'s eat together tonight.', es: 'Comamos juntos esta noche.', fr: 'Mangeons ensemble ce soir.', de: 'Lass uns heute Abend zusammen essen.' },
+      },
+      {
+        sentence: 'Ne nous inquiétons pas pour le moment.',
+        translation: { en: 'Let\'s not worry for now.', es: 'No nos preocupemos por ahora.', fr: 'Ne nous inquiétons pas pour le moment.', de: 'Machen wir uns erstmal keine Sorgen.' },
+      },
+    ],
+  },
+
   // ─── B2 ───────────────────────────────────────────────────────────────
 
   fr_b2_01: {
@@ -708,6 +823,52 @@ export const frenchGrammarExplanations: Record<string, GrammarExplanation> = {
       {
         sentence: 'Elles arrivèrent à midi.',
         translation: { en: 'They arrived at noon.', es: 'Llegaron a mediodía.', fr: 'Elles arrivèrent à midi.', de: 'Sie kamen mittags an.' },
+      },
+    ],
+  },
+
+  fr_b2_10: {
+    rule: {
+      en: 'The **causative construction** with **faire/laisser + infinitive:**\n• **Faire + infinitive** (make/have someone do sth): "Je fais réparer ma voiture" = I\'m having my car repaired.\n• **Faire + infinitive + à** (with indirect object): "J\'ai fait lire le texte aux élèves" = I had the students read the text.\n• **Faire + infinitive + par** (by agent): "J\'ai fait écrire la lettre par mon assistant" = I had the letter written by my assistant.\n• **Laisser + infinitive** (let/allow): "Laisse-moi parler !" = Let me speak!\n• **Se faire + infinitive** (passive causative): "Elle s\'est fait couper les cheveux" = She had her hair cut.\n• **Se laisser + infinitive** (allow oneself): "Il se laisse convaincre" = He lets himself be convinced.\n**Pronoun placement:** Pronouns go BEFORE "faire/laisser": "Je le fais travailler" (NOT *"Je fais le travailler").\n**For German speakers:** German "lassen" covers both "faire" (cause) AND "laisser" (allow). In French, they are distinct verbs!',
+      es: 'La **construcción causativa** con **faire/laisser + infinitivo:**\n• **Faire + infinitivo** (hacer que alguien haga algo): "Je fais réparer ma voiture."\n• **Laisser + infinitivo** (dejar/permitir): "Laisse-moi parler !"\n• **Se faire + infinitivo** (causativo pasivo): "Elle s\'est fait couper les cheveux."\n**Pronombres:** van ANTES de faire/laisser: "Je le fais travailler."',
+      fr: 'La **construction causative** avec **faire/laisser + infinitif :**\n• **Faire + infinitif** (faire faire qqch) : « Je fais réparer ma voiture. »\n• **Faire + infinitif + à** (COI) : « J\'ai fait lire le texte aux élèves. »\n• **Faire + infinitif + par** (agent) : « J\'ai fait écrire la lettre par mon assistant. »\n• **Laisser + infinitif** (permettre) : « Laisse-moi parler ! »\n• **Se faire + infinitif** (passif) : « Elle s\'est fait couper les cheveux. »\n• **Se laisser + infinitif** : « Il se laisse convaincre. »\n**Pronoms :** devant faire/laisser : « Je le fais travailler » (PAS *« Je fais le travailler »).',
+      de: 'Die **Kausativkonstruktion** mit **faire/laisser + Infinitiv:**\n• **Faire + Infinitiv** (veranlassen/machen lassen): „Je fais réparer ma voiture" = Ich lasse mein Auto reparieren.\n• **Faire + Infinitiv + à** (mit indirektem Objekt): „J\'ai fait lire le texte aux élèves" = Ich ließ die Schüler den Text lesen.\n• **Faire + Infinitiv + par** (durch Agens): „J\'ai fait écrire la lettre par mon assistant" = Ich ließ den Brief von meinem Assistenten schreiben.\n• **Laisser + Infinitiv** (erlauben/zulassen): „Laisse-moi parler !" = Lass mich reden!\n• **Se faire + Infinitiv** (passiver Kausativ): „Elle s\'est fait couper les cheveux" = Sie hat sich die Haare schneiden lassen.\n• **Se laisser + Infinitiv** (sich etw. gefallen lassen): „Il se laisse convaincre" = Er lässt sich überzeugen.\n**Pronomen:** stehen VOR faire/laisser: „Je le fais travailler" (NICHT *„Je fais le travailler").\n**Für Deutsche:** Deutsch „lassen" deckt BEIDES ab — „faire" (veranlassen) UND „laisser" (erlauben). Im Französischen sind es verschiedene Verben!',
+    },
+    examples: [
+      {
+        sentence: 'Je fais réparer ma voiture chez le garagiste.',
+        translation: { en: 'I\'m having my car repaired at the mechanic\'s.', es: 'Hago reparar mi coche en el taller.', fr: 'Je fais réparer ma voiture chez le garagiste.', de: 'Ich lasse mein Auto in der Werkstatt reparieren.' },
+      },
+      {
+        sentence: 'Elle s\'est fait couper les cheveux hier.',
+        translation: { en: 'She had her hair cut yesterday.', es: 'Se hizo cortar el pelo ayer.', fr: 'Elle s\'est fait couper les cheveux hier.', de: 'Sie hat sich gestern die Haare schneiden lassen.' },
+      },
+      {
+        sentence: 'Laisse-les jouer dehors, il fait beau.',
+        translation: { en: 'Let them play outside, the weather is nice.', es: 'Déjalos jugar afuera, hace buen tiempo.', fr: 'Laisse-les jouer dehors, il fait beau.', de: 'Lass sie draußen spielen, das Wetter ist schön.' },
+      },
+    ],
+  },
+
+  fr_b2_11: {
+    rule: {
+      en: 'Past participle agreement in French depends on the auxiliary:\n• **Être + participle**: ALWAYS agrees with the subject — "Elle est partie", "Ils sont arrivés".\n• **Avoir + participle**: agrees ONLY when the COD (direct object) precedes the verb — "La lettre que j\'ai écrite" but "J\'ai écrit une lettre".\n• **Reflexive verbs**: if se = COD, agree — "Elle s\'est regardée". If se = COI (e.g., body parts), no agreement — "Elle s\'est lavé les mains".\n• **Téléphoner à, parler à, etc.**: se is COI → no agreement — "Elles se sont téléphoné".',
+      es: 'La concordancia del participio pasado en francés depende del auxiliar:\n• **Être + participio**: concuerda SIEMPRE con el sujeto — "Elle est partie", "Ils sont arrivés".\n• **Avoir + participio**: concuerda SOLO cuando el COD (objeto directo) precede al verbo — "La lettre que j\'ai écrite" pero "J\'ai écrit une lettre".\n• **Verbos reflexivos**: si se = COD, concuerda — "Elle s\'est regardée". Si se = COI (partes del cuerpo), sin concordancia — "Elle s\'est lavé les mains".\n• **Téléphoner à, parler à, etc.**: se es COI → sin concordancia — "Elles se sont téléphoné".',
+      fr: 'L\'accord du participe passé dépend de l\'auxiliaire :\n• **Être + participe** : s\'accorde TOUJOURS avec le sujet — « Elle est partie », « Ils sont arrivés ».\n• **Avoir + participe** : s\'accorde UNIQUEMENT quand le COD précède le verbe — « La lettre que j\'ai écrite » mais « J\'ai écrit une lettre ».\n• **Verbes pronominaux** : si se = COD, accord — « Elle s\'est regardée ». Si se = COI (parties du corps), pas d\'accord — « Elle s\'est lavé les mains ».\n• **Téléphoner à, parler à, etc.** : se est COI → pas d\'accord — « Elles se sont téléphoné ».',
+      de: 'Die Partizip-Kongruenz im Französischen hängt vom Hilfsverb ab:\n• **Être + Partizip**: stimmt IMMER mit dem Subjekt überein — "Elle est partie", "Ils sont arrivés".\n• **Avoir + Partizip**: stimmt NUR überein, wenn das COD (direktes Objekt) vor dem Verb steht — "La lettre que j\'ai écrite" aber "J\'ai écrit une lettre".\n• **Reflexive Verben**: wenn se = COD, Kongruenz — "Elle s\'est regardée". Wenn se = COI (Körperteile), keine — "Elle s\'est lavé les mains".\n• **Téléphoner à, parler à, etc.**: se ist COI → keine Kongruenz — "Elles se sont téléphoné".',
+    },
+    examples: [
+      {
+        sentence: 'J\'ai écrit une lettre. / La lettre que j\'ai écrite est longue.',
+        translation: { en: 'I wrote a letter. / The letter I wrote is long.', es: 'Escribí una carta. / La carta que escribí es larga.', fr: 'J\'ai écrit une lettre. / La lettre que j\'ai écrite est longue.', de: 'Ich habe einen Brief geschrieben. / Der Brief, den ich geschrieben habe, ist lang.' },
+      },
+      {
+        sentence: 'Elle s\'est regardée dans le miroir.',
+        translation: { en: 'She looked at herself in the mirror.', es: 'Ella se miró en el espejo.', fr: 'Elle s\'est regardée dans le miroir.', de: 'Sie hat sich im Spiegel angesehen.' },
+      },
+      {
+        sentence: 'Elle s\'est lavé les mains.',
+        translation: { en: 'She washed her hands.', es: 'Ella se lavó las manos.', fr: 'Elle s\'est lavé les mains.', de: 'Sie hat sich die Hände gewaschen.' },
       },
     ],
   },

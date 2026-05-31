@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useMemo, useEffect } from 'react';
-import { View, Text, TextInput, StyleSheet, SafeAreaView, TouchableOpacity, ActivityIndicator, BackHandler } from 'react-native';
+import { View, Text, TextInput, StyleSheet, SafeAreaView, TouchableOpacity, ActivityIndicator, BackHandler, KeyboardAvoidingView, ScrollView, Platform } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../src/theme';
@@ -248,8 +248,6 @@ export default function DiagnosticTestScreen() {
     );
   }
 
-  const areaLabel = AREA_LABELS[currentItem.area]?.[uiLanguage] ?? currentItem.area;
-
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
@@ -292,15 +290,16 @@ export default function DiagnosticTestScreen() {
         </View>
       </View>
 
-      <View style={[styles.currentAreaRow, { borderBottomColor: colors.border }]}>
-        <View style={[styles.areaBadge, { backgroundColor: colors.primaryLight }]}>
-          <Text style={[typography.caption, { color: colors.primary, fontWeight: '600' }]}>
-            {areaLabel}
-          </Text>
-        </View>
-      </View>
-
-      <View style={styles.body}>
+      <KeyboardAvoidingView
+        style={styles.body}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
+      >
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          keyboardShouldPersistTaps="handled"
+          bounces={false}
+        >
         {currentItem.type === 'fill_blank' && (
           <View style={styles.exerciseContent}>
             <Text style={[typography.body, { color: colors.textSecondary, marginBottom: 8 }]}>
@@ -443,7 +442,8 @@ export default function DiagnosticTestScreen() {
             </View>
           </View>
         )}
-      </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
 
       <ExitSessionModal
         visible={showExitModal}
@@ -500,26 +500,17 @@ const styles = StyleSheet.create({
     fontSize: 9,
     textAlign: 'center',
   },
-  currentAreaRow: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    paddingBottom: 8,
-    marginHorizontal: 16,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    marginBottom: 4,
-  },
-  areaBadge: {
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 8,
-  },
   body: {
     flex: 1,
-    justifyContent: 'center',
-    paddingHorizontal: 24,
     maxWidth: 560,
     alignSelf: 'center',
     width: '100%',
+  },
+  scrollContent: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    paddingHorizontal: 24,
+    paddingBottom: 24,
   },
   exerciseContent: {
     width: '100%',
@@ -527,8 +518,10 @@ const styles = StyleSheet.create({
   textInput: {
     borderWidth: 1,
     borderRadius: 12,
-    padding: 14,
-    fontSize: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 16,
+    fontSize: 18,
+    minHeight: 54,
     marginTop: 8,
   },
   sourceCard: {

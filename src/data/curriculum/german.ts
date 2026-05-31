@@ -648,6 +648,8 @@ export const germanCurriculum: LevelDefinition[] = [
         exerciseTypes: ['choice'],
         choiceDataId: 'komparativ_superlativ_b1',
         exerciseCount: 12,
+      },
+      {
         id: 'de_b1_11',
         level: 'B1',
         order: 11,

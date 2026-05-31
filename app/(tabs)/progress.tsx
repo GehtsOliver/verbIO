@@ -1,6 +1,6 @@
-import React, { useMemo, useState, useEffect, useCallback } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, Modal, FlatList } from 'react-native';
-import Animated, { useSharedValue, useAnimatedStyle, withTiming, Easing } from 'react-native-reanimated';
+import React, { useMemo, useState, useEffect, useCallback, useRef } from 'react';
+
+import { View, Text, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, Modal, FlatList, Animated, Easing } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../src/theme';
@@ -33,7 +33,6 @@ const LANG_LABELS: Record<string, string> = {
 };
 
 const BAR_ANIM_DURATION = 600;
-const BAR_ANIM_CONFIG = { duration: BAR_ANIM_DURATION, easing: Easing.out(Easing.cubic) };
 
 function SectionDivider({ label, colors }: { label: string; colors: any }) {
   return (
@@ -64,17 +63,22 @@ function AnimatedAreaBar({
   uiLanguage: string;
   colors: any;
 }) {
-  const width = useSharedValue(0);
+  const width = useRef(new Animated.Value(0)).current;
   const barColor = percentage >= 70 ? colors.success : percentage >= 40 ? colors.warning : colors.error;
 
   useEffect(() => {
-    width.value = 0;
-    width.value = withTiming(percentage, BAR_ANIM_CONFIG);
+    width.setValue(0);
+    Animated.timing(width, {
+      toValue: percentage,
+      duration: BAR_ANIM_DURATION,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: false,
+    }).start();
   }, [percentage]);
 
-  const animatedBarStyle = useAnimatedStyle(() => ({
-    width: `${width.value}%` as any,
-  }));
+  const animatedBarStyle = {
+    width: width.interpolate({ inputRange: [0, 100], outputRange: ['0%', '100%'] }),
+  };
 
   const diff = previousPercentage !== null ? percentage - previousPercentage : null;
 
@@ -128,6 +132,18 @@ export default function DiagnosticsScreen() {
   const uiLanguage = useSettingsStore((s) => s.uiLanguage);
   const currentLevel = useLevelStore((s) => s.currentLevel);
   const diagnosticResults = useDiagnosticStore((s) => s.results);
+
+  const [retestDismissed, setRetestDismissed] = useState(false);
+  const latestResult = useMemo(
+    () => [...diagnosticResults].filter((r) => r.lang === practiceLanguage).pop() ?? null,
+    [diagnosticResults, practiceLanguage]
+  );
+  const daysSinceDiagnostic = useMemo(() => {
+    if (!latestResult) return null;
+    const diff = Date.now() - new Date(latestResult.completedAt).getTime();
+    return Math.floor(diff / (1000 * 60 * 60 * 24));
+  }, [latestResult]);
+  const showRetestPrompt = !retestDismissed && daysSinceDiagnostic !== null && daysSinceDiagnostic >= 28;
   const getLessonProgress = useLessonProgressStore((s) => s.getLessonProgress);
   const isLessonCompleted = useLessonProgressStore((s) => s.isLessonCompleted);
   const getDueCount = useSM2Store((s) => s.getDueCount);
@@ -196,7 +212,7 @@ export default function DiagnosticsScreen() {
   const tenseLabelMap = useMemo(() => {
     const map: Record<string, string> = {};
     for (const td of tensesByLanguage[practiceLanguage]) {
-      map[td.id] = td.label[uiLanguage];
+      map[td.id] = td.label[uiLanguage] + (td.literary ? ' [Lit.]' : '');
     }
     return map;
   }, [practiceLanguage, uiLanguage]);
@@ -206,6 +222,36 @@ export default function DiagnosticsScreen() {
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
+
+        {showRetestPrompt && (
+          <View style={styles.retestWrapper}>
+            <View style={[styles.retestCard, { backgroundColor: colors.primaryLight, borderColor: colors.primary + '30' }]}>
+              <View style={{ flex: 1 }}>
+                <Text style={[styles.retestTitle, { color: colors.primary }]}>
+                  {t('retestPrompt.title')}
+                </Text>
+                <Text style={[styles.retestMessage, { color: colors.textSecondary }]}>
+                  {t('retestPrompt.message', { days: daysSinceDiagnostic })}
+                </Text>
+              </View>
+              <View style={styles.retestActions}>
+                <TouchableOpacity
+                  style={[styles.retestBtn, { backgroundColor: colors.primary }]}
+                  onPress={() => router.push('/diagnostic/intro' as any)}
+                  activeOpacity={0.8}
+                >
+                  <Ionicons name="pulse" size={14} color="#fff" />
+                  <Text style={styles.retestBtnText}>{t('retestPrompt.action')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity onPress={() => setRetestDismissed(true)} hitSlop={8}>
+                  <Text style={[styles.retestDismiss, { color: colors.textMuted }]}>
+                    {t('retestPrompt.dismiss')}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        )}
 
         {/* DIAGNOSE */}
         <View style={styles.sectionGroup}>
@@ -761,5 +807,48 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 10,
     borderRadius: 10,
+  },
+
+  retestWrapper: {
+    paddingHorizontal: 24,
+    paddingTop: 12,
+  },
+  retestCard: {
+    flexDirection: 'row',
+    borderRadius: 14,
+    borderWidth: 1,
+    padding: 14,
+    alignItems: 'center',
+    gap: 12,
+  },
+  retestTitle: {
+    fontSize: 14,
+    fontWeight: '700' as const,
+    marginBottom: 2,
+  },
+  retestMessage: {
+    fontSize: 12,
+    lineHeight: 16,
+  },
+  retestActions: {
+    alignItems: 'center',
+    gap: 6,
+  },
+  retestBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 10,
+    gap: 4,
+  },
+  retestBtnText: {
+    color: '#fff',
+    fontSize: 12,
+    fontWeight: '700' as const,
+  },
+  retestDismiss: {
+    fontSize: 11,
+    fontWeight: '500' as const,
   },
 });

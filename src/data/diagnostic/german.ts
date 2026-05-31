@@ -163,7 +163,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 3,
     sentence: 'Ich ___ gestern viel gearbeitet.',
-    hint: { en: '(haben – present perfect)', es: '(haben – pretérito perfecto)', fr: '(haben – passé composé)', de: '(haben – Perfekt)' },
+    hint: { en: '(haben)', es: '(haben)', fr: '(haben)', de: '(haben)' },
     correctAnswer: 'habe',
     explanation: {
       en: 'Perfekt with "haben": ich habe + Partizip II (gearbeitet).',
@@ -180,7 +180,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 3,
     sentence: 'Er ___ nach Hause gegangen.',
-    hint: { en: '(sein – present perfect)', es: '(sein – pretérito perfecto)', fr: '(sein – passé composé)', de: '(sein – Perfekt)' },
+    hint: { en: '(sein)', es: '(sein)', fr: '(sein)', de: '(sein)' },
     correctAnswer: 'ist',
     explanation: {
       en: 'Verbs of motion/change use "sein" as Perfekt auxiliary: er ist gegangen.',
@@ -236,7 +236,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 4,
     sentence: 'Sie hat viel Wasser ___ (trinken).',
-    hint: { en: '(past participle of trinken)', es: '(participio pasado de trinken)', fr: '(participe passé de trinken)', de: '(Partizip II von trinken)' },
+    hint: { en: '(trinken)', es: '(trinken)', fr: '(trinken)', de: '(trinken)' },
     correctAnswer: 'getrunken',
     explanation: {
       en: '"trinken" is a strong verb; its Partizip II is "getrunken" (ablaut: i → u).',
@@ -316,7 +316,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 5,
     sentence: 'Sie ___ (schreiben) einen langen Brief.',
-    hint: { en: '(schreiben, simple past)', es: '(schreiben, pretérito)', fr: '(schreiben, prétérit)', de: '(schreiben, Präteritum)' },
+    hint: { en: '(schreiben)', es: '(schreiben)', fr: '(schreiben)', de: '(schreiben)' },
     correctAnswer: 'schrieb',
     explanation: {
       en: '"schreiben" is a strong verb; its Präteritum is "schrieb" (ei → ie ablaut).',
@@ -333,7 +333,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 5,
     sentence: 'Er ___ (sprechen) sehr laut.',
-    hint: { en: '(sprechen, simple past)', es: '(sprechen, pretérito)', fr: '(sprechen, prétérit)', de: '(sprechen, Präteritum)' },
+    hint: { en: '(sprechen)', es: '(sprechen)', fr: '(sprechen)', de: '(sprechen)' },
     correctAnswer: 'sprach',
     explanation: {
       en: '"sprechen" is a strong verb; Präteritum is "sprach" (e → a ablaut).',
@@ -389,7 +389,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 6,
     sentence: 'Er ___ (helfen) mir bei der Hausaufgabe.',
-    hint: { en: '(helfen, simple past)', es: '(helfen, pretérito)', fr: '(helfen, prétérit)', de: '(helfen, Präteritum)' },
+    hint: { en: '(helfen)', es: '(helfen)', fr: '(helfen)', de: '(helfen)' },
     correctAnswer: 'half',
     explanation: {
       en: '"helfen" is a strong verb; Präteritum is "half" (e → a ablaut).',
@@ -425,16 +425,16 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     sentence: 'Welcher Satz enthält einen Fehler?',
     options: [
       'Ich schrieb einen Aufsatz.',
-      'Du last das Buch schnell.',
+      'Du lestest das Buch schnell.',
       'Er sprach mit dem Lehrer.',
       'Wir gingen ins Theater.',
     ],
     correctIndex: 1,
     explanation: {
-      en: '"lesen" Präteritum 2sg is "last" in standard written German (du last), which some learners confuse — but "du lasest" or "du last" both appear; the sentence here is actually correct — this item tests recognition that all others are valid too.',
-      es: 'El Präteritum 2sg de "lesen" es "last" en alemán escrito estándar; todas las opciones son correctas, la trampa es dudar de "du last".',
-      fr: 'Le Präteritum 2sg de « lesen » est « last » en allemand écrit standard ; toutes les options sont correctes sauf si l\'on hésite sur « du last ».',
-      de: 'Das Präteritum 2. Pers. Sg. von "lesen" lautet standardsprachlich "last"; alle Sätze sind korrekt — die Option "du last" verunsichert Lernende oft.',
+      en: '"lesen" is a strong verb; the Präteritum 2sg is "du last" (not "du lestest"). "lestest" wrongly applies the weak verb pattern.',
+      es: '"lesen" es un verbo fuerte; el Präteritum 2.ª pers. sg. es "du last" (no "du lestest"). "lestest" aplica erróneamente el patrón de verbos débiles.',
+      fr: '« lesen » est un verbe fort ; le Präteritum 2e pers. sg. est « du last » (pas « du lestest »). « lestest » applique à tort le schéma des verbes faibles.',
+      de: '„lesen" ist ein starkes Verb; das Präteritum 2. Pers. Sg. lautet „du last" (nicht „du lestest"). „lestest" wendet fälschlich das schwache Muster an.',
     },
     topicType: 'conjugation',
   },
@@ -469,7 +469,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 7,
     sentence: 'Als wir ankamen, ___ sie schon gegessen.',
-    hint: { en: '(haben – pluperfect)', es: '(haben – pluscuamperfecto)', fr: '(haben – plus-que-parfait)', de: '(haben – Plusquamperfekt)' },
+    hint: { en: '(haben)', es: '(haben)', fr: '(haben)', de: '(haben)' },
     correctAnswer: 'hatte',
     explanation: {
       en: 'Plusquamperfekt = hatte/war + Partizip II; the subject "sie" (she, sg) takes "hatte".',
@@ -486,7 +486,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 7,
     sentence: 'Er ___ bereits abgereist, als ich ankam.',
-    hint: { en: '(sein – pluperfect)', es: '(sein – pluscuamperfecto)', fr: '(sein – plus-que-parfait)', de: '(sein – Plusquamperfekt)' },
+    hint: { en: '(sein)', es: '(sein)', fr: '(sein)', de: '(sein)' },
     correctAnswer: 'war',
     explanation: {
       en: '"abreisen" (movement) uses "sein" in Plusquamperfekt: er war abgereist.',
@@ -542,7 +542,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 8,
     sentence: 'Bis morgen werde ich die Arbeit ___ haben.',
-    hint: { en: '(machen → past participle for Futur II)', es: '(machen → participio pasado para Futur II)', fr: '(machen → participe passé pour le Futur II)', de: '(machen → Partizip II für Futur II)' },
+    hint: { en: '(machen)', es: '(machen)', fr: '(machen)', de: '(machen)' },
     correctAnswer: 'gemacht',
     explanation: {
       en: 'Futur II = werden + Partizip II + haben/sein, expressing a future perfect action.',
@@ -622,7 +622,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 9,
     sentence: 'Der König ___ (sterben) im Jahr 1250.',
-    hint: { en: '(sterben, literary simple past)', es: '(sterben, pretérito literario)', fr: '(sterben, prétérit littéraire)', de: '(sterben, Präteritum literarisch)' },
+    hint: { en: '(sterben)', es: '(sterben)', fr: '(sterben)', de: '(sterben)' },
     correctAnswer: 'starb',
     explanation: {
       en: '"sterben" is a strong verb; literary Präteritum is "starb" (e → a ablaut), standard in formal/literary German.',
@@ -639,8 +639,9 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 9,
     sentence: 'Das Wasser ___ (fließen) langsam durch das Tal.',
-    hint: { en: '(fließen, simple past)', es: '(fließen, pretérito)', fr: '(fließen, prétérit)', de: '(fließen, Präteritum)' },
+    hint: { en: '(fließen)', es: '(fließen)', fr: '(fließen)', de: '(fließen)' },
     correctAnswer: 'floss',
+    alternativeAnswers: ['floß'],
     explanation: {
       en: '"fließen" is a strong verb; Präteritum is "floss" (ie → o ablaut).',
       es: '"fließen" es un verbo fuerte; Präteritum es "floss" (ablaut ie → o).',
@@ -679,17 +680,17 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     difficulty: 9,
     sentence: 'Welcher Satz enthält einen Fehler?',
     options: [
-      'Er sah, dass sie weinte.',
+      'Bevor er schlief, hat er immer gelesen.',
       'Nachdem wir gegessen hatten, gingen wir spazieren.',
       'Sobald er ankam, begann das Konzert.',
-      'Bevor er schlief, las er immer.',
+      'Er sah, dass sie weinte.',
     ],
     correctIndex: 0,
     explanation: {
-      en: '"sah, dass sie weinte" is actually correct in Präteritum sequence — all options are correct; this tests careful re-reading, as none contain a true error.',
-      es: 'Todos los enunciados son gramaticalmente correctos en secuencia de Präteritum; el ítem evalúa la relectura cuidadosa.',
-      fr: 'Tous les énoncés sont grammaticalement corrects en séquence Präteritum ; l\'item évalue une relecture attentive.',
-      de: 'Alle Sätze sind im Präteritum-Kontext korrekt; der Punkt testet genaues Wiederlesen.',
+      en: '"Bevor er schlief, hat er immer gelesen" incorrectly mixes Präteritum ("schlief") with Perfekt ("hat gelesen") in a literary narrative. Correct: "Bevor er schlief, las er immer."',
+      es: '"Bevor er schlief, hat er immer gelesen" mezcla incorrectamente Präteritum ("schlief") con Perfekt ("hat gelesen") en una narración literaria. Correcto: "Bevor er schlief, las er immer."',
+      fr: '« Bevor er schlief, hat er immer gelesen » mélange incorrectement le Präteritum (« schlief ») et le Perfekt (« hat gelesen ») dans un récit littéraire. Correct : « Bevor er schlief, las er immer. »',
+      de: '„Bevor er schlief, hat er immer gelesen" mischt Präteritum („schlief") mit Perfekt („hat gelesen") in erzählendem Kontext. Richtig: „Bevor er schlief, las er immer."',
     },
     topicType: 'conjugation',
   },
@@ -700,7 +701,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 10,
     sentence: 'Der alte Mann ___ (weichen) keinen Schritt zurück.',
-    hint: { en: '(weichen, literary simple past)', es: '(weichen, pretérito literario)', fr: '(weichen, prétérit littéraire)', de: '(weichen, Präteritum literarisch)' },
+    hint: { en: '(weichen)', es: '(weichen)', fr: '(weichen)', de: '(weichen)' },
     correctAnswer: 'wich',
     explanation: {
       en: '"weichen" is a strong verb; rare literary Präteritum is "wich" (ei → i ablaut).',
@@ -803,7 +804,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 1,
     sentence: 'Was ___ du an meiner Stelle machen?',
-    hint: { en: '(würde, 2nd person singular)', es: '(würde, 2.ª persona singular)', fr: '(würde, 2e personne singulier)', de: '(würde, 2. Pers. Sg.)' },
+    hint: { en: '(würde)', es: '(würde)', fr: '(würde)', de: '(würde)' },
     correctAnswer: 'würdest',
     explanation: {
       en: '"würdest" is the 2nd person singular of "würde + Infinitiv" for expressing hypothetical actions.',
@@ -898,7 +899,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 2,
     sentence: 'Er ___ das Paket morgen abholen.',
-    hint: { en: '(würde, 3rd person singular)', es: '(würde, 3.ª persona singular)', fr: '(würde, 3e personne singulier)', de: '(würde, 3. Pers. Sg.)' },
+    hint: { en: '(würde)', es: '(würde)', fr: '(würde)', de: '(würde)' },
     correctAnswer: 'würde',
     explanation: {
       en: '"würde + Infinitiv" in 3rd person singular expresses a hypothetical future action.',
@@ -938,7 +939,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 3,
     sentence: 'Wenn sie krank ___, sollte sie zum Arzt gehen.',
-    hint: { en: '(sein, subjunctive II)', es: '(sein, subjuntivo II)', fr: '(sein, subjonctif II)', de: '(sein, Konjunktiv II)' },
+    hint: { en: '(sein)', es: '(sein)', fr: '(sein)', de: '(sein)' },
     correctAnswer: 'wäre',
     explanation: {
       en: '"wäre" is the Konjunktiv II of "sein" and is used directly without "würde" construction.',
@@ -955,7 +956,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 3,
     sentence: 'Ich ___ gern mehr Geld für Bücher.',
-    hint: { en: '(haben, subjunctive II)', es: '(haben, subjuntivo II)', fr: '(haben, subjonctif II)', de: '(haben, Konjunktiv II)' },
+    hint: { en: '(haben)', es: '(haben)', fr: '(haben)', de: '(haben)' },
     correctAnswer: 'hätte',
     explanation: {
       en: '"hätte" is the Konjunktiv II of "haben" expressing a wish.',
@@ -1050,7 +1051,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 4,
     sentence: 'Das ___ doch nicht nötig sein.',
-    hint: { en: '(sollen, subjunctive II)', es: '(sollen, subjuntivo II)', fr: '(sollen, subjonctif II)', de: '(sollen, Konjunktiv II)' },
+    hint: { en: '(sollen)', es: '(sollen)', fr: '(sollen)', de: '(sollen)' },
     correctAnswer: 'sollte',
     explanation: {
       en: '"sollte" is the Konjunktiv II of "sollen" used in a doubtful or rhetorical statement.',
@@ -1090,7 +1091,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 5,
     sentence: 'Er ___ lieber zu Fuß, wenn das Wetter besser wäre.',
-    hint: { en: '(gehen, subjunctive II)', es: '(gehen, subjuntivo II)', fr: '(gehen, subjonctif II)', de: '(gehen, Konjunktiv II)' },
+    hint: { en: '(gehen)', es: '(gehen)', fr: '(gehen)', de: '(gehen)' },
     correctAnswer: 'ginge',
     explanation: {
       en: '"ginge" is the strong-verb Konjunktiv II of "gehen" (Präteritum "ging" + Umlaut/e-ending).',
@@ -1107,7 +1108,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 5,
     sentence: 'Wenn du früher ___, würden wir noch einen Platz finden.',
-    hint: { en: '(kommen, subjunctive II)', es: '(kommen, subjuntivo II)', fr: '(kommen, subjonctif II)', de: '(kommen, Konjunktiv II)' },
+    hint: { en: '(kommen)', es: '(kommen)', fr: '(kommen)', de: '(kommen)' },
     correctAnswer: 'kämest',
     alternativeAnswers: ['käme', 'kommen würdest'],
     explanation: {
@@ -1203,7 +1204,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 6,
     sentence: 'Wenn es möglich ___, ___ er sofort kommen.',
-    hint: { en: '(sein / kommen, both subjunctive II)', es: '(sein / kommen, ambos subjuntivo II)', fr: '(sein / kommen, tous deux subjonctif II)', de: '(sein / kommen, beide Konjunktiv II)' },
+    hint: { en: '(sein / kommen)', es: '(sein / kommen)', fr: '(sein / kommen)', de: '(sein / kommen)' },
     correctAnswer: 'wäre … käme',
     alternativeAnswers: ['wäre … würde kommen'],
     explanation: {
@@ -1244,7 +1245,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 7,
     sentence: 'Sie sagte, er ___ krank.',
-    hint: { en: '(sein, subjunctive I)', es: '(sein, subjuntivo I)', fr: '(sein, subjonctif I)', de: '(sein, Konjunktiv I)' },
+    hint: { en: '(sein)', es: '(sein)', fr: '(sein)', de: '(sein)' },
     correctAnswer: 'sei',
     explanation: {
       en: '"sei" is the Konjunktiv I of "sein" used in indirect speech to signal reported content.',
@@ -1261,7 +1262,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 7,
     sentence: 'Der Zeuge berichtete, er ___ nichts gesehen.',
-    hint: { en: '(haben, subjunctive I, 3rd person singular)', es: '(haben, subjuntivo I, 3.ª persona singular)', fr: '(haben, subjonctif I, 3e personne singulier)', de: '(haben, Konjunktiv I, 3. Pers. Sg.)' },
+    hint: { en: '(haben)', es: '(haben)', fr: '(haben)', de: '(haben)' },
     correctAnswer: 'habe',
     explanation: {
       en: '"habe" is the Konjunktiv I of "haben" (3rd person singular) used in reported speech.',
@@ -1356,7 +1357,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 8,
     sentence: 'Der Bericht hielt fest, er ___ den Vertrag unterschrieben.',
-    hint: { en: '(haben, subjunctive I, 3rd person singular, perfect)', es: '(haben, subjuntivo I, 3.ª persona singular, perfecto)', fr: '(haben, subjonctif I, 3e personne singulier, parfait)', de: '(haben, Konjunktiv I, 3. Pers. Sg. Perfekt)' },
+    hint: { en: '(haben)', es: '(haben)', fr: '(haben)', de: '(haben)' },
     correctAnswer: 'habe',
     explanation: {
       en: 'Konjunktiv I Perfekt uses Konjunktiv I of "haben/sein" + Partizip II; here "habe unterschrieben".',
@@ -1396,7 +1397,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 9,
     sentence: 'Die Zeugin gab an, sie ___ die Person noch nie gesehen.',
-    hint: { en: '(haben, subjunctive I perfect, 3rd person singular)', es: '(haben, subjuntivo I perfecto, 3.ª persona singular)', fr: '(haben, subjonctif I parfait, 3e personne singulier)', de: '(haben, Konjunktiv I Perfekt, 3. Pers. Sg.)' },
+    hint: { en: '(haben)', es: '(haben)', fr: '(haben)', de: '(haben)' },
     correctAnswer: 'habe',
     explanation: {
       en: 'Konjunktiv I Perfekt (habe + Partizip II) signals past events in formal indirect speech.',
@@ -1413,7 +1414,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 9,
     sentence: 'Es heißt, er ___ schon vor Stunden gegangen.',
-    hint: { en: '(sein, subjunctive I perfect)', es: '(sein, subjuntivo I perfecto)', fr: '(sein, subjonctif I parfait)', de: '(sein, Konjunktiv I Perfekt)' },
+    hint: { en: '(sein)', es: '(sein)', fr: '(sein)', de: '(sein)' },
     correctAnswer: 'sei',
     explanation: {
       en: 'Verbs of motion/state use "sein" in the perfect; Konjunktiv I of "sein" is "sei" → "sei gegangen".',
@@ -1508,7 +1509,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 10,
     sentence: 'Wenn er wirklich so kühn ___, ___ er das riskiert.',
-    hint: { en: '(sein / haben, both subjunctive II past)', es: '(sein / haben, ambos subjuntivo II pasado)', fr: '(sein / haben, tous deux subjonctif II passé)', de: '(sein / haben, beide Konj II Vergangenheit)' },
+    hint: { en: '(sein / haben)', es: '(sein / haben)', fr: '(sein / haben)', de: '(sein / haben)' },
     correctAnswer: 'gewesen wäre … hätte',
     alternativeAnswers: ['wäre gewesen … hätte'],
     explanation: {
@@ -1568,7 +1569,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 1,
     sentence: 'Wenn es nicht regnete, ___ wir spazieren gehen.',
-    hint: { en: '(würde, 1st person plural)', es: '(würde, 1.ª persona plural)', fr: '(würde, 1re personne pluriel)', de: '(würde, 1. Pers. Pl.)' },
+    hint: { en: '(würde)', es: '(würde)', fr: '(würde)', de: '(würde)' },
     correctAnswer: 'würden',
     explanation: {
       en: '"würden + Infinitiv" is the 1st person plural in the "würde" conditional construction.',
@@ -1644,15 +1645,15 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     options: [
       'Wenn ich das wüsste, würde ich helfen.',
       'Wenn er käme, würden wir feiern.',
-      'Wenn sie schläft, bleibt er ruhig.',
+      'Wenn sie schlafen würde, bleibt er ruhig.',
       'Wenn du kämst, würde ich mich freuen.',
     ],
     correctIndex: 2,
     explanation: {
-      en: '"wenn sie schläft … bleibt" is a real conditional (Indikativ), not an unreal one — this is actually correct for a factual condition; the question tests whether learners recognise that mixing Indikativ is only valid for real conditions.',
-      es: '"wenn sie schläft … bleibt" es una condicional real (Indikativ), no irreal — el ítem verifica si los estudiantes reconocen que mezclar Indikativ solo es válido para condiciones reales.',
-      fr: '« wenn sie schläft … bleibt » est un conditionnel réel (Indikativ), pas irréel — l\'item vérifie si les apprenants reconnaissent que mélanger l\'Indikativ n\'est valide que pour les conditions réelles.',
-      de: '"wenn sie schläft … bleibt" ist ein realer Konditionalsatz (Indikativ), kein irrealer; das Item prüft, ob Lernende erkennen, dass der Indikativ nur bei Realbedingungen korrekt ist.',
+      en: '"Wenn sie schlafen würde, bleibt er ruhig" mixes Konjunktiv II ("würde") with Indikativ ("bleibt"). Both clauses must match: either real ("schläft … bleibt") or unreal ("schlafen würde … bliebe/würde bleiben").',
+      es: '"Wenn sie schlafen würde, bleibt er ruhig" mezcla Konjunktiv II ("würde") con Indikativ ("bleibt"). Ambas cláusulas deben coincidir: real o irreal.',
+      fr: '« Wenn sie schlafen würde, bleibt er ruhig » mélange le Konjunktiv II (« würde ») avec l\'Indikativ (« bleibt »). Les deux propositions doivent correspondre.',
+      de: '„Wenn sie schlafen würde, bleibt er ruhig" mischt Konjunktiv II („würde") mit Indikativ („bleibt"). Beide Teilsätze müssen übereinstimmen: real oder irreal.',
     },
     topicType: 'konjunktiv_triggers',
   },
@@ -1662,7 +1663,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     area: 'conditional_hypotheses',
     type: 'fill_blank',
     difficulty: 2,
-    sentence: 'Wenn ich dich wäre, ___ ich das nicht tun.',
+    sentence: 'Wenn ich an deiner Stelle wäre, ___ ich das nicht tun.',
     hint: { en: '(würde)', es: '(würde)', fr: '(würde)', de: '(würde)' },
     correctAnswer: 'würde',
     explanation: {
@@ -1703,7 +1704,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 3,
     sentence: 'Wenn ich Zeit ___, käme ich mit.',
-    hint: { en: '(haben, subjunctive II)', es: '(haben, subjuntivo II)', fr: '(haben, subjonctif II)', de: '(haben, Konjunktiv II)' },
+    hint: { en: '(haben)', es: '(haben)', fr: '(haben)', de: '(haben)' },
     correctAnswer: 'hätte',
     explanation: {
       en: '"hätte" (Konj II of "haben") in the wenn-clause pairs with "käme" (Konj II of "kommen") in the main clause.',
@@ -1720,7 +1721,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 3,
     sentence: 'Wenn er das ___, ___ er sehr sauer.',
-    hint: { en: '(wissen / sein, both subjunctive II)', es: '(wissen / sein, ambos subjuntivo II)', fr: '(wissen / sein, tous deux subjonctif II)', de: '(wissen / sein, beide Konjunktiv II)' },
+    hint: { en: '(wissen / sein)', es: '(wissen / sein)', fr: '(wissen / sein)', de: '(wissen / sein)' },
     correctAnswer: 'wüsste … wäre',
     explanation: {
       en: '"wüsste" (Konj II of "wissen") and "wäre" (Konj II of "sein") form a present-unreal conditional.',
@@ -1815,7 +1816,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 4,
     sentence: 'Wenn ich mehr Zeit ___, ___ ich mehr lesen.',
-    hint: { en: '(haben / können, both subjunctive II)', es: '(haben / können, ambos subjuntivo II)', fr: '(haben / können, tous deux subjonctif II)', de: '(haben / können, beide Konjunktiv II)' },
+    hint: { en: '(haben / können)', es: '(haben / können)', fr: '(haben / können)', de: '(haben / können)' },
     correctAnswer: 'hätte … könnte',
     explanation: {
       en: '"hätte" (Konj II of "haben") and "könnte" (Konj II of "können") both appear in synthetic-Konj-II conditionals.',
@@ -1855,7 +1856,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 5,
     sentence: 'Wenn ich das gewusst ___, ___ ich nicht gekommen.',
-    hint: { en: '(haben / sein, both subjunctive II pluperfect)', es: '(haben / sein, ambos subjuntivo II pluscuamperfecto)', fr: '(haben / sein, tous deux subjonctif II plus-que-parfait)', de: '(haben / sein, beide Konj II Plusquamperfekt)' },
+    hint: { en: '(haben / sein)', es: '(haben / sein)', fr: '(haben / sein)', de: '(haben / sein)' },
     correctAnswer: 'hätte … wäre',
     explanation: {
       en: '"hätte + gewusst" and "wäre + gekommen" are Konjunktiv II Plusquamperfekt forms for past-unreal conditionals.',
@@ -1872,7 +1873,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 5,
     sentence: '___ wir mehr geübt, ___ wir gewonnen.',
-    hint: { en: '(haben / haben, both subjunctive II pluperfect — no "wenn")', es: '(haben / haben, ambos subjuntivo II pluscuamperfecto — sin "wenn")', fr: '(haben / haben, tous deux subjonctif II plus-que-parfait — sans « wenn »)', de: '(haben / haben, beide Konj II Plusquamperfekt — kein "wenn")' },
+    hint: { en: '(haben / haben)', es: '(haben / haben)', fr: '(haben / haben)', de: '(haben / haben)' },
     correctAnswer: 'Hätten … hätten',
     explanation: {
       en: 'Verb-first conditional without "wenn": "Hätten wir mehr geübt, hätten wir gewonnen" — both clauses use Konj II Plusquamperfekt.',
@@ -1967,7 +1968,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 6,
     sentence: 'Wenn sie mehr Schlaf bekommen ___, wäre sie jetzt nicht so erschöpft.',
-    hint: { en: '(haben, subjunctive II pluperfect)', es: '(haben, subjuntivo II pluscuamperfecto)', fr: '(haben, subjonctif II plus-que-parfait)', de: '(haben, Konj II Plusquamperfekt)' },
+    hint: { en: '(haben)', es: '(haben)', fr: '(haben)', de: '(haben)' },
     correctAnswer: 'hätte',
     explanation: {
       en: '"hätte + bekommen" is the Konjunktiv II Plusquamperfekt of "bekommen" in a past-unreal conditional.',
@@ -2007,7 +2008,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 7,
     sentence: '___ ich Geld, würde ich ein Haus kaufen.',
-    hint: { en: '(haben, subjunctive II — no "wenn")', es: '(haben, subjuntivo II — sin "wenn")', fr: '(haben, subjonctif II — sans « wenn »)', de: '(haben, Konj II — kein "wenn")' },
+    hint: { en: '(haben)', es: '(haben)', fr: '(haben)', de: '(haben)' },
     correctAnswer: 'Hätte',
     explanation: {
       en: '"Hätte ich Geld" is verb-first inversion replacing "Wenn ich Geld hätte" — the conditional meaning is identical.',
@@ -2024,7 +2025,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 7,
     sentence: '___ er pünktlich gewesen, hätten wir den Zug noch erwischt.',
-    hint: { en: '(sein, subjunctive II pluperfect — no "wenn")', es: '(sein, subjuntivo II pluscuamperfecto — sin "wenn")', fr: '(sein, subjonctif II plus-que-parfait — sans « wenn »)', de: '(sein, Konj II Plusquamperfekt — kein "wenn")' },
+    hint: { en: '(sein)', es: '(sein)', fr: '(sein)', de: '(sein)' },
     correctAnswer: 'Wäre',
     explanation: {
       en: '"Wäre er pünktlich gewesen" is verb-first past-unreal inversion for "Wenn er pünktlich gewesen wäre".',
@@ -2119,7 +2120,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 8,
     sentence: '___ ich das vorher gewusst, hätte ich mich anders vorbereitet.',
-    hint: { en: '(haben, subjunctive II pluperfect — no "wenn")', es: '(haben, subjuntivo II pluscuamperfecto — sin "wenn")', fr: '(haben, subjonctif II plus-que-parfait — sans « wenn »)', de: '(haben, Konj II Plusquamperfekt — kein "wenn")' },
+    hint: { en: '(haben)', es: '(haben)', fr: '(haben)', de: '(haben)' },
     correctAnswer: 'Hätte',
     explanation: {
       en: '"Hätte ich das vorher gewusst" is verb-first past-unreal inversion; "hätte" replaces "wenn … hätte".',
@@ -2159,7 +2160,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 9,
     sentence: 'Wenn ich damals studiert ___, ___ ich jetzt Arzt.',
-    hint: { en: '(haben / sein, subjunctive II pluperfect / subjunctive II present)', es: '(haben / sein, subjuntivo II pluscuamperfecto / subjuntivo II presente)', fr: '(haben / sein, subjonctif II plus-que-parfait / subjonctif II présent)', de: '(haben / sein, Konj II Plusquamperfekt / Konj II Präsens)' },
+    hint: { en: '(haben / sein)', es: '(haben / sein)', fr: '(haben / sein)', de: '(haben / sein)' },
     correctAnswer: 'hätte … wäre',
     explanation: {
       en: 'Mixed-time conditional: "hätte studiert" (past unreal) in the wenn-clause, "wäre" (present unreal) in the main clause.',
@@ -2176,7 +2177,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 9,
     sentence: 'Wenn er damals mehr gespart ___, ___ er sich jetzt das Haus leisten.',
-    hint: { en: '(haben / können, subjunctive II pluperfect / subjunctive II present)', es: '(haben / können, subjuntivo II pluscuamperfecto / subjuntivo II presente)', fr: '(haben / können, subjonctif II plus-que-parfait / subjonctif II présent)', de: '(haben / können, Konj II Plusquamperfekt / Konj II Präsens)' },
+    hint: { en: '(haben / können)', es: '(haben / können)', fr: '(haben / können)', de: '(haben / können)' },
     correctAnswer: 'hätte … könnte',
     explanation: {
       en: 'Mixed-time conditional: "hätte gespart" (past) in wenn-clause; "könnte" (present Konj II) in main clause.',
@@ -2271,7 +2272,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 10,
     sentence: 'Stürbe er für sein Land, ___ man ihn als Helden verehren.',
-    hint: { en: '(würde — literary conditional apodosis)', es: '(würde — apódosis condicional literaria)', fr: '(würde — apodose conditionnelle littéraire)', de: '(würde — literarische Konditionalapoasis)' },
+    hint: { en: '(würde)', es: '(würde)', fr: '(würde)', de: '(würde)' },
     correctAnswer: 'würde',
     explanation: {
       en: '"Stürbe" (rare Konj II of "sterben") heads a literary verb-first conditional; "würde + Infinitiv" completes the apodosis.',
@@ -2314,7 +2315,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 1,
     sentence: 'Er sagt, er ___ (sein) müde.',
-    hint: { en: '(sein – subjunctive I)', es: '(sein – subjuntivo I)', fr: '(sein – subjonctif I)', de: '(sein – Konjunktiv I)' },
+    hint: { en: '(sein)', es: '(sein)', fr: '(sein)', de: '(sein)' },
     correctAnswer: 'sei',
     explanation: {
       en: 'Konjunktiv I of "sein" for "er" is "sei", used in indirect speech.',
@@ -2331,7 +2332,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 1,
     sentence: 'Sie sagt, sie ___ (haben) Hunger.',
-    hint: { en: '(haben – subjunctive I)', es: '(haben – subjuntivo I)', fr: '(haben – subjonctif I)', de: '(haben – Konjunktiv I)' },
+    hint: { en: '(haben)', es: '(haben)', fr: '(haben)', de: '(haben)' },
     correctAnswer: 'habe',
     explanation: {
       en: 'Konjunktiv I of "haben" for "sie" (she) is "habe".',
@@ -2382,7 +2383,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 2,
     sentence: 'Die Zeitung schreibt, der Minister ___ (zurücktreten) wollen.',
-    hint: { en: '(zurücktreten – subjunctive I)', es: '(zurücktreten – subjuntivo I)', fr: '(zurücktreten – subjonctif I)', de: '(zurücktreten – Konjunktiv I)' },
+    hint: { en: '(zurücktreten)', es: '(zurücktreten)', fr: '(zurücktreten)', de: '(zurücktreten)' },
     correctAnswer: 'wolle',
     explanation: {
       en: 'Konjunktiv I of "wollen" for "er/sie" is "wolle", standard in newspaper style.',
@@ -2467,7 +2468,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 3,
     sentence: 'Sie sagten, sie ___ keine Zeit. (Konj I = Indikativ → Konj II verwenden)',
-    hint: { en: '(haben – subjunctive II)', es: '(haben – subjuntivo II)', fr: '(haben – subjonctif II)', de: '(haben – Konjunktiv II)' },
+    hint: { en: '(haben)', es: '(haben)', fr: '(haben)', de: '(haben)' },
     correctAnswer: 'hätten',
     explanation: {
       en: 'When Konj I equals Indikativ (sie haben = sie haben), use Konj II "hätten" to signal indirect speech.',
@@ -2484,7 +2485,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 3,
     sentence: 'Die Schüler sagten, sie ___ (verstehen) das nicht. (Konj I = Indikativ → Konj II)',
-    hint: { en: '(verstehen – subjunctive II)', es: '(verstehen – subjuntivo II)', fr: '(verstehen – subjonctif II)', de: '(verstehen – Konjunktiv II)' },
+    hint: { en: '(verstehen)', es: '(verstehen)', fr: '(verstehen)', de: '(verstehen)' },
     correctAnswer: 'verstünden',
     explanation: {
       en: 'Konj I "verstehen" = Indikativ, so Konj II "verstünden" is used instead.',
@@ -2535,7 +2536,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 4,
     sentence: 'Er berichtete, die Leute ___ (sein) sehr freundlich gewesen.',
-    hint: { en: '(sein – subjunctive I perfect)', es: '(sein – subjuntivo I perfecto)', fr: '(sein – subjonctif I parfait)', de: '(sein – Konjunktiv I Perfekt)' },
+    hint: { en: '(sein)', es: '(sein)', fr: '(sein)', de: '(sein)' },
     correctAnswer: 'seien',
     explanation: {
       en: 'Konjunktiv I Perfekt for "sie": "seien … gewesen" reports a past state.',
@@ -2620,7 +2621,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 5,
     sentence: 'Er sagte, er ___ das Buch gelesen. (Konj I Perfekt)',
-    hint: { en: '(haben – subjunctive I perfect)', es: '(haben – subjuntivo I perfecto)', fr: '(haben – subjonctif I parfait)', de: '(haben – Konjunktiv I Perfekt)' },
+    hint: { en: '(haben)', es: '(haben)', fr: '(haben)', de: '(haben)' },
     correctAnswer: 'habe',
     explanation: {
       en: 'Konjunktiv I Perfekt: "habe … gelesen" reports a completed action in indirect speech.',
@@ -2637,7 +2638,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 5,
     sentence: 'Sie berichtete, sie ___ dort gewesen.',
-    hint: { en: '(sein – subjunctive I perfect)', es: '(sein – subjuntivo I perfecto)', fr: '(sein – subjonctif I parfait)', de: '(sein – Konjunktiv I Perfekt)' },
+    hint: { en: '(sein)', es: '(sein)', fr: '(sein)', de: '(sein)' },
     correctAnswer: 'sei',
     explanation: {
       en: '"sei … gewesen" is Konjunktiv I Perfekt of "sein", reporting a past visit.',
@@ -2688,7 +2689,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 6,
     sentence: 'Er sagte, er ___ (werden) das morgen erledigen.',
-    hint: { en: '(werden – subjunctive I future)', es: '(werden – subjuntivo I futuro)', fr: '(werden – subjonctif I futur)', de: '(werden – Konjunktiv I Futur)' },
+    hint: { en: '(werden)', es: '(werden)', fr: '(werden)', de: '(werden)' },
     correctAnswer: 'werde',
     explanation: {
       en: 'Konjunktiv I Futur: "er werde … erledigen" reports a future intention indirectly.',
@@ -2773,7 +2774,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 7,
     sentence: 'Er tut so, als ob er krank ___ (sein).',
-    hint: { en: '(sein – subjunctive II)', es: '(sein – subjuntivo II)', fr: '(sein – subjonctif II)', de: '(sein – Konjunktiv II)' },
+    hint: { en: '(sein)', es: '(sein)', fr: '(sein)', de: '(sein)' },
     correctAnswer: 'wäre',
     explanation: {
       en: '"als ob" + Konjunktiv II "wäre" expresses a counterfactual appearance.',
@@ -2790,7 +2791,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 7,
     sentence: 'Wenn ich doch nur mehr Zeit ___ (haben)!',
-    hint: { en: '(haben – subjunctive II, wish clause)', es: '(haben – subjuntivo II, oración desiderativa)', fr: '(haben – subjonctif II, phrase de souhait)', de: '(haben – Konjunktiv II, Wunschsatz)' },
+    hint: { en: '(haben)', es: '(haben)', fr: '(haben)', de: '(haben)' },
     correctAnswer: 'hätte',
     explanation: {
       en: '"Wenn … doch nur" + Konjunktiv II "hätte" forms an unfulfilled wish.',
@@ -2841,7 +2842,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 8,
     sentence: 'Er tut so, als ob er alles ___ (wissen). (irreale Gegenwart)',
-    hint: { en: '(wissen – subjunctive II)', es: '(wissen – subjuntivo II)', fr: '(wissen – subjonctif II)', de: '(wissen – Konjunktiv II)' },
+    hint: { en: '(wissen)', es: '(wissen)', fr: '(wissen)', de: '(wissen)' },
     correctAnswer: 'wüsste',
     explanation: {
       en: '"als ob" + Konjunktiv II "wüsste" (irregular) signals a present counterfactual.',
@@ -2927,7 +2928,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 9,
     sentence: 'Laut Pressemitteilung ___ (sein) das Projekt abgeschlossen.',
-    hint: { en: '(sein – subjunctive I, newspaper style)', es: '(sein – subjuntivo I, estilo periodístico)', fr: '(sein – subjonctif I, style journalistique)', de: '(sein – Konjunktiv I, Zeitungsstil)' },
+    hint: { en: '(sein)', es: '(sein)', fr: '(sein)', de: '(sein)' },
     correctAnswer: 'sei',
     explanation: {
       en: 'Newspaper style uses Konjunktiv I "sei" to report without confirming truth.',
@@ -2944,7 +2945,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 9,
     sentence: 'Der Sprecher teilte mit, die Verhandlungen ___ (verlaufen) erfolgreich.',
-    hint: { en: '(verlaufen – subjunctive I)', es: '(verlaufen – subjuntivo I)', fr: '(verlaufen – subjonctif I)', de: '(verlaufen – Konjunktiv I)' },
+    hint: { en: '(verlaufen)', es: '(verlaufen)', fr: '(verlaufen)', de: '(verlaufen)' },
     correctAnswer: 'seien',
     explanation: {
       en: '"verlaufen" uses "sein"; Konj I for "sie" = "seien" in formal reported speech.',
@@ -2995,7 +2996,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 10,
     sentence: 'Dem Bericht zufolge ___ (haben) die Aktien an Wert verloren.',
-    hint: { en: '(haben – subjunctive I)', es: '(haben – subjuntivo I)', fr: '(haben – subjonctif I)', de: '(haben – Konjunktiv I)' },
+    hint: { en: '(haben)', es: '(haben)', fr: '(haben)', de: '(haben)' },
     correctAnswer: 'hätten',
     explanation: {
       en: 'Konj I "haben" = Indikativ for "sie"; Konj II "hätten" substitutes in formal press reporting.',
@@ -3082,7 +3083,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 1,
     sentence: '___ Hund (m.) läuft schnell.',
-    hint: { en: '(definite article, nominative)', es: '(artículo determinado, nominativo)', fr: '(article défini, nominatif)', de: '(bestimmter Artikel, Nominativ)' },
+    hint: { en: '(definite article)', es: '(artículo determinado)', fr: '(article défini)', de: '(bestimmter Artikel)' },
     correctAnswer: 'Der',
     explanation: {
       en: '"Hund" is masculine: nominative definite article is "der".',
@@ -3099,7 +3100,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 1,
     sentence: 'Ich gebe ___ Mann (m.) das Buch. (Dativ)',
-    hint: { en: '(definite article, dative masculine)', es: '(artículo determinado, dativo masculino)', fr: '(article défini, datif masculin)', de: '(bestimmter Artikel, Dativ Maskulinum)' },
+    hint: { en: '(definite article)', es: '(artículo determinado)', fr: '(article défini)', de: '(bestimmter Artikel)' },
     correctAnswer: 'dem',
     explanation: {
       en: 'Dative of masculine definite article: "dem".',
@@ -3235,7 +3236,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 3,
     sentence: 'Er ___ jeden Morgen um 7 Uhr ___. (aufstehen)',
-    hint: { en: '(aufstehen – present tense, separable)', es: '(aufstehen – presente, separable)', fr: '(aufstehen – présent, séparable)', de: '(aufstehen – Präsens, trennbar)' },
+    hint: { en: '(aufstehen)', es: '(aufstehen)', fr: '(aufstehen)', de: '(aufstehen)' },
     correctAnswer: 'steht … auf',
     explanation: {
       en: 'Separable verbs split in main clauses: "steht" (conjugated) + "auf" (prefix at end).',
@@ -3252,7 +3253,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 3,
     sentence: 'Der Kurs ___ nächste Woche ___. (anfangen)',
-    hint: { en: '(anfangen – present tense, separable)', es: '(anfangen – presente, separable)', fr: '(anfangen – présent, séparable)', de: '(anfangen – Präsens, trennbar)' },
+    hint: { en: '(anfangen)', es: '(anfangen)', fr: '(anfangen)', de: '(anfangen)' },
     correctAnswer: 'fängt … an',
     explanation: {
       en: '"anfangen" splits: "fängt" (conjugated, with umlaut) + "an" (at end).',
@@ -3303,7 +3304,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 4,
     sentence: 'Sie ___ das Licht immer ___. (ausschalten)',
-    hint: { en: '(ausschalten – present tense, separable)', es: '(ausschalten – presente, separable)', fr: '(ausschalten – présent, séparable)', de: '(ausschalten – Präsens, trennbar)' },
+    hint: { en: '(ausschalten)', es: '(ausschalten)', fr: '(ausschalten)', de: '(ausschalten)' },
     correctAnswer: 'schaltet … aus',
     explanation: {
       en: '"ausschalten" splits: "schaltet" + "aus" at the end of the main clause.',
@@ -3388,7 +3389,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 5,
     sentence: 'Ich gehe in ___ Park (m.). (Bewegung → Akkusativ)',
-    hint: { en: '(definite article, accusative masculine)', es: '(artículo determinado, acusativo masculino)', fr: '(article défini, accusatif masculin)', de: '(bestimmter Artikel, Akkusativ Maskulinum)' },
+    hint: { en: '(definite article)', es: '(artículo determinado)', fr: '(article défini)', de: '(bestimmter Artikel)' },
     correctAnswer: 'den',
     explanation: {
       en: '"in" + movement uses accusative: "in den Park".',
@@ -3405,7 +3406,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 5,
     sentence: 'Ich bin ___ Park (m.). (Lage → Dativ)',
-    hint: { en: '(definite article, dative masculine)', es: '(artículo determinado, dativo masculino)', fr: '(article défini, datif masculin)', de: '(bestimmter Artikel, Dativ Maskulinum)' },
+    hint: { en: '(definite article)', es: '(artículo determinado)', fr: '(article défini)', de: '(bestimmter Artikel)' },
     correctAnswer: 'im',
     explanation: {
       en: '"in" + location uses dative: "im Park" (im = in dem).',
@@ -3456,7 +3457,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 6,
     sentence: 'Er stellt das Buch auf ___ Regal (n.). (Bewegung → Akkusativ)',
-    hint: { en: '(definite article, accusative neuter)', es: '(artículo determinado, acusativo neutro)', fr: '(article défini, accusatif neutre)', de: '(bestimmter Artikel, Akkusativ Neutrum)' },
+    hint: { en: '(definite article)', es: '(artículo determinado)', fr: '(article défini)', de: '(bestimmter Artikel)' },
     correctAnswer: 'das',
     explanation: {
       en: '"auf" + movement (Wechselpräposition) → accusative: "auf das Regal".',
@@ -3541,7 +3542,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 7,
     sentence: 'Der Mann, ___ ich kenne, ist Arzt. (Akkusativ Maskulinum)',
-    hint: { en: '(relative pronoun, accusative masculine)', es: '(pronombre relativo, acusativo masculino)', fr: '(pronom relatif, accusatif masculin)', de: '(Relativpronomen, Akkusativ Maskulinum)' },
+    hint: { en: '(relative pronoun)', es: '(pronombre relativo)', fr: '(pronom relatif)', de: '(Relativpronomen)' },
     correctAnswer: 'den',
     explanation: {
       en: 'Relative pronoun in accusative masculine: "den" (ich kenne wen? → den Mann).',
@@ -3558,7 +3559,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 7,
     sentence: 'Die Frau, ___ ich helfe, ist meine Nachbarin. (Dativ Femininum)',
-    hint: { en: '(relative pronoun, dative feminine)', es: '(pronombre relativo, dativo femenino)', fr: '(pronom relatif, datif féminin)', de: '(Relativpronomen, Dativ Femininum)' },
+    hint: { en: '(relative pronoun)', es: '(pronombre relativo)', fr: '(pronom relatif)', de: '(Relativpronomen)' },
     correctAnswer: 'der',
     explanation: {
       en: 'Relative pronoun in dative feminine: "der" (ich helfe wem? → der Frau).',
@@ -3609,7 +3610,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 8,
     sentence: 'Das ist der Mann, ___ Tochter Ärztin ist. (Genitiv)',
-    hint: { en: '(relative pronoun, genitive masculine)', es: '(pronombre relativo, genitivo masculino)', fr: '(pronom relatif, génitif masculin)', de: '(Relativpronomen, Genitiv Maskulinum)' },
+    hint: { en: '(relative pronoun)', es: '(pronombre relativo)', fr: '(pronom relatif)', de: '(Relativpronomen)' },
     correctAnswer: 'dessen',
     explanation: {
       en: 'Genitive masculine relative pronoun: "dessen" (= whose).',
@@ -3694,7 +3695,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 9,
     sentence: 'Er sagte, dass er, obwohl er müde war, weiterarbeiten ___.',
-    hint: { en: '(müssen – infinitive, verbal bracket in subordinate clause)', es: '(müssen – infinitivo, marco verbal en la subordinada)', fr: '(müssen – infinitif, cadre verbal en proposition subordonnée)', de: '(müssen – Infinitiv, Verbalklammer im Nebensatz)' },
+    hint: { en: '(müssen)', es: '(müssen)', fr: '(müssen)', de: '(müssen)' },
     correctAnswer: 'musste',
     explanation: {
       en: 'In a dass-clause with a modal, the modal goes last: "weiterarbeiten musste".',
@@ -3719,7 +3720,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
       fr: 'L\'article défini masculin au génitif est « des alten Mannes ».',
       de: 'Bestimmter Artikel im Genitiv Maskulinum: „des alten Mannes".',
     },
-    topicType: 'konjunktionen',
+    topicType: 'artikel_de',
   },
 
   {
@@ -3736,7 +3737,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
       fr: 'Partizipialattribut : participe passé + terminaison adjectivale entre article et nom : « die gestern gelesene Zeitung ».',
       de: 'Partizipialattribut: Partizip II + Adjektivendung zwischen Artikel und Nomen: „die gestern gelesene Zeitung".',
     },
-    topicType: 'konjunktionen',
+    topicType: 'adjektivdeklination',
   },
 
   {
@@ -3753,7 +3754,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
       fr: 'Participe présent comme adjectif attributif au nominatif masc. : « der bellende Hund » (terminaison faible -e).',
       de: 'Partizip I als attributives Adjektiv im Nom. Mask.: „der bellende Hund" (schwache Endung -e).',
     },
-    topicType: 'konjunktionen',
+    topicType: 'adjektivdeklination',
   },
 
   {
@@ -3770,7 +3771,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
       fr: '« wegen » régit le génitif ; l\'article défini neutre au génitif = « des » : « wegen des schlechten Wetters ».',
       de: '„wegen" + Genitiv; bestimmter Artikel Neutrum im Genitiv = „des": „wegen des schlechten Wetters".',
     },
-    topicType: 'konjunktionen',
+    topicType: 'artikel_de',
   },
 
   {
@@ -3804,15 +3805,15 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     options: [
       'Das ist die gestern gekaufte Zeitung.',
       'Der bellende Hund gehört meinem Nachbarn.',
-      'Wegen des schlechten Wetters blieben wir zuhause.',
+      'Wegen dem schlechten Wetter blieben wir zuhause.',
       'Das Haus des alten Mannes ist sehr groß.',
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     explanation: {
-      en: 'This sentence is actually correct – "die gestern gekaufte Zeitung" is a valid Partizipialattribut; the trick option here is index 0 which requires all others to be truly wrong. Let\'s correct: option B has an error – "bellende" should be "bellenden" after "Der" in a relative clause context. Actually "Der bellende Hund" (nominative) is correct with "-e". All sentences are correct; rephrase option to make one clearly wrong.',
-      es: 'Todos los demás son correctos; "Das ist die gestern gekaufte Zeitung" es correcto.',
-      fr: 'Toutes les autres phrases sont correctes ; « Das ist die gestern gekaufte Zeitung » est correct.',
-      de: 'Alle anderen Sätze sind korrekt; „Das ist die gestern gekaufte Zeitung" ist grammatikalisch richtig.',
+      en: '"Wegen" requires the genitive: "wegen des schlechten Wetters" (not "wegen dem schlechten Wetter"). The dative form is colloquial but grammatically incorrect in standard German.',
+      es: '"Wegen" requiere genitivo: "wegen des schlechten Wetters" (no "wegen dem schlechten Wetter"). La forma con dativo es coloquial pero gramaticalmente incorrecta en alemán estándar.',
+      fr: '« Wegen » exige le génitif : « wegen des schlechten Wetters » (pas « wegen dem schlechten Wetter »). La forme au datif est familière mais incorrecte en allemand standard.',
+      de: '„Wegen" verlangt den Genitiv: „wegen des schlechten Wetters" (nicht „wegen dem schlechten Wetter"). Die Dativform ist umgangssprachlich, aber standardsprachlich falsch.',
     },
     topicType: 'konjunktionen',
   },
@@ -3927,7 +3928,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 3,
     sentence: 'Wir ___ gestern ins Kino gegangen.',
-    hint: { en: '(sein – present perfect)', es: '(sein – pretérito perfecto)', fr: '(sein – passé composé)', de: '(sein – Perfekt)' },
+    hint: { en: '(sein)', es: '(sein)', fr: '(sein)', de: '(sein)' },
     correctAnswer: 'sind',
     explanation: {
       en: '"gehen" uses "sein" as Perfekt auxiliary; wir → sind gegangen.',
@@ -3961,7 +3962,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 4,
     sentence: 'Das Kind hat laut ___ (schreien).',
-    hint: { en: '(past participle of schreien)', es: '(participio pasado de schreien)', fr: '(participe passé de schreien)', de: '(Partizip II von schreien)' },
+    hint: { en: '(schreien)', es: '(schreien)', fr: '(schreien)', de: '(schreien)' },
     correctAnswer: 'geschrien',
     explanation: {
       en: '"schreien" is a strong verb; its Partizip II is "geschrien" (ei → ie).',
@@ -4000,7 +4001,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 5,
     sentence: 'Wir ___ (stehen) lange vor dem Museum.',
-    hint: { en: '(stehen, simple past)', es: '(stehen, pretérito)', fr: '(stehen, prétérit)', de: '(stehen, Präteritum)' },
+    hint: { en: '(stehen)', es: '(stehen)', fr: '(stehen)', de: '(stehen)' },
     correctAnswer: 'standen',
     explanation: {
       en: '"stehen" is a strong verb; Präteritum plural is "standen" (a → a, weak-like form).',
@@ -4056,7 +4057,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 6,
     sentence: 'Er ___ (bitten) mich um Hilfe.',
-    hint: { en: '(bitten, simple past)', es: '(bitten, pretérito)', fr: '(bitten, prétérit)', de: '(bitten, Präteritum)' },
+    hint: { en: '(bitten)', es: '(bitten)', fr: '(bitten)', de: '(bitten)' },
     correctAnswer: 'bat',
     explanation: {
       en: '"bitten" is a strong verb; Präteritum is "bat" (i → a ablaut).',
@@ -4112,7 +4113,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 8,
     sentence: 'Das Gebäude ___ im 19. Jahrhundert errichtet worden.',
-    hint: { en: '(sein – passive pluperfect)', es: '(sein – pluscuamperfecto pasivo)', fr: '(sein – plus-que-parfait passif)', de: '(sein – Passiv Plusquamperfekt)' },
+    hint: { en: '(sein)', es: '(sein)', fr: '(sein)', de: '(sein)' },
     correctAnswer: 'war',
     explanation: {
       en: 'Passiv Plusquamperfekt = war + Partizip II + worden.',
@@ -4151,7 +4152,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 9,
     sentence: 'Die Flamme ___ (verlöschen) in der Nacht.',
-    hint: { en: '(verlöschen, literary simple past)', es: '(verlöschen, pretérito literario)', fr: '(verlöschen, prétérit littéraire)', de: '(verlöschen, Präteritum literarisch)' },
+    hint: { en: '(verlöschen)', es: '(verlöschen)', fr: '(verlöschen)', de: '(verlöschen)' },
     correctAnswer: 'verlosch',
     explanation: {
       en: '"verlöschen" is a strong verb; literary Präteritum is "verlosch" (ie → o ablaut).',
@@ -4192,16 +4193,16 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     sentence: 'Welcher Satz enthält einen Fehler?',
     options: [
       'Nachdem die Burg gefallen war, zogen die Soldaten ab.',
-      'Kaum hatte er gesprochen, als die Tür aufging.',
-      'Als das Schiff sank, retteten sich viele.',
-      'Er schwieg, obwohl man ihn fragte.',
+      'Kaum hatte er gesprochen, da ging die Tür auf.',
+      'Als das Schiff gesunken war, retteten sich viele an Land.',
+      'Er schwieg, obwohl man ihn gefragt hatte.',
     ],
-    correctIndex: 1,
+    correctIndex: 2,
     explanation: {
-      en: '"kaum … als" requires inversion: "Kaum hatte er gesprochen, als …" is actually correct. The standard form is "Kaum hatte er gesprochen, da/als …" — this item tests careful reading of all forms.',
-      es: '"kaum … als" requiere inversión; la forma estándar es correcta aquí. El ítem evalúa la lectura cuidadosa.',
-      fr: '« kaum … als » exige l\'inversion ; la forme standard est correcte ici. L\'item évalue une lecture attentive.',
-      de: '"Kaum hatte er gesprochen, als …" ist korrekt; der Satz enthält keinen Fehler. Alle Sätze sind grammatikalisch richtig.',
+      en: '"Als das Schiff gesunken war" (Plusquamperfekt) followed by Präteritum is wrong here — the sinking and rescuing happened simultaneously. Correct: "Als das Schiff sank, retteten sich viele."',
+      es: '"Als das Schiff gesunken war" (pluscuamperfecto) seguido de Präteritum es incorrecto — el naufragio y el rescate ocurrieron simultáneamente. Correcto: "Als das Schiff sank, retteten sich viele."',
+      fr: '« Als das Schiff gesunken war » (plus-que-parfait) suivi du Präteritum est incorrect — le naufrage et le sauvetage étaient simultanés. Correct : « Als das Schiff sank, retteten sich viele. »',
+      de: '„Als das Schiff gesunken war" (Plusquamperfekt) mit Präteritum ist falsch — Untergang und Rettung geschahen gleichzeitig. Richtig: „Als das Schiff sank, retteten sich viele."',
     },
     topicType: 'conjugation',
   },
@@ -4292,7 +4293,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 3,
     sentence: 'Wenn er hier ___ (sein), könnten wir anfangen.',
-    hint: { en: '(sein – subjunctive II)', es: '(sein – subjuntivo II)', fr: '(sein – subjonctif II)', de: '(sein – Konjunktiv II)' },
+    hint: { en: '(sein)', es: '(sein)', fr: '(sein)', de: '(sein)' },
     correctAnswer: 'wäre',
     explanation: {
       en: 'Konjunktiv II of "sein" is "wäre"; used in the if-clause of an unreal conditional.',
@@ -4348,7 +4349,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 5,
     sentence: 'Sie ___ (kommen) früher, wenn sie gewusst hätte.',
-    hint: { en: '(subjunctive II perfect of kommen)', es: '(subjuntivo II perfecto de kommen)', fr: '(subjonctif II parfait de kommen)', de: '(Konjunktiv II Perfekt von kommen)' },
+    hint: { en: '(kommen)', es: '(kommen)', fr: '(kommen)', de: '(kommen)' },
     correctAnswer: 'wäre … gekommen',
     alternativeAnswers: ['wäre gekommen'],
     explanation: {
@@ -4405,7 +4406,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 6,
     sentence: 'Er ___ (gehen) lieber zu Fuß, wenn es nicht so weit wäre.',
-    hint: { en: '(würde, 3rd person singular)', es: '(würde, 3.ª persona singular)', fr: '(würde, 3e personne singulier)', de: '(würde, 3. Pers. Sg.)' },
+    hint: { en: '(würde)', es: '(würde)', fr: '(würde)', de: '(würde)' },
     correctAnswer: 'würde',
     explanation: {
       en: '"würde + Infinitiv" in the main clause of an unreal conditional; 3sg = würde.',
@@ -4461,7 +4462,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 8,
     sentence: 'Sie wünschte, sie ___ (können) fliegen.',
-    hint: { en: '(können – subjunctive II)', es: '(können – subjuntivo II)', fr: '(können – subjonctif II)', de: '(können – Konjunktiv II)' },
+    hint: { en: '(können)', es: '(können)', fr: '(können)', de: '(können)' },
     correctAnswer: 'könnte',
     explanation: {
       en: '"wünschen + dass/Konjunktiv II": könnte is the Konjunktiv II of können.',
@@ -4517,7 +4518,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 9,
     sentence: 'Wenn er nur ___ (schweigen) — das wäre besser gewesen.',
-    hint: { en: '(schweigen – subjunctive II perfect)', es: '(schweigen – subjuntivo II perfecto)', fr: '(schweigen – subjonctif II parfait)', de: '(schweigen – Konjunktiv II Perfekt)' },
+    hint: { en: '(schweigen)', es: '(schweigen)', fr: '(schweigen)', de: '(schweigen)' },
     correctAnswer: 'geschwiegen hätte',
     explanation: {
       en: 'Konjunktiv II Perfekt of "schweigen" = hätte + geschwiegen (strong verb, ie→ie).',
@@ -4578,7 +4579,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 10,
     sentence: 'Der Dichter schrieb, als ___ (sein) er allein auf der Welt.',
-    hint: { en: '(sein – subjunctive II, als-comparison)', es: '(sein – subjuntivo II, comparación con als)', fr: '(sein – subjonctif II, comparaison avec als)', de: '(sein – Konjunktiv II, als-Vergleich)' },
+    hint: { en: '(sein)', es: '(sein)', fr: '(sein)', de: '(sein)' },
     correctAnswer: 'wäre',
     explanation: {
       en: '"als" + Konjunktiv II (comparatio irrealis): als wäre er allein = as if he were alone.',
@@ -4614,7 +4615,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 1,
     sentence: 'Wenn es regnet, ___ ich zu Hause.',
-    hint: { en: '(bleiben – present tense)', es: '(bleiben – presente)', fr: '(bleiben – présent)', de: '(bleiben – Präsens)' },
+    hint: { en: '(bleiben)', es: '(bleiben)', fr: '(bleiben)', de: '(bleiben)' },
     correctAnswer: 'bleibe',
     explanation: {
       en: 'A real/open conditional (Typ I) uses Präsens in both clauses.',
@@ -4692,7 +4693,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 4,
     sentence: 'Wenn sie mehr schliefe, ___ sie weniger müde.',
-    hint: { en: '(sein – subjunctive II)', es: '(sein – subjuntivo II)', fr: '(sein – subjonctif II)', de: '(sein – Konjunktiv II)' },
+    hint: { en: '(sein)', es: '(sein)', fr: '(sein)', de: '(sein)' },
     correctAnswer: 'wäre',
     explanation: {
       en: 'Main clause of an unreal conditional: "sein" → Konjunktiv II "wäre".',
@@ -4726,7 +4727,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 5,
     sentence: 'Wenn er früher aufgestanden ___, hätte er den Bus noch erwischt.',
-    hint: { en: '(sein – subjunctive II perfect)', es: '(sein – subjuntivo II perfecto)', fr: '(sein – subjonctif II parfait)', de: '(sein – Konjunktiv II Perfekt)' },
+    hint: { en: '(sein)', es: '(sein)', fr: '(sein)', de: '(sein)' },
     correctAnswer: 'wäre',
     explanation: {
       en: 'Past unreal conditional: wenn-clause uses Konjunktiv II Perfekt; "aufstehen" with "sein" → wäre … aufgestanden.',
@@ -4804,7 +4805,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 7,
     sentence: 'Ohne deine Hilfe ___ ich es nie geschafft.',
-    hint: { en: '(haben – subjunctive II perfect)', es: '(haben – subjuntivo II perfecto)', fr: '(haben – subjonctif II parfait)', de: '(haben – Konjunktiv II Perfekt)' },
+    hint: { en: '(haben)', es: '(haben)', fr: '(haben)', de: '(haben)' },
     correctAnswer: 'hätte',
     explanation: {
       en: '"ohne + Konjunktiv II" expresses a counterfactual; hätte + geschafft = Konjunktiv II Perfekt.',
@@ -4882,7 +4883,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 9,
     sentence: 'Gesetzt den Fall, dass er ___ (kommen) — was dann?',
-    hint: { en: '(subjunctive II of kommen)', es: '(subjuntivo II de kommen)', fr: '(subjonctif II de kommen)', de: '(Konjunktiv II von kommen)' },
+    hint: { en: '(kommen)', es: '(kommen)', fr: '(kommen)', de: '(kommen)' },
     correctAnswer: 'käme',
     explanation: {
       en: '"gesetzt den Fall, dass" triggers Konjunktiv II; "kommen" → "käme" (synthetic Konjunktiv II).',
@@ -4960,7 +4961,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 9,
     sentence: 'Er benimmt sich so, als ___ (wissen) er alles besser.',
-    hint: { en: '(wissen – subjunctive II)', es: '(wissen – subjuntivo II)', fr: '(wissen – subjonctif II)', de: '(wissen – Konjunktiv II)' },
+    hint: { en: '(wissen)', es: '(wissen)', fr: '(wissen)', de: '(wissen)' },
     correctAnswer: 'wüsste',
     explanation: {
       en: '"als ob / als" + Konjunktiv II: "wissen" → "wüsste" (synthetic Konjunktiv II).',
@@ -4995,14 +4996,14 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     area: 'mood_distinction',
     type: 'fill_blank',
     difficulty: 1,
-    sentence: 'Er sagt, er ___ (kommen) morgen.',
-    hint: { en: '(kommen – subjunctive I, 3rd person singular)', es: '(kommen – subjuntivo I, 3.ª persona singular)', fr: '(kommen – subjonctif I, 3e personne singulier)', de: '(kommen – Konjunktiv I, 3. Pers. Sg.)' },
-    correctAnswer: 'komme',
+    sentence: 'Er sagt, er ___ (gehen) morgen zum Arzt.',
+    hint: { en: '(gehen)', es: '(gehen)', fr: '(gehen)', de: '(gehen)' },
+    correctAnswer: 'gehe',
     explanation: {
-      en: 'Konjunktiv I of "kommen" for er/sie/es is "komme"; used in indirect speech.',
-      es: 'El Konjunktiv I de "kommen" para er/sie/es es "komme"; se usa en el discurso indirecto.',
-      fr: 'Le Konjunktiv I de « kommen » pour er/sie/es est « komme » ; utilisé au discours indirect.',
-      de: 'Konjunktiv I von "kommen" bei er/sie/es = "komme"; steht in der indirekten Rede.',
+      en: 'Konjunktiv I of "gehen" for er/sie/es is "gehe"; used in indirect speech.',
+      es: 'El Konjunktiv I de "gehen" para er/sie/es es "gehe"; se usa en el discurso indirecto.',
+      fr: 'Le Konjunktiv I de « gehen » pour er/sie/es est « gehe » ; utilisé au discours indirect.',
+      de: 'Konjunktiv I von "gehen" bei er/sie/es = "gehe"; steht in der indirekten Rede.',
     },
     topicType: 'indirekte_rede',
   },
@@ -5074,7 +5075,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 3,
     sentence: 'Sie berichtet, die Mannschaft ___ (gewinnen) das Spiel.',
-    hint: { en: '(subjunctive I, 3rd person singular)', es: '(subjuntivo I, 3.ª persona singular)', fr: '(subjonctif I, 3e personne singulier)', de: '(Konjunktiv I, 3. Pers. Sg.)' },
+    hint: { en: '(gewinnen)', es: '(gewinnen)', fr: '(gewinnen)', de: '(gewinnen)' },
     correctAnswer: 'gewinne',
     explanation: {
       en: 'Konjunktiv I of "gewinnen" for sie (3sg): "gewinne"; indirect speech in present.',
@@ -5107,14 +5108,14 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     area: 'mood_distinction',
     type: 'fill_blank',
     difficulty: 4,
-    sentence: 'Die Zeitung schreibt, der Minister ___ (zurücktreten) wollen.',
-    hint: { en: '(wollen – subjunctive I, 3rd person singular)', es: '(wollen – subjuntivo I, 3.ª persona singular)', fr: '(wollen – subjonctif I, 3e personne singulier)', de: '(wollen – Konjunktiv I, 3. Pers. Sg.)' },
-    correctAnswer: 'wolle',
+    sentence: 'Der Bericht behauptet, die Firma ___ (planen) einen Umzug.',
+    hint: { en: '(planen)', es: '(planen)', fr: '(planen)', de: '(planen)' },
+    correctAnswer: 'plane',
     explanation: {
-      en: 'Konjunktiv I of "wollen" for er: "wolle"; newspaper indirect speech.',
-      es: 'Konjunktiv I de "wollen" para er: "wolle"; discurso indirecto periodístico.',
-      fr: 'Konjunktiv I de « wollen » pour er : « wolle » ; discours indirect journalistique.',
-      de: 'Konjunktiv I von "wollen" bei er: "wolle"; Zeitungs-Konjunktiv I in der indirekten Rede.',
+      en: 'Konjunktiv I of "planen" for sie (the company): "plane"; standard in newspaper indirect speech.',
+      es: 'Konjunktiv I de "planen" para sie (la empresa): "plane"; habitual en el estilo periodístico.',
+      fr: 'Konjunktiv I de « planen » pour sie (l\'entreprise) : « plane » ; courant dans le style journalistique.',
+      de: 'Konjunktiv I von „planen" bei sie (die Firma): „plane"; üblich im Zeitungsstil.',
     },
     topicType: 'indirekte_rede',
   },
@@ -5186,7 +5187,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 6,
     sentence: 'Der Anwalt erklärte, sein Mandant ___ (sein) zur Tatzeit nicht vor Ort gewesen.',
-    hint: { en: '(sein – subjunctive I perfect)', es: '(sein – subjuntivo I perfecto)', fr: '(sein – subjonctif I parfait)', de: '(sein – Konjunktiv I Perfekt)' },
+    hint: { en: '(sein)', es: '(sein)', fr: '(sein)', de: '(sein)' },
     correctAnswer: 'sei',
     explanation: {
       en: 'Indirect speech Plusquamperfekt: sei + nicht … gewesen (Konjunktiv I Perfekt of sein).',
@@ -5264,7 +5265,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 8,
     sentence: 'Der Nachrichtensprecher meldete, die Regierung ___ (beschließen) neue Gesetze.',
-    hint: { en: '(beschließen – subjunctive I perfect, 3rd person singular)', es: '(beschließen – subjuntivo I perfecto, 3.ª persona singular)', fr: '(beschließen – subjonctif I parfait, 3e personne singulier)', de: '(beschließen – Konjunktiv I Perfekt, 3. Pers. Sg.)' },
+    hint: { en: '(beschließen)', es: '(beschließen)', fr: '(beschließen)', de: '(beschließen)' },
     correctAnswer: 'habe beschlossen',
     explanation: {
       en: 'Indirect speech Perfekt: Konjunktiv I of haben (er) = "habe" + Partizip II "beschlossen".',
@@ -5388,7 +5389,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 1,
     sentence: 'Ich kaufe ___ Buch (n.) für meine Schwester.',
-    hint: { en: '(definite article, accusative, neuter)', es: '(artículo determinado, acusativo, neutro)', fr: '(article défini, accusatif, neutre)', de: '(bestimmter Artikel, Akkusativ, Neutrum)' },
+    hint: { en: '(definite article)', es: '(artículo determinado)', fr: '(article défini)', de: '(bestimmter Artikel)' },
     correctAnswer: 'das',
     explanation: {
       en: 'Neuter nouns take "das" in nominative and accusative (no change for neuter).',
@@ -5444,7 +5445,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 2,
     sentence: 'Das ist ___ Auto meines Vaters.',
-    hint: { en: '(definite article, nominative, neuter)', es: '(artículo determinado, nominativo, neutro)', fr: '(article défini, nominatif, neutre)', de: '(bestimmter Artikel, Nominativ, Neutrum)' },
+    hint: { en: '(definite article)', es: '(artículo determinado)', fr: '(article défini)', de: '(bestimmter Artikel)' },
     correctAnswer: 'das',
     explanation: {
       en: 'Neuter nouns take "das" in nominative: das Auto.',
@@ -5500,7 +5501,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 4,
     sentence: 'Das ist der Mann, ___ ich gestern getroffen habe.',
-    hint: { en: '(relative pronoun, masculine, accusative)', es: '(pronombre relativo, masculino, acusativo)', fr: '(pronom relatif, masculin, accusatif)', de: '(Relativpronomen, Maskulinum, Akkusativ)' },
+    hint: { en: '(relative pronoun)', es: '(pronombre relativo)', fr: '(pronom relatif)', de: '(Relativpronomen)' },
     correctAnswer: 'den',
     explanation: {
       en: 'Masculine relative pronoun in accusative = "den" (the man whom I met).',
@@ -5539,7 +5540,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 5,
     sentence: 'Das Paket ___ (liefern) jeden Morgen.',
-    hint: { en: '(passive present tense, 3rd person singular)', es: '(pasivo presente, 3.ª persona singular)', fr: '(passif présent, 3e personne singulier)', de: '(Passiv Präsens, 3. Pers. Sg.)' },
+    hint: { en: '(liefern)', es: '(liefern)', fr: '(liefern)', de: '(liefern)' },
     correctAnswer: 'wird geliefert',
     explanation: {
       en: 'Vorgangspassiv Präsens = wird + Partizip II: das Paket wird geliefert.',
@@ -5595,7 +5596,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 6,
     sentence: 'Das Haus ___ (bauen – Passiv Präteritum) im Jahr 1890.',
-    hint: { en: '(passive simple past, 3rd person singular)', es: '(pasivo pretérito, 3.ª persona singular)', fr: '(passif prétérit, 3e personne singulier)', de: '(Passiv Präteritum, 3. Pers. Sg.)' },
+    hint: { en: '(bauen)', es: '(bauen)', fr: '(bauen)', de: '(bauen)' },
     correctAnswer: 'wurde gebaut',
     explanation: {
       en: 'Vorgangspassiv Präteritum = wurde + Partizip II: das Haus wurde gebaut.',
@@ -5673,7 +5674,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 8,
     sentence: 'Wegen ___ Streiks (m.) fuhr kein Bus.',
-    hint: { en: '(genitive, masculine)', es: '(genitivo, masculino)', fr: '(génitif, masculin)', de: '(Genitiv, Maskulinum)' },
+    hint: { en: '(genitive)', es: '(genitivo)', fr: '(génitif)', de: '(Genitiv)' },
     correctAnswer: 'des',
     explanation: {
       en: '"wegen" + Genitiv; "der Streik" (masculine) → des Streiks.',
@@ -5751,7 +5752,7 @@ export const germanDiagnosticItems: DiagnosticItem[] = [
     type: 'fill_blank',
     difficulty: 10,
     sentence: 'Der Grund, weshalb er ___ (ablehnen – Passiv Konjunktiv I), blieb unklar.',
-    hint: { en: '(abgelehnt worden sei – passive perfect subjunctive I)', es: '(abgelehnt worden sei – perfecto pasivo subjuntivo I)', fr: '(abgelehnt worden sei – parfait passif subjonctif I)', de: '(abgelehnt worden sei – Passiv Perfekt Konjunktiv I)' },
+    hint: { en: '(abgelehnt worden sei)', es: '(abgelehnt worden sei)', fr: '(abgelehnt worden sei)', de: '(abgelehnt worden sei)' },
     correctAnswer: 'abgelehnt worden sei',
     explanation: {
       en: 'Passiv Perfekt in indirect speech/Konjunktiv I: sei + Partizip II + worden.',

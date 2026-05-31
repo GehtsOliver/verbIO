@@ -12,6 +12,7 @@ i18n.use(initReactI18next).init({
     fr: { translation: fr },
     de: { translation: de },
   },
+  compatibilityJSON: 'v3',
   lng: 'en',
   fallbackLng: 'en',
   interpolation: {

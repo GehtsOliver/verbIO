@@ -1,6 +1,5 @@
-import React, { useState, useCallback, useEffect } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, BackHandler } from 'react-native';
-import Animated, { useSharedValue, useAnimatedStyle, withTiming } from 'react-native-reanimated';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
+import { View, Text, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, BackHandler, KeyboardAvoidingView, Platform, Animated } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../src/theme';
@@ -57,6 +56,7 @@ export default function LessonExerciseScreen() {
   const uiLanguage = useSettingsStore((s) => s.uiLanguage);
   const exerciseCount = useSettingsStore((s) => s.exerciseCount);
   const accentMode = useSettingsStore((s) => s.accentMode);
+  const pronounFilter = useSettingsStore((s) => s.pronounFilter)[practiceLanguage];
 
   const {
     exercises,
@@ -74,6 +74,7 @@ export default function LessonExerciseScreen() {
   const hasViewedExplanation = useLessonProgressStore((s) => s.hasViewedExplanation);
   const markExplanationViewed = useLessonProgressStore((s) => s.markExplanationViewed);
   const recordSM2Answer = useSM2Store((s) => s.recordAnswer);
+  const recordTopicAnswer = useSM2Store((s) => s.recordTopicAnswer);
   const getRepeatVerbs = useSM2Store((s) => s.getRepeatVerbs);
   const logError = useErrorLogStore((s) => s.logError);
 
@@ -101,15 +102,19 @@ export default function LessonExerciseScreen() {
     return () => handler.remove();
   }, [isSessionActive, isComplete]);
 
-  const progressWidth = useSharedValue(0);
+  const progressWidth = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     if (exercises.length > 0) {
-      progressWidth.value = withTiming((currentIndex / exercises.length) * 100, { duration: 400 });
+      Animated.timing(progressWidth, {
+        toValue: (currentIndex / exercises.length) * 100,
+        duration: 400,
+        useNativeDriver: false,
+      }).start();
     }
   }, [currentIndex, exercises.length]);
-  const progressAnimatedStyle = useAnimatedStyle(() => ({
-    width: `${progressWidth.value}%` as any,
-  }));
+  const progressAnimatedStyle = {
+    width: progressWidth.interpolate({ inputRange: [0, 100], outputRange: ['0%', '100%'] }),
+  };
 
   useEffect(() => {
     if (!lessonId || initialized) return;
@@ -147,9 +152,9 @@ export default function LessonExerciseScreen() {
     const tenses = lessonDef.tenses ?? [];
     const repeatVerbs = tenses.flatMap((t) => getRepeatVerbs(practiceLanguage, t));
     const uniqueRepeats = [...new Set(repeatVerbs)];
-    const generated = generateLessonExercises(lessonDef, practiceLanguage, uiLanguage, exerciseCount, uniqueRepeats);
+    const generated = generateLessonExercises(lessonDef, practiceLanguage, uiLanguage, exerciseCount, uniqueRepeats, pronounFilter);
     startSession(generated, tenses, lessonDef.id);
-  }, [practiceLanguage, uiLanguage, exerciseCount, isSessionActive, startSession, getRepeatVerbs]);
+  }, [practiceLanguage, uiLanguage, exerciseCount, isSessionActive, startSession, getRepeatVerbs, pronounFilter]);
 
   const handleContinue = useCallback(() => {
     if (!lesson) return;
@@ -157,9 +162,9 @@ export default function LessonExerciseScreen() {
     const tenses = lesson.tenses ?? [];
     const repeatVerbs = tenses.flatMap((t) => getRepeatVerbs(practiceLanguage, t));
     const uniqueRepeats = [...new Set(repeatVerbs)];
-    const generated = generateLessonExercises(lesson, practiceLanguage, uiLanguage, exerciseCount, uniqueRepeats);
+    const generated = generateLessonExercises(lesson, practiceLanguage, uiLanguage, exerciseCount, uniqueRepeats, pronounFilter);
     startSession(generated, tenses, lesson.id);
-  }, [lesson, practiceLanguage, uiLanguage, exerciseCount, resetSession, startSession, getRepeatVerbs]);
+  }, [lesson, practiceLanguage, uiLanguage, exerciseCount, resetSession, startSession, getRepeatVerbs, pronounFilter]);
 
   const handleStartExercises = useCallback(() => {
     if (lessonId) {
@@ -202,11 +207,14 @@ export default function LessonExerciseScreen() {
   const handleFinalResult = useCallback(
     (correct: boolean) => {
       if (!currentExercise) return;
+      const grade = correct
+        ? gradeFromAnswer(true, feedbackResult?.accentWarning ?? false, feedbackResult?.nearMiss ?? false)
+        : gradeFromAnswer(false, false, false);
       if (currentExercise.tense) {
-        const grade = correct
-          ? gradeFromAnswer(true, feedbackResult?.accentWarning ?? false, feedbackResult?.nearMiss ?? false)
-          : gradeFromAnswer(false, false, false);
         recordSM2Answer(practiceLanguage, currentExercise.tense, grade, currentExercise.verb || undefined);
+      }
+      if (lesson?.topicType && lesson.topicType !== 'conjugation') {
+        recordTopicAnswer(practiceLanguage, lesson.topicType, grade);
       }
       if (!correct && feedbackResult) {
         logError(
@@ -226,7 +234,7 @@ export default function LessonExerciseScreen() {
         }
       }
     },
-    [currentExercise, feedbackResult, practiceLanguage, uiLanguage, recordSM2Answer, logError, lesson]
+    [currentExercise, feedbackResult, practiceLanguage, uiLanguage, recordSM2Answer, recordTopicAnswer, logError, lesson]
   );
 
   const handleNext = useCallback(() => {
@@ -365,6 +373,10 @@ export default function LessonExerciseScreen() {
         </View>
       </View>
 
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
       <ShakeView trigger={shakeTrigger} style={styles.exerciseContainer}>
       <View key={currentExercise.id}>
         {currentExercise.type !== 'tense_recognition' && currentExercise.type !== 'choice' && currentExercise.type !== 'transformation' && (
@@ -419,6 +431,7 @@ export default function LessonExerciseScreen() {
         )}
       </View>
       </ShakeView>
+      </KeyboardAvoidingView>
 
       <FeedbackOverlay
         result={feedbackResult}

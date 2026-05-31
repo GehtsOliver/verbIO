@@ -1,6 +1,5 @@
-import React, { useState, useCallback, useEffect } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, BackHandler } from 'react-native';
-import Animated, { useSharedValue, useAnimatedStyle, withTiming } from 'react-native-reanimated';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
+import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, BackHandler, KeyboardAvoidingView, Platform, Animated } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../src/theme';
@@ -59,6 +58,7 @@ export default function DrillScreen() {
   const uiLanguage = useSettingsStore((s) => s.uiLanguage);
   const exerciseCount = useSettingsStore((s) => s.exerciseCount);
   const accentMode = useSettingsStore((s) => s.accentMode);
+  const pronounFilter = useSettingsStore((s) => s.pronounFilter)[practiceLanguage];
 
   const {
     exercises,
@@ -74,8 +74,24 @@ export default function DrillScreen() {
 
   const recordLessonResult = useLessonProgressStore((s) => s.recordLessonResult);
   const recordSM2Answer = useSM2Store((s) => s.recordAnswer);
+  const recordTopicAnswer = useSM2Store((s) => s.recordTopicAnswer);
   const getRepeatVerbs = useSM2Store((s) => s.getRepeatVerbs);
   const logError = useErrorLogStore((s) => s.logError);
+
+  const drillTopicTypes = React.useMemo(() => {
+    if (!lessonIdsParam) return new Set<string>();
+    const ids = lessonIdsParam.split(',');
+    const curriculum = getCurriculumForLanguage(practiceLanguage);
+    const allLessons = curriculum.flatMap((lv) => lv.lessons);
+    const types = new Set<string>();
+    for (const id of ids) {
+      const lesson = allLessons.find((l) => l.id === id);
+      if (lesson && lesson.topicType !== 'conjugation') {
+        types.add(lesson.topicType);
+      }
+    }
+    return types;
+  }, [lessonIdsParam, practiceLanguage]);
 
   const [feedbackResult, setFeedbackResult] = useState<AnswerResult | null>(null);
   const [showFeedback, setShowFeedback] = useState(false);
@@ -99,15 +115,19 @@ export default function DrillScreen() {
 
   const grammarExplanation = topicId ? getGrammarExplanation(practiceLanguage, topicId) : null;
 
-  const progressWidth = useSharedValue(0);
+  const progressWidth = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     if (exercises.length > 0) {
-      progressWidth.value = withTiming((currentIndex / exercises.length) * 100, { duration: 400 });
+      Animated.timing(progressWidth, {
+        toValue: (currentIndex / exercises.length) * 100,
+        duration: 400,
+        useNativeDriver: false,
+      }).start();
     }
   }, [currentIndex, exercises.length]);
-  const progressAnimatedStyle = useAnimatedStyle(() => ({
-    width: `${progressWidth.value}%` as any,
-  }));
+  const progressAnimatedStyle = {
+    width: progressWidth.interpolate({ inputRange: [0, 100], outputRange: ['0%', '100%'] }),
+  };
 
   const startNewSession = useCallback(() => {
     if (!lessonIdsParam) return;
@@ -128,7 +148,7 @@ export default function DrillScreen() {
       const tenses = lesson.tenses ?? [];
       const repeatVerbs = tenses.flatMap((t) => getRepeatVerbs(practiceLanguage, t));
       const uniqueRepeats = [...new Set(repeatVerbs)];
-      const generated = generateLessonExercises(lesson, practiceLanguage, uiLanguage, perLesson, uniqueRepeats);
+      const generated = generateLessonExercises(lesson, practiceLanguage, uiLanguage, perLesson, uniqueRepeats, pronounFilter);
       allExercises.push(...generated);
     }
 
@@ -188,11 +208,14 @@ export default function DrillScreen() {
   const handleFinalResult = useCallback(
     (correct: boolean) => {
       if (!currentExercise) return;
+      const grade = correct
+        ? gradeFromAnswer(true, feedbackResult?.accentWarning ?? false, feedbackResult?.nearMiss ?? false)
+        : gradeFromAnswer(false, false, false);
       if (currentExercise.tense) {
-        const grade = correct
-          ? gradeFromAnswer(true, feedbackResult?.accentWarning ?? false, feedbackResult?.nearMiss ?? false)
-          : gradeFromAnswer(false, false, false);
         recordSM2Answer(practiceLanguage, currentExercise.tense, grade, currentExercise.verb || undefined);
+      }
+      for (const tt of drillTopicTypes) {
+        recordTopicAnswer(practiceLanguage, tt, grade);
       }
       if (!correct && feedbackResult) {
         logError(practiceLanguage, feedbackResult.userAnswer, feedbackResult.correctAnswer, currentExercise.type, undefined, currentExercise.tense, currentExercise.verb || undefined);
@@ -204,7 +227,7 @@ export default function DrillScreen() {
         }
       }
     },
-    [currentExercise, feedbackResult, practiceLanguage, uiLanguage, recordSM2Answer, logError]
+    [currentExercise, feedbackResult, practiceLanguage, uiLanguage, recordSM2Answer, recordTopicAnswer, drillTopicTypes, logError]
   );
 
   const handleNext = useCallback(() => {
@@ -311,6 +334,10 @@ export default function DrillScreen() {
         </View>
       </View>
 
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
       <ShakeView trigger={shakeTrigger} style={styles.exerciseContainer}>
         <View key={currentExercise.id}>
           {currentExercise.type !== 'tense_recognition' && currentExercise.type !== 'choice' && currentExercise.type !== 'transformation' && (
@@ -365,6 +392,7 @@ export default function DrillScreen() {
           )}
         </View>
       </ShakeView>
+      </KeyboardAvoidingView>
 
       <FeedbackOverlay
         result={feedbackResult}

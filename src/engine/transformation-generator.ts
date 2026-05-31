@@ -1,5 +1,6 @@
 import { TransformationExercise, PracticeLanguage, UILanguage, Tense } from '../types';
 import { getTransformations, getTransformationsByTense, TransformationItem } from '../data/transformations';
+import { generateTemplateTransformations } from './transformation-template-engine';
 import { shuffle } from '../utils/shuffle';
 
 let transformCounter = 0;
@@ -27,12 +28,18 @@ export function generateTransformationExercises(
   count: number,
   tenses?: Tense[]
 ): TransformationExercise[] {
-  const items = tenses && tenses.length > 0
+  const staticItems = tenses && tenses.length > 0
     ? getTransformationsByTense(lang, tenses)
     : getTransformations(lang);
 
-  if (items.length === 0) return [];
+  const staticExercises = shuffle([...staticItems])
+    .slice(0, count)
+    .map((item) => itemToExercise(item, uiLang));
 
-  const selected = shuffle([...items]).slice(0, count);
-  return selected.map((item) => itemToExercise(item, uiLang));
+  const remaining = count - staticExercises.length;
+  const templateExercises = remaining > 0
+    ? generateTemplateTransformations(lang, uiLang, remaining, tenses)
+    : [];
+
+  return shuffle([...staticExercises, ...templateExercises]);
 }

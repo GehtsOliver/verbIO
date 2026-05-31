@@ -81,4 +81,5 @@ export interface TenseDefinition {
   id: Tense;
   label: Record<UILanguage, string>;
   pronouns: string[];
+  literary?: boolean;
 }

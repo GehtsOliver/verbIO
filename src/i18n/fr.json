@@ -21,6 +21,7 @@
     "exercises": "Exercices",
     "tensesForms": "Temps verbaux",
     "all": "Tous les niveaux",
+    "yourLevel": "Ton niveau",
     "retry": "Réessayer",
     "verbs": "verbes",
     "verb": "verbe",
@@ -28,7 +29,7 @@
     "exportFailed": "Échec de l'exportation. Veuillez réessayer."
   },
   "onboarding": {
-    "welcome": "Bienvenue sur Loro Grammar !",
+    "welcome": "Bienvenue sur VerbIO !",
     "selectUILanguage": "Choisissez votre langue",
     "selectPracticeLanguage": "Quelle langue voulez-vous pratiquer ?",
     "spanish": "Espagnol",
@@ -38,8 +39,8 @@
     "letsGo": "C'est parti !"
   },
   "home": {
-    "title": "Loro Grammar",
-    "subtitle": "Pratiquez la conjugaison des verbes",
+    "title": "VerbIO",
+    "subtitle": "Chaque verbe. Chaque forme. Chaque contexte.",
     "modeA": "Exercice par Temps",
     "modeADescription": "Sélectionnez des temps et pratiquez la conjugaison avec des exercices ciblés",
     "startPractice": "Commencer la Pratique",
@@ -76,7 +77,9 @@
     "daysAgo": "il y a {{count}}j",
     "noTestYet": "Faites un test diagnostique pour voir votre niveau",
     "drillWeaknesses": "Travailler les faiblesses",
-    "weakAreas": "{{count}} domaines sous 60%"
+    "weakAreas": "{{count}} domaines sous 60%",
+    "verbOfDay": "Verbe du jour",
+    "drill": "Pratiquer"
   },
   "review": {
     "title": "Révision"
@@ -228,6 +231,8 @@
     "accentStrict": "Strict",
     "accentLooseDesc": "Accepte les réponses sans accents (avec avertissement)",
     "accentStrictDesc": "Les accents doivent être corrects",
+    "pronounFilterAllDesc": "Toutes les personnes incluses dans les exercices",
+    "pronounFilterActiveDesc": "Seules les personnes sélectionnées apparaissent dans les exercices de conjugaison",
     "exportData": "Exporter les données (CSV)"
   },
   "explanation": {
@@ -281,7 +286,13 @@
     "items": "Exercices",
     "noVerbs": "Aucun verbe trouvé",
     "tenseCount": "{{count}} temps sélectionnés",
-    "verbPairs": "Paires de verbes"
+    "verbPairs": "Paires de verbes",
+    "filterPersons": "Filtrer les personnes",
+    "allPersons": "Toutes",
+    "searchFavorites": "Rechercher les favoris...",
+    "noFavorites": "Pas encore de verbes favoris",
+    "noFavoritesHint": "Ajoutez des verbes depuis la page de détail",
+    "notPracticed": "Pas encore pratiqué"
   },
   "vocab": {
     "title": "Vocabulaire",

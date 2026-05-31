@@ -19,6 +19,13 @@ import { conectoresSets } from './conectores';
 import { pasivaSets } from './pasiva';
 import { relativosSets } from './relativos';
 import { modalesSets } from './modales';
+import { cohortativoSets } from './cohortativo';
+import { hayExistencialSets } from './hay-existencial';
+import { haceTiempoSets } from './hace-tiempo';
+import { llevarDesdeSets } from './llevar-desde';
+import { cambiosEstadoSets } from './cambios-estado';
+import { causativoSets } from './causativo';
+import { participioConcordanciaSets } from './participio-concordancia';
 
 export {
   serEstarSets,
@@ -41,6 +48,13 @@ export {
   pasivaSets,
   relativosSets,
   modalesSets,
+  cohortativoSets,
+  hayExistencialSets,
+  haceTiempoSets,
+  llevarDesdeSets,
+  cambiosEstadoSets,
+  causativoSets,
+  participioConcordanciaSets,
 };
 
 const allSets: ChoiceExerciseSet[] = [
@@ -64,6 +78,13 @@ const allSets: ChoiceExerciseSet[] = [
   ...pasivaSets,
   ...relativosSets,
   ...modalesSets,
+  ...cohortativoSets,
+  ...hayExistencialSets,
+  ...haceTiempoSets,
+  ...llevarDesdeSets,
+  ...cambiosEstadoSets,
+  ...causativoSets,
+  ...participioConcordanciaSets,
 ];
 
 const choiceExerciseMap = new Map<string, ChoiceExerciseSet>(

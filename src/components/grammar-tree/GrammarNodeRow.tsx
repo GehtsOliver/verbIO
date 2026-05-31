@@ -14,6 +14,9 @@ interface Props {
   onToggle: () => void;
   onDrill: () => void;
   onSprint?: () => void;
+  onInfo?: () => void;
+  onFavoriteToggle?: () => void;
+  isFavorited?: boolean;
   topicCount?: number;
   isLast?: boolean;
 }
@@ -27,6 +30,9 @@ export function GrammarNodeRow({
   onToggle,
   onDrill,
   onSprint,
+  onInfo,
+  onFavoriteToggle,
+  isFavorited,
   topicCount,
   isLast,
 }: Props) {
@@ -79,6 +85,30 @@ export function GrammarNodeRow({
             {node.cefrLevel}
           </Text>
         </View>
+      )}
+
+      {onFavoriteToggle && (
+        <TouchableOpacity
+          onPress={(e) => { e.stopPropagation(); onFavoriteToggle(); }}
+          hitSlop={8}
+          style={styles.actionButton}
+        >
+          <Ionicons
+            name={isFavorited ? 'bookmark' : 'bookmark-outline'}
+            size={17}
+            color={isFavorited ? colors.warning : colors.textSecondary}
+          />
+        </TouchableOpacity>
+      )}
+
+      {onInfo && (
+        <TouchableOpacity
+          onPress={(e) => { e.stopPropagation(); onInfo(); }}
+          hitSlop={8}
+          style={styles.actionButton}
+        >
+          <Ionicons name="document-text-outline" size={17} color={colors.textSecondary} />
+        </TouchableOpacity>
       )}
 
       {onSprint && node.drillModes.includes('conjugation') && (
